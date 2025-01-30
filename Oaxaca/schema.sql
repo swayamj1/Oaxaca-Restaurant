@@ -31,3 +31,24 @@ CREATE TABLE DrinkItems (
     allergens TEXT[],
     availability BOOLEAN DEFAULT TRUE,
 );
+
+CREATE TABLE Customers (
+    customer_id LONG PRIMARY KEY,
+    name VARCHAR(100),
+    phone VARCHAR(20),
+    email VARCHAR(100)
+);
+
+CREATE TABLE Waiters (
+    waiter_id LONG PRIMARY KEY,
+    name VARCHAR(100),
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    location_id INT REFERENCES Locations(location_id)
+);
+
+CREATE TABLE KitchenStaff (
+    staff_id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    location_id INT REFERENCES Locations(location_id)
+);
