@@ -21,4 +21,13 @@ CREATE TABLE MenuItems (
     availability BOOLEAN DEFAULT TRUE,
 );
 
-
+CREATE TABLE DrinkItems (
+    ItemId LONG PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description VARCHAR(255),
+    price DECIMAL(10,2) NOT NULL,
+    volume VARCHAR(10),
+    calories INT,
+    allergens TEXT[],
+    availability BOOLEAN DEFAULT TRUE,
+);
