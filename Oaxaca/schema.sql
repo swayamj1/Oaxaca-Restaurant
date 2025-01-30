@@ -1,7 +1,24 @@
 CREATE TABLE Restraurant (
     RestaurantId LONG PRIMARY KEY,
-    location VARCHAR(255) NOT NULL,
-    tables INT NOT NULL,
-    menu LIST NOTNULL
-    
+    Location VARCHAR(255) NOT NULL,
+    Tables INT NOT NULL,
+    Menu LIST NOTNULL 
 );
+
+CREATE TABLE Menu (
+    MenuItems TEXT[] NOTNULL,
+    DrinkItems TEXT[] NOTNULL,
+);
+
+CREATE TABLE MenuItems (
+    ItemId LONG PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description VARCHAR(255),
+    price DECIMAL(10,2) NOT NULL,
+    category VARCHAR(100),
+    calories INT,
+    allergens TEXT[],
+    availability BOOLEAN DEFAULT TRUE,
+);
+
+
