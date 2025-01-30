@@ -52,3 +52,18 @@ CREATE TABLE KitchenStaff (
     name VARCHAR(100),
     location_id INT REFERENCES Locations(location_id)
 );
+
+CREATE TABLE Orders (
+    order_id SERIAL PRIMARY KEY,
+    customer_id INT REFERENCES Customers(customer_id),
+    waiter_id INT REFERENCES Waiters(waiter_id),
+    location_id INT REFERENCES Locations(location_id),
+    status VARCHAR(50) CHECK (status IN ('Pending', 'Confirmed', 'In Progress', 'Ready', 'Delivered', 'Cancelled')) DEFAULT 'Pending'
+);
+
+CREATE TABLE OrderDetails (
+    orderDetailId SERIAL PRIMARY KEY,
+    order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
+    item_id INT REFERENCES MenuItems(item_id),
+    quantity INT CHECK (quantity > 0)
+);
