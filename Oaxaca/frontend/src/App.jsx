@@ -11,7 +11,7 @@ import {
 function App() {
   return (
     <Container>
-      <h1>Hello CS2800 Software Engineering!</h1>
+      <h1>Team Project Group 31 </h1>
       <Breadcrumbs>
         <Typography sx={{ color: "text.primary" }}>Home</Typography>
       </Breadcrumbs>

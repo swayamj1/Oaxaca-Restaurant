@@ -7,7 +7,7 @@ import WaiterUI from "./components/Waiter/WaiterUI";
 import "./styles.css";
 
 const router = createBrowserRouter([
-  { path: "/", element: <App /> }, // Home route
+  { path: "/", element: <App /> }, // Home
   { path: "/menu", element: <MenuApp /> }, // Route for Menu
   { path: "/waiter-dashboard", element: <WaiterUI /> }, // Route for Waiter Dashboard
 ]);
