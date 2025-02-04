@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import MenuManager from "./MenuManager";
 import { Button, Box, Typography } from "@mui/material";
+import TableManager from "./TableManager";
 
 const WaiterUI = () => {
   // Define styles for buttons
@@ -12,7 +13,7 @@ const WaiterUI = () => {
   };
 
   // State to track the active section
-  const [activeSection, setActiveSection] = useState("Update Menu");
+  const [activeSection, setActiveSection] = useState("Tables");
 
   // Handle navigation between sections
   const handleNavigate = (section) => {
@@ -27,6 +28,15 @@ const WaiterUI = () => {
 
       {/* Navigation Buttons */}
       <Box sx={{ marginBottom: "20px", display: "flex", gap: "10px" }}>
+        <Button
+          variant="contained"
+          color="primary"
+          style={buttonStyles}
+          onClick={() => handleNavigate("Tables")}
+        >
+          Manage Tables
+        </Button>
+
         <Button
           variant="contained"
           color="primary"
@@ -56,6 +66,8 @@ const WaiterUI = () => {
       </Box>
 
       {/* render based on active section */}
+      {activeSection === "Tables" && <TableManager />}
+      
       {activeSection === "Update Menu" && <MenuManager />}
 
       {activeSection === "Track Orders" && (

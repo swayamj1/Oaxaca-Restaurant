@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { TextField, Button, List, ListItem, Typography } from "@mui/material";
+import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid } from "@mui/material";
+import { Restaurant as MenuIcon } from '@mui/icons-material';
 import axios from "axios"; // to call backend
 
 const MenuManager = () => {
@@ -28,74 +29,102 @@ const MenuManager = () => {
     });
   };
 
+  const viewMenu = () => {
+    window.open('/menu.html', '_blank');
+  };
+
   return (
-    <div>
-      <Typography variant="h6">Menu Manager</Typography>
-
-      {/* Input Form */}
-      <div>
-        <TextField
-          label="Item Name"
-          value={newMenuItem.name}
-          onChange={(e) => setNewMenuItem({ ...newMenuItem, name: e.target.value })}
-          fullWidth
-          margin="normal"
-        />
-        <TextField
-          label="Price"
-          type="number"
-          value={newMenuItem.price}
-          onChange={(e) => setNewMenuItem({ ...newMenuItem, price: e.target.value })}
-          fullWidth
-          margin="normal"
-        />
-        <TextField
-          label="Category"
-          value={newMenuItem.category}
-          onChange={(e) => setNewMenuItem({ ...newMenuItem, category: e.target.value })}
-          fullWidth
-          margin="normal"
-        />
-        <TextField
-          label="Allergens"
-          value={newMenuItem.allergens}
-          onChange={(e) => setNewMenuItem({ ...newMenuItem, allergens: e.target.value })}
-          fullWidth
-          margin="normal"
-        />
-        <TextField
-          label="Description"
-          value={newMenuItem.description}
-          onChange={(e) => setNewMenuItem({ ...newMenuItem, description: e.target.value })}
-          fullWidth
-          margin="normal"
-        />
-        <Button variant="contained" color="primary" onClick={addMenuItem}>
-          Add Item
+    <Box>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+        <Typography variant="h6">Menu Manager</Typography>
+        <Button 
+          variant="contained" 
+          color="secondary" 
+          startIcon={<MenuIcon />}
+          onClick={viewMenu}
+        >
+          View Current Menu
         </Button>
-      </div>
+      </Box>
 
-      {/* Display */}
-      <div>
-        <List>
-          {menuItems.length === 0 ? (
-            <Typography>No items in the menu.</Typography>
-          ) : (
-            menuItems.map((item, index) => (
-              <ListItem key={index}>
-                <div>
-                  <Typography variant="h6">{item.name}</Typography>
-                  <Typography variant="body2">Price: ${item.price}</Typography>
-                  <Typography variant="body2">Category: {item.category}</Typography>
-                  <Typography variant="body2">Allergens: {item.allergens}</Typography>
-                  <Typography variant="body2">Description: {item.description}</Typography>
-                </div>
-              </ListItem>
-            ))
-          )}
-        </List>
-      </div>
-    </div>
+      <Grid container spacing={3}>
+        {/* Input Form */}
+        <Grid item xs={12} md={6}>
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="h6" gutterBottom>Add New Menu Item</Typography>
+            <TextField
+              label="Item Name"
+              value={newMenuItem.name}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, name: e.target.value })}
+              fullWidth
+              margin="normal"
+            />
+            <TextField
+              label="Price"
+              type="number"
+              value={newMenuItem.price}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, price: e.target.value })}
+              fullWidth
+              margin="normal"
+            />
+            <TextField
+              label="Category"
+              value={newMenuItem.category}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, category: e.target.value })}
+              fullWidth
+              margin="normal"
+            />
+            <TextField
+              label="Allergens"
+              value={newMenuItem.allergens}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, allergens: e.target.value })}
+              fullWidth
+              margin="normal"
+            />
+            <TextField
+              label="Description"
+              value={newMenuItem.description}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, description: e.target.value })}
+              fullWidth
+              margin="normal"
+              multiline
+              rows={3}
+            />
+            <Button 
+              variant="contained" 
+              color="primary" 
+              onClick={addMenuItem}
+              sx={{ mt: 2 }}
+              fullWidth
+            >
+              Add Item
+            </Button>
+          </Paper>
+        </Grid>
+
+        {/* Display */}
+        <Grid item xs={12} md={6}>
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="h6" gutterBottom>Current Menu Items</Typography>
+            <List>
+              {menuItems.length === 0 ? (
+                <Typography color="text.secondary">No items in the menu.</Typography>
+              ) : (
+                menuItems.map((item, index) => (
+                  <ListItem key={index} sx={{ flexDirection: 'column', alignItems: 'flex-start', borderBottom: '1px solid #eee' }}>
+                    <Typography variant="h6">{item.name}</Typography>
+                    <Typography variant="body2">Price: £{item.price}</Typography>
+                    <Typography variant="body2">Category: {item.category}</Typography>
+                    <Typography variant="body2">Allergens: {item.allergens}</Typography>
+                    <Typography variant="body2">Description: {item.description}</Typography>
+                  </ListItem>
+                ))
+              )}
+            </List>
+          </Paper>
+        </Grid>
+      </Grid>
+    </Box>
   );
 };
 
