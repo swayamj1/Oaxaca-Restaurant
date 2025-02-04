@@ -1,31 +1,25 @@
-import React from "react";
-import {
-  Container,
-  Breadcrumbs,
-  Typography,
-  List,
-  ListItemButton,
-  ListItemText,
-} from "@mui/material";
+import { Link, Outlet } from 'react-router-dom';
+import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 
 function App() {
   return (
-    <Container>
-      <h1>Team Project Group 31 </h1>
-      <Breadcrumbs>
-        <Typography sx={{ color: "text.primary" }}>Home</Typography>
-      </Breadcrumbs>
-
-      <List>
-        <ListItemButton href="/menu">
-          <ListItemText>Menu</ListItemText>
-        </ListItemButton>
-        <ListItemButton href="/waiter-dashboard">
-          <ListItemText>Waiter Dashboard</ListItemText>
-        </ListItemButton>
-      </List>
-    </Container>
+    <>
+      <AppBar position="static">
+        <Toolbar>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            Oaxaca Restaurant
+          </Typography>
+          <Button color="inherit" component={Link} to="/waiter">
+            Waiter View
+          </Button>
+          <Button color="inherit" component={Link} to="/customer">
+            Customer View
+          </Button>
+        </Toolbar>
+      </AppBar>
+      <Outlet />
+    </>
   );
 }
 
-export default App
+export default App;
