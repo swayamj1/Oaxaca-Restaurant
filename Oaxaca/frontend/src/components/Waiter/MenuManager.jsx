@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid } from "@mui/material";
+import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid, MenuItem, IconButton } from "@mui/material";
 import { Restaurant as MenuIcon } from '@mui/icons-material';
+import DeleteIcon from "@mui/icons-material/Delete";
+
 import axios from "axios"; // to call backend
 
 const MenuManager = () => {
@@ -25,9 +27,32 @@ const MenuManager = () => {
       price: "",
       category: "",
       allergens: "",
+      calories: "",
       description: "",
     });
   };
+  // (temp) Function to delete an item from the menu
+  const deleteItem = (deleteId) => {
+    setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.id !== deleteId));
+    console.log(`Deleted item ID: ${id}`);
+  };
+
+  /* FOR WHEN API IS AVAILABLE
+  const addMenuItem = (newMenuItem) => {
+  axios.post("http://localhost:8080/menuItems", newItem)
+    .then((response) => {
+      setMenuItems((prevMenuItems) => [...prevMenuItems, response.data]); // Use backend's ID
+    })
+    .catch((error) => console.error("Error adding item:", error));
+  };
+  const deleteItem = (deleteId) => {
+  axios.delete(`http://localhost:8080/menuItems/${deleteId}`)
+    .then(() => {
+      setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.id !== deleteId));
+    })
+    .catch((error) => console.error("Error deleting item:", error));
+  };
+  */
 
   const viewMenu = () => {
     window.open('/menu.html', '_blank');
@@ -68,16 +93,31 @@ const MenuManager = () => {
               margin="normal"
             />
             <TextField
-              label="Category"
+              label ="Category"
+              select 
               value={newMenuItem.category}
-              onChange={(e) => setNewMenuItem({ ...newMenuItem, category: e.target.value })}
+              onChange={(e) => setNewMenuItem({...newMenuItem, category: e.target.value})}
               fullWidth
               margin="normal"
-            />
+            >
+              <MenuItem value="starters">Starters</MenuItem>
+              <MenuItem value="main">Mains</MenuItem>
+              <MenuItem value="sides">Sides</MenuItem>
+              <MenuItem value="desserts">Desserts</MenuItem>
+              <MenuItem value="drink">Drinks</MenuItem>
+            </TextField>
             <TextField
               label="Allergens"
               value={newMenuItem.allergens}
               onChange={(e) => setNewMenuItem({ ...newMenuItem, allergens: e.target.value })}
+              fullWidth
+              margin="normal"
+            />
+            <TextField
+              label="Calories"
+              type="number"
+              value={newMenuItem.calories}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, calories: e.target.value })}
               fullWidth
               margin="normal"
             />
@@ -112,10 +152,17 @@ const MenuManager = () => {
               ) : (
                 menuItems.map((item, index) => (
                   <ListItem key={index} sx={{ flexDirection: 'column', alignItems: 'flex-start', borderBottom: '1px solid #eee' }}>
-                    <Typography variant="h6">{item.name}</Typography>
+                    {/* Wrapper for Name and Delete Button */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+                      <Typography variant="h6" sx={{ flexGrow: 1 }}>{item.name}</Typography>
+                      <IconButton onClick={() => deleteItem(item.id)} color="error">
+                        <DeleteIcon />
+                      </IconButton>
+                    </Box>                    
                     <Typography variant="body2">Price: £{item.price}</Typography>
                     <Typography variant="body2">Category: {item.category}</Typography>
                     <Typography variant="body2">Allergens: {item.allergens}</Typography>
+                    <Typography variant="body2">Calories: {item.calories}</Typography>
                     <Typography variant="body2">Description: {item.description}</Typography>
                   </ListItem>
                 ))
