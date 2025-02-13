@@ -11,7 +11,7 @@ import {
   } from '@mui/material';
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 
-function NotificationPanel () {
+function KitchenNotificationPanel () {
     const [readyOrders, setReadyOrders] = useState([]);
 
     useEffect(() => {
@@ -84,4 +84,4 @@ function NotificationPanel () {
 
 }
 
-export default NotificationPanel;
+export default KitchenNotificationPanel;
