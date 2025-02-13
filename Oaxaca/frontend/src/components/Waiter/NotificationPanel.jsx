@@ -35,11 +35,11 @@ function NotificationPanel () {
         return () => clearInterval(interval); //cleanup
     }, []);
 
-    //POST request (marking order as picked up)
-    const handleOrderPickup = async (orderId) => {
+    //POST request (marking order as delivered)
+    const handleDeliveredOrders = async (orderId) => {
         try {
-            await axios.post('http://localhost8080/api/orders/${orderId}/pickup');
-            setReadyOrders(readyOrders.filter(prder => orderId.id !== orderId));
+            await axios.post('http://localhost8080/api/orders/${orderId}/delivered');
+            setReadyOrders(readyOrders.filter(order => orderId.id !== orderId));
         }catch (error) {
             console.error("Error marking order as picked up:", error);
         }
