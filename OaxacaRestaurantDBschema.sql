@@ -1,4 +1,6 @@
 -- Create Customers Table
+DROP TABLE IF EXISTS Customers CASCADE;
+
 CREATE TABLE Customers (
     customer_id SERIAL PRIMARY KEY,
     name VARCHAR(100),
@@ -100,3 +102,44 @@ CREATE TABLE Waiter_Requests (
     status VARCHAR(50) CHECK (status IN ('Pending', 'Resolved')) DEFAULT 'Pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Create Payments Table
+CREATE TABLE Payments (
+    payment_id SERIAL PRIMARY KEY,
+    order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
+    payment_method VARCHAR(50) CHECK (payment_method IN ('Cash', 'Card', 'Online', 'Wallet')),
+    payment_status VARCHAR(50) CHECK (payment_status IN ('Pending', 'Completed', 'Failed', 'Refunded')) DEFAULT 'Pending',
+    transaction_id VARCHAR(100) UNIQUE,
+    amount DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create Reviews Table
+CREATE TABLE Reviews (
+    review_id SERIAL PRIMARY KEY,
+    customer_id INT REFERENCES Customers(customer_id) ON DELETE SET NULL,
+    order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
+    rating INT CHECK (rating BETWEEN 1 AND 5),
+    review_text TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create Delivery_Staff Table
+CREATE TABLE Delivery_Staff (
+    staff_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone_number VARCHAR(20) UNIQUE NOT NULL
+);
+
+-- Create Delivery_Tracking Table
+CREATE TABLE Delivery_Tracking (
+    tracking_id SERIAL PRIMARY KEY,
+    order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
+    delivery_staff_id INT REFERENCES Delivery_Staff(staff_id) ON DELETE SET NULL,
+    delivery_status VARCHAR(50) CHECK (delivery_status IN ('Dispatched', 'Out for Delivery', 'Delivered', 'Failed')) DEFAULT 'Dispatched',
+    estimated_delivery_time TIMESTAMP,
+    actual_delivery_time TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
