@@ -3,9 +3,6 @@ import { fetchNotifications } from "../../services/api";
 
 const NotificationPanel = () => {
 
-<<<<<<< Updated upstream
-};
-=======
     useEffect(() => {
         const fetchReadyOrders = async () => {
             try {
@@ -35,6 +32,5 @@ const NotificationPanel = () => {
     
 
 }
->>>>>>> Stashed changes
 
 export default NotificationPanel;
