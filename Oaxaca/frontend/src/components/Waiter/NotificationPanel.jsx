@@ -67,7 +67,7 @@ function NotificationPanel () {
                         variant="contained"
                         color="success"
                         startIcon={<CheckCircleIcon />}
-                        onClick={() => handlePickup(order.id)}
+                        onClick={() => handleDeliveredOrders(order.id)}
                         size="small"
                       >
                         Mark as Delivered
