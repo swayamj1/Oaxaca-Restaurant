@@ -9,13 +9,7 @@ import {
     Box,
     Button,
   } from '@mui/material';
-  import { 
-    TableRestaurant as TableIcon,
-    NotificationsActive as HelpIcon,
-    CheckCircle as ResolveIcon,
-    ExitToApp as FreeIcon,
-    Person as OccupyIcon,
-  } from '@mui/icons-material';
+import RestaurantIcon from "@mui/icons-material/Restaurant";
 
 function NotificationPanel () {
     const [readyOrders, setReadyOrders] = useState([]);
@@ -46,6 +40,46 @@ function NotificationPanel () {
     };
 
     //display:
+    return (
+        <Box sx={{ padding: "20px" }}>
+          <Typography variant="h5" gutterBottom sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <RestaurantIcon />
+            Ready Orders
+          </Typography>
+    
+          <Grid container spacing={3}>
+            {readyOrders.map((order) => (
+              <Grid item xs={12} sm={6} md={4} key={order.id}>
+                <Card>
+                  <CardContent>
+                    <Typography variant="h6" component="div" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                      <RestaurantIcon />
+                      Order #{order.id}
+                    </Typography>
+                    <Typography color="text.secondary">
+                      Table: {order.tableNumber}
+                    </Typography>
+                    <Typography sx={{ my: 1 }}>
+                      Items: {order.items.join(", ")}
+                    </Typography>
+                    <Box sx={{ mt: 2, display: "flex", gap: "0.5rem" }}>
+                      <Button
+                        variant="contained"
+                        color="success"
+                        startIcon={<CheckCircleIcon />}
+                        onClick={() => handlePickup(order.id)}
+                        size="small"
+                      >
+                        Mark as Delivered
+                      </Button>
+                    </Box>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      );
     
 
 }

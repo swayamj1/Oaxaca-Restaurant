@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import MenuManager from "./MenuManager";
 import { Button, Box, Typography } from "@mui/material";
 import TableManager from "./TableManager";
+import NotificationPanel from "./NotificationPanel";
 
 const WaiterUI = () => {
   // Define styles for buttons
@@ -77,12 +78,7 @@ const WaiterUI = () => {
         </Box>
       )}
 
-      {activeSection === "Notifications" && (
-        <Box>
-          <Typography variant="h6">Notifications Section</Typography>
-          {/* content for Notifications go here */}
-        </Box>
-      )}
+      {activeSection === "Notifications" && <NotificationPanel />}
     </Box>
   );
 };
