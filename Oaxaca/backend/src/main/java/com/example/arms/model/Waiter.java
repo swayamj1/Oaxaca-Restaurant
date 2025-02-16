@@ -1,16 +1,23 @@
 package com.example.arms.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.*;
 import java.util.List;
 import java.util.ArrayList;
 
-@Document(collection = "waiters")
+@Entity
+@Table(name = "waiters")
 public class Waiter {
     @Id
-    private String waiterID;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long waiterID;
+    
     private String name;
-    private List<String> assignedTables;  // List of Table IDs
+    
+    @ElementCollection
+    @CollectionTable(name = "waiter_assigned_tables", 
+                    joinColumns = @JoinColumn(name = "waiter_id"))
+    @Column(name = "table_number")
+    private List<String> assignedTables;
 
     public Waiter() {
         this.assignedTables = new ArrayList<>();
@@ -73,11 +80,11 @@ public class Waiter {
     }
 
     // Getters and Setters
-    public String getWaiterID() {
+    public Long getWaiterID() {
         return waiterID;
     }
 
-    public void setWaiterID(String waiterID) {
+    public void setWaiterID(Long waiterID) {
         this.waiterID = waiterID;
     }
 
