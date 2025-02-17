@@ -14,6 +14,9 @@ const MenuManager = () => {
     category: "",
     allergens: "",
     description: "",
+    vegetarian: false,   
+    gluten_free: false,  
+    availability: true 
   });
 
   // Function to add new menu item
@@ -39,7 +42,7 @@ const MenuManager = () => {
 
   /* FOR WHEN API IS AVAILABLE
   const addMenuItem = (newMenuItem) => {
-  axios.post("http://localhost:8080/menuItems", newItem)
+  axios.post("http://localhost:8080/menuItems", newMenuItem)
     .then((response) => {
       setMenuItems((prevMenuItems) => [...prevMenuItems, response.data]); // Use backend's ID
     })
@@ -48,7 +51,7 @@ const MenuManager = () => {
   const deleteItem = (deleteId) => {
   axios.delete(`http://localhost:8080/menuItems/${deleteId}`)
     .then(() => {
-      setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.id !== deleteId));
+      setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.item_id !== deleteId));
     })
     .catch((error) => console.error("Error deleting item:", error));
   };

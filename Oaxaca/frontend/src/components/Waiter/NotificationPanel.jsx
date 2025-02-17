@@ -17,7 +17,7 @@ function NotificationPanel () {
     useEffect(() => {
         const fetchReadyOrders = async () => {
             try {
-                const response = await axios.get("http://localhost:8080/api/orders/ready");
+                const response = await axios.get("http://localhost:8080/orders/ready");
                 setReadyOrders(response.data);
             }catch (error) {
                 console.error("Error fetching ready orders:", error);
@@ -32,8 +32,8 @@ function NotificationPanel () {
     //POST request (marking order as delivered)
     const handleDeliveredOrders = async (orderId) => {
         try {
-            await axios.post('http://localhost8080/api/orders/${orderId}/delivered');
-            setReadyOrders(readyOrders.filter(order => orderId.id !== orderId));
+            await axios.post('http://localhost:8080/orders/${orderId}/delivered');
+            setReadyOrders(readyOrders.filter(order => order.id !== orderId));
         }catch (error) {
             console.error("Error marking order as picked up:", error);
         }
@@ -49,12 +49,12 @@ function NotificationPanel () {
     
           <Grid container spacing={3}>
             {readyOrders.map((order) => (
-              <Grid item xs={12} sm={6} md={4} key={order.id}>
+              <Grid item xs={12} sm={6} md={4} key={order.order_id}>
                 <Card>
                   <CardContent>
                     <Typography variant="h6" component="div" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <RestaurantIcon />
-                      Order #{order.id}
+                      Order #{order.order_id}
                     </Typography>
                     <Typography color="text.secondary">
                       Table: {order.tableNumber}
