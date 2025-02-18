@@ -27,7 +27,7 @@ public class MenuService {
     }
 
     public List<MenuItems> getAvailableMenuItems() {
-        return menuRepository.findByAvaliability(true);
+        return menuRepository.findByAvailability(true);
     }
 
     public List<MenuItems> getVegetarianItems() {
