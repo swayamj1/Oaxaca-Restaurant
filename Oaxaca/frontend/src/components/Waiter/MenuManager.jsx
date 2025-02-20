@@ -13,7 +13,7 @@ const MenuManager = () => {
     name: "",
     price: "",
     category: "",
-    allergen: "",
+    allergens: "",
     description: "",
     vegetarian: false,
     gluten_free: false,
@@ -69,7 +69,7 @@ const MenuManager = () => {
   }, []);
 
   const addMenuItem = () => {
-    axios.post("http://localhost:8080/menuItems", newMenuItem, {
+    axios.post("http://localhost:8080/api/menu", newMenuItem, {
       headers: {
         "Content-Type": "application/json"
       }})
@@ -80,7 +80,7 @@ const MenuManager = () => {
           name: "",
           price: "",
           category: "",
-          allergen: "",
+          allergens: "",
           calories: "",
           description: "",
           vegetarian: false,
@@ -92,7 +92,7 @@ const MenuManager = () => {
   };
 
   const deleteItem = (deleteId) => {
-  axios.delete(`http://localhost:8080/menuItems/${deleteId}`)
+  axios.delete(`http://localhost:8080/api/menu/${deleteId}`)
     .then(() => {
       setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.item_id !== deleteId));
     })
@@ -153,9 +153,9 @@ const MenuManager = () => {
               <MenuItem value="drink">Drinks</MenuItem>
             </TextField>
             <TextField
-              label="allergen"
-              value={newMenuItem.allergen}
-              onChange={(e) => setNewMenuItem({ ...newMenuItem, allergen: e.target.value })}
+              label="Allergens"
+              value={newMenuItem.allergens}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, allergens: e.target.value })}
               fullWidth
               margin="normal"
             />
@@ -234,7 +234,7 @@ const MenuManager = () => {
                     </Box>                    
                     <Typography variant="body2">Price: £{item.price}</Typography>
                     <Typography variant="body2">Category: {item.category}</Typography>
-                    <Typography variant="body2">allergen: {item.allergen}</Typography>
+                    <Typography variant="body2">Allergens: {item.allergens}</Typography>
                     <Typography variant="body2">Calories: {item.calories}</Typography>
                     <Typography variant="body2">Description: {item.description}</Typography>
                   </ListItem>

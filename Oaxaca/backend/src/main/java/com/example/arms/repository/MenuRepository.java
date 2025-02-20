@@ -17,7 +17,7 @@ public interface MenuRepository extends JpaRepository<MenuItems, Long> {
 
     List<MenuItems> findByGlutenFree(boolean glutenFree);
 
-    List<MenuItems> findByallergen(MenuItems.allergenType allergen);
+    List<MenuItems> findByAllergens(MenuItems.allergensType allergens);
 
     List<MenuItems> findByAvailability(boolean availability);
 }

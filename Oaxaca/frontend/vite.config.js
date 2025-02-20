@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': 'http://localhost:8080',
-      '/menuItems': 'http://localhost:8080',
+      '/menu': 'http://localhost:8080',
       '/topic': {
         target: 'ws://localhost:8080',
         ws: true,
