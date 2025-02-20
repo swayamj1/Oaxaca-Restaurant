@@ -2,25 +2,72 @@ package com.example.arms.model;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents a menu item in the restaurant management system.
+ * Each menu item contains details such as name, description, price, category,
+ * nutritional information, dietary restrictions, and availability.
+ */
 
 @Entity 
 @Table(name = "menu_items")
 public class MenuItems {
+    /**
+     * Unique identifier for each menu item.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long item_id;
 
+     /**
+     * Name of the menu item.
+     */
     private String name;
+
+    /**
+     * Description of the menu item.
+     */
     private String description;
+
+    /**
+     * Price of the menu item.
+     */
     private double price;
+
+    /**
+     * Category of the menu item (e.g., appetizer, main course, dessert).
+     */
     private String category;
+
+    /**
+     * Number of calories in the menu item.
+     */
     private int calories;
+
+    /**
+     * Indicates if the menu item is vegetarian.
+     */
     private boolean vegetarian;
+
+    /**
+     * Indicates if the menu item is gluten-free.
+     */
     private boolean glutenFree;
+
+    /**
+     * Indicates if the menu item is currently available.
+     */
     private boolean availability;
+
+    /**
+     * Specifies any potential allergens associated with the menu item.
+     */
 
     @Enumerated(EnumType.STRING)
     private AllergyType allergy;
+
+    /**
+     * Enum representing different types of allergens.
+     */
 
     public enum AllergyType {
         DAIRY,        // Dishes that contain dairy 
@@ -31,8 +78,25 @@ public class MenuItems {
         MILK   // Dishes that contain milk
     } 
 
+    /**
+     * Default constructor for Menu Items.
+     */
     protected MenuItems() {}
 
+    /**
+     * Constructor to initialize a menu item with all attributes.
+     * 
+     * @param name        The name of the menu item.
+     * @param description The description of the menu item.
+     * @param price       The price of the menu item.
+     * @param category    The category of the menu item.
+     * @param calories    The calorie count of the menu item.
+     * @param vegetarian  Whether the item is vegetarian.
+     * @param glutenFree  Whether the item is gluten-free.
+     * @param availability Whether the item is available.
+     * @param allergy     The allergy type associated with the menu item.
+     */
+    
     private MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, AllergyType allergy) {
         this.name = name;
         this.description = description;
@@ -44,6 +108,8 @@ public class MenuItems {
         this.availability = availability;
         this.allergy = allergy;
     }
+
+    // Getter and Setter methods.
     
     public String getName() {
         return name;
