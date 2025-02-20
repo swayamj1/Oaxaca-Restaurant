@@ -97,7 +97,7 @@ public class MenuItems {
      * @param allergen     The allergen type associated with the menu item.
      */
     
-    private MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, allergenType allergen) {
+    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, allergenType allergen) {
         this.name = name;
         this.description = description;
         this.price = price;

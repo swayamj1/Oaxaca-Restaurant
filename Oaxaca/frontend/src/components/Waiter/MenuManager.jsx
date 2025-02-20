@@ -69,7 +69,10 @@ const MenuManager = () => {
   }, []);
 
   const addMenuItem = () => {
-    axios.post("http://localhost:8080/menuItems", newMenuItem)
+    axios.post("http://localhost:8080/menuItems", newMenuItem, {
+      headers: {
+        "Content-Type": "application/json"
+      }})
       .then((response) => {
         setMenuItems((prevMenuItems) => [...prevMenuItems, response.data]);
         // Reset form after adding
