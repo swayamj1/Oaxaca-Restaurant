@@ -97,7 +97,7 @@ public class MenuItems {
      * @param allergens     The Allergens type associated with the menu item.
      */
     
-    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, allergensType Allergens) {
+    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, allergensType allergens) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -110,6 +110,9 @@ public class MenuItems {
     }
 
     // Getter and Setter methods.
+    public long getItem_id() {
+        return item_id;
+    }
     
     public String getName() {
         return name;

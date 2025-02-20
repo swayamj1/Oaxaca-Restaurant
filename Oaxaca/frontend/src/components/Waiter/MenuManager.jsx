@@ -74,6 +74,7 @@ const MenuManager = () => {
         "Content-Type": "application/json"
       }})
       .then((response) => {
+        console.log("Fetched menu items:", response.data); // Log fetched data
         setMenuItems((prevMenuItems) => [...prevMenuItems, response.data]);
         // Reset form after adding
         setNewMenuItem({
@@ -92,6 +93,12 @@ const MenuManager = () => {
   };
 
   const deleteItem = (deleteId) => {
+    console.log("Delete ID:", deleteId);
+
+    if (!deleteId) {
+      console.error("Invalid ID:", deleteId);
+      return;
+    }
   axios.delete(`http://localhost:8080/api/menu/${deleteId}`)
     .then(() => {
       setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.item_id !== deleteId));
