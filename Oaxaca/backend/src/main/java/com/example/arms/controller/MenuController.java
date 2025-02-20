@@ -31,7 +31,7 @@ public class MenuController {
         return menuService.addMenuItem(item);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{item_id}")
     public void deleteMenuItem(@PathVariable Long item_id) {
         menuService.deleteMenuItem(item_id);
     }

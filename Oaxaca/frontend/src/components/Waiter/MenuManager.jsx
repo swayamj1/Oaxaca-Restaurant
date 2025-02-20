@@ -4,7 +4,6 @@ import { Restaurant as MenuIcon } from '@mui/icons-material';
 import DeleteIcon from "@mui/icons-material/Delete";
 
 import axios from "axios"; // to call backend
-import SockJS from 'sockjs-client';
 import { Client } from '@stomp/stompjs';  
 
 const MenuManager = () => {
@@ -22,7 +21,7 @@ const MenuManager = () => {
   });
 
   useEffect(() => {
-    axios.get("http://localhost:8080/api/menu")
+    axios.get("/api/menu")
       .then((response) => {
         console.log(response);
         setMenuItems(response.data); //assuming backend returns array of items
@@ -30,35 +29,35 @@ const MenuManager = () => {
       .catch((error) => console.error("Error fetching menu:", error));
   
          // Set up STOMP connection to the WebSocket
-    const client = new Client({
-      brokerURL: 'ws://localhost:8080/ws', 
-      debug: function (str) {
-        console.log('STOMP: ' + str);
-      },
-      reconnectDelay: 5000,
-      heartbeatIncoming: 4000,
-      heartbeatOutgoing: 4000,
-      onConnect: () => {
-        console.log('Connected to WebSocket');
-        client.subscribe('/topic/menu', (message) => {
-          try {
-            const updatedMenuItems = JSON.parse(message.body);
-            setMenuItems(updatedMenuItems);
-          } catch (error) {
-            console.error('Error processing WebSocket message:', error);
+         const client = new Client({
+          brokerURL: 'ws://localhost:5173/topic', // Use the proxy path
+          debug: function (str) {
+            console.log('STOMP: ' + str);
+          },
+          reconnectDelay: 5000,
+          heartbeatIncoming: 4000,
+          heartbeatOutgoing: 4000,
+          onConnect: () => {
+            console.log('Connected to WebSocket');
+            client.subscribe('/topic/menu', (message) => {
+              try {
+                const updatedMenuItems = JSON.parse(message.body);
+                setMenuItems(updatedMenuItems);
+              } catch (error) {
+                console.error('Error processing WebSocket message:', error);
+              }
+            });
+          },
+          onStompError: (frame) => {
+            console.error('STOMP error:', frame);
+            // Fetch menu items again if there's an error
+            axios.get("/api/menu")
+              .then((response) => {
+                setMenuItems(response.data);
+              })
+              .catch((error) => console.error("Error fetching menu:", error));
           }
         });
-      },
-      onStompError: (frame) => {
-        console.error('STOMP error:', frame);
-        //fetch menu items again if there's an error
-        axios.get("http://localhost:8080/api/menu")
-          .then((response) => {
-            setMenuItems(response.data);
-          })
-          .catch((error) => console.error("Error fetching menu:", error));
-      }
-    });
 
     client.activate();
 
@@ -68,28 +67,6 @@ const MenuManager = () => {
       }
     };
   }, []);
-  
-
-  // // Function to add new menu item
-  // const addMenuItem = () => {
-  //   // --> call backend API here
-  //   // Mock by adding to local state
-  //   setMenuItems([...menuItems, newMenuItem]);
-  //   // Reset fields
-  //   setNewMenuItem({
-  //     name: "",
-  //     price: "",
-  //     category: "",
-  //     allergen: "",
-  //     calories: "",
-  //     description: "",
-  //   });
-  // };
-  // // (temp) Function to delete an item from the menu
-  // const deleteItem = (deleteId) => {
-  //   setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.id !== deleteId));
-  //   console.log(`Deleted item ID: ${id}`);
-  // };
 
   const addMenuItem = () => {
     axios.post("http://localhost:8080/menuItems", newMenuItem)
