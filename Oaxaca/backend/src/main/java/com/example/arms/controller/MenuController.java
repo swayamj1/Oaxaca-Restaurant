@@ -8,6 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/menu")
+@CrossOrigin(origins = "*") 
 public class MenuController {
     private final MenuService menuService;
 
@@ -31,8 +32,8 @@ public class MenuController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteMenuItem(@PathVariable Long id) {
-        menuService.deleteMenuItem(id);
+    public void deleteMenuItem(@PathVariable Long item_id) {
+        menuService.deleteMenuItem(item_id);
     }
 
 

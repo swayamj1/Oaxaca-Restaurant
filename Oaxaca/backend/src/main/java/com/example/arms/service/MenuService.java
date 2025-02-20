@@ -22,8 +22,8 @@ public class MenuService {
         return menuRepository.save(item);
     }
 
-    public void deleteMenuItem(Long id) {
-        menuRepository.deleteById(id);
+    public void deleteMenuItem(Long item_id) {
+        menuRepository.deleteById(item_id);
     }
 
     public List<MenuItems> getAvailableMenuItems() {
@@ -42,7 +42,7 @@ public class MenuService {
         return menuRepository.findByCategory(category);
     }
 
-    public List<MenuItems> getItemsByAllergy(MenuItems.AllergyType allergy) {
-        return menuRepository.findByAllergy(allergy);
+    public List<MenuItems> getItemsByallergen(MenuItems.allergenType allergen) {
+        return menuRepository.findByallergen(allergen);
     }
 }

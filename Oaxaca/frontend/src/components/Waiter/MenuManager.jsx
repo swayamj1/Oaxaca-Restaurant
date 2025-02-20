@@ -1,9 +1,11 @@
-import React, { useState } from "react";
-import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid, MenuItem, IconButton } from "@mui/material";
+import React, { useState, useEffect } from "react";
+import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid, MenuItem, IconButton, FormControlLabel, Checkbox } from "@mui/material";
 import { Restaurant as MenuIcon } from '@mui/icons-material';
 import DeleteIcon from "@mui/icons-material/Delete";
 
 import axios from "axios"; // to call backend
+import SockJS from 'sockjs-client';
+import { Client } from '@stomp/stompjs';  
 
 const MenuManager = () => {
   // States
@@ -12,47 +14,111 @@ const MenuManager = () => {
     name: "",
     price: "",
     category: "",
-    allergens: "",
+    allergen: "",
     description: "",
+    vegetarian: false,
+    gluten_free: false,
+    availability: false
   });
 
-  // Function to add new menu item
-  const addMenuItem = () => {
-    // --> call backend API here
-    // Mock by adding to local state
-    setMenuItems([...menuItems, newMenuItem]);
-    // Reset fields
-    setNewMenuItem({
-      name: "",
-      price: "",
-      category: "",
-      allergens: "",
-      calories: "",
-      description: "",
+  useEffect(() => {
+    axios.get("http://localhost:8080/api/menu")
+      .then((response) => {
+        console.log(response);
+        setMenuItems(response.data); //assuming backend returns array of items
+      })
+      .catch((error) => console.error("Error fetching menu:", error));
+  
+         // Set up STOMP connection to the WebSocket
+    const client = new Client({
+      brokerURL: 'ws://localhost:8080/ws', 
+      debug: function (str) {
+        console.log('STOMP: ' + str);
+      },
+      reconnectDelay: 5000,
+      heartbeatIncoming: 4000,
+      heartbeatOutgoing: 4000,
+      onConnect: () => {
+        console.log('Connected to WebSocket');
+        client.subscribe('/topic/menu', (message) => {
+          try {
+            const updatedMenuItems = JSON.parse(message.body);
+            setMenuItems(updatedMenuItems);
+          } catch (error) {
+            console.error('Error processing WebSocket message:', error);
+          }
+        });
+      },
+      onStompError: (frame) => {
+        console.error('STOMP error:', frame);
+        //fetch menu items again if there's an error
+        axios.get("http://localhost:8080/api/menu")
+          .then((response) => {
+            setMenuItems(response.data);
+          })
+          .catch((error) => console.error("Error fetching menu:", error));
+      }
     });
-  };
-  // (temp) Function to delete an item from the menu
-  const deleteItem = (deleteId) => {
-    setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.id !== deleteId));
-    console.log(`Deleted item ID: ${id}`);
+
+    client.activate();
+
+    return () => {
+      if (client) {
+        client.deactivate();
+      }
+    };
+  }, []);
+  
+
+  // // Function to add new menu item
+  // const addMenuItem = () => {
+  //   // --> call backend API here
+  //   // Mock by adding to local state
+  //   setMenuItems([...menuItems, newMenuItem]);
+  //   // Reset fields
+  //   setNewMenuItem({
+  //     name: "",
+  //     price: "",
+  //     category: "",
+  //     allergen: "",
+  //     calories: "",
+  //     description: "",
+  //   });
+  // };
+  // // (temp) Function to delete an item from the menu
+  // const deleteItem = (deleteId) => {
+  //   setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.id !== deleteId));
+  //   console.log(`Deleted item ID: ${id}`);
+  // };
+
+  const addMenuItem = () => {
+    axios.post("http://localhost:8080/menuItems", newMenuItem)
+      .then((response) => {
+        setMenuItems((prevMenuItems) => [...prevMenuItems, response.data]);
+        // Reset form after adding
+        setNewMenuItem({
+          name: "",
+          price: "",
+          category: "",
+          allergen: "",
+          calories: "",
+          description: "",
+          vegetarian: false,
+          gluten_free: false,
+          availability: false,
+        });
+      })
+      .catch((error) => console.error("Error adding item:", error));
   };
 
-  /* FOR WHEN API IS AVAILABLE
-  const addMenuItem = (newMenuItem) => {
-  axios.post("http://localhost:8080/menuItems", newItem)
-    .then((response) => {
-      setMenuItems((prevMenuItems) => [...prevMenuItems, response.data]); // Use backend's ID
-    })
-    .catch((error) => console.error("Error adding item:", error));
-  };
   const deleteItem = (deleteId) => {
   axios.delete(`http://localhost:8080/menuItems/${deleteId}`)
     .then(() => {
-      setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.id !== deleteId));
+      setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.item_id !== deleteId));
     })
     .catch((error) => console.error("Error deleting item:", error));
   };
-  */
+  
 
   const viewMenu = () => {
     window.open('/menu.html', '_blank');
@@ -107,9 +173,9 @@ const MenuManager = () => {
               <MenuItem value="drink">Drinks</MenuItem>
             </TextField>
             <TextField
-              label="Allergens"
-              value={newMenuItem.allergens}
-              onChange={(e) => setNewMenuItem({ ...newMenuItem, allergens: e.target.value })}
+              label="allergen"
+              value={newMenuItem.allergen}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, allergen: e.target.value })}
               fullWidth
               margin="normal"
             />
@@ -117,7 +183,7 @@ const MenuManager = () => {
               label="Calories"
               type="number"
               value={newMenuItem.calories}
-              onChange={(e) => setNewMenuItem({ ...newMenuItem, calories: e.target.value })}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, calories: parseInt(e.target.value, 10) || "" })}
               fullWidth
               margin="normal"
             />
@@ -130,10 +196,37 @@ const MenuManager = () => {
               multiline
               rows={3}
             />
+            <FormControlLabel
+              control={
+                <Checkbox 
+                  checked={newMenuItem.vegetarian} 
+                  onChange={(e) => setNewMenuItem({...newMenuItem, vegetarian: e.target.checked})} 
+                />
+              }
+              label="Vegetarian"
+            />
+            <FormControlLabel
+              control={
+                <Checkbox 
+                  checked={newMenuItem.gluten_free} 
+                  onChange={(e) => setNewMenuItem({...newMenuItem, gluten_free: e.target.checked})} 
+                />
+              }
+              label="Gluten-Free"
+            />
+            <FormControlLabel
+              control={
+                <Checkbox 
+                  checked={newMenuItem.availability} 
+                  onChange={(e) => setNewMenuItem({...newMenuItem, availability: e.target.checked})} 
+                />
+              }
+              label="Available"
+            />
             <Button 
               variant="contained" 
               color="primary" 
-              onClick={addMenuItem}
+              onClick={() => addMenuItem()}
               sx={{ mt: 2 }}
               fullWidth
             >
@@ -155,13 +248,13 @@ const MenuManager = () => {
                     {/* Wrapper for Name and Delete Button */}
                     <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
                       <Typography variant="h6" sx={{ flexGrow: 1 }}>{item.name}</Typography>
-                      <IconButton onClick={() => deleteItem(item.id)} color="error">
+                      <IconButton onClick={() => deleteItem(item.item_id)} color="error">
                         <DeleteIcon />
                       </IconButton>
                     </Box>                    
                     <Typography variant="body2">Price: £{item.price}</Typography>
                     <Typography variant="body2">Category: {item.category}</Typography>
-                    <Typography variant="body2">Allergens: {item.allergens}</Typography>
+                    <Typography variant="body2">allergen: {item.allergen}</Typography>
                     <Typography variant="body2">Calories: {item.calories}</Typography>
                     <Typography variant="body2">Description: {item.description}</Typography>
                   </ListItem>

@@ -63,13 +63,13 @@ public class MenuItems {
      */
 
     @Enumerated(EnumType.STRING)
-    private AllergyType allergy;
+    private allergenType allergen;
 
     /**
      * Enum representing different types of allergens.
      */
 
-    public enum AllergyType {
+    public enum allergenType {
         DAIRY,        // Dishes that contain dairy 
         FISH,    // Dishes that contain fish
         WHEAT,   // Dishes that contain wheat
@@ -94,10 +94,10 @@ public class MenuItems {
      * @param vegetarian  Whether the item is vegetarian.
      * @param glutenFree  Whether the item is gluten-free.
      * @param availability Whether the item is available.
-     * @param allergy     The allergy type associated with the menu item.
+     * @param allergen     The allergen type associated with the menu item.
      */
     
-    private MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, AllergyType allergy) {
+    private MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, allergenType allergen) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -106,7 +106,7 @@ public class MenuItems {
         this.vegetarian = vegetarian;
         this.glutenFree = glutenFree;
         this.availability = availability;
-        this.allergy = allergy;
+        this.allergen = allergen;
     }
 
     // Getter and Setter methods.
@@ -167,7 +167,7 @@ public class MenuItems {
         this.glutenFree = glutenFree;
     }
 
-    public boolean isAvailabile() {
+    public boolean isAvailable() {
         return availability;
     }
 
@@ -175,12 +175,12 @@ public class MenuItems {
         this.availability = availability;
     }
 
-    public AllergyType getAllergy() {
-        return allergy;
+    public allergenType getallergen() {
+        return allergen;
     }
 
-    public void setAllergy(AllergyType allergy) {
-        this.allergy = allergy;
+    public void setallergen(allergenType allergen) {
+        this.allergen = allergen;
     }
 
 }
