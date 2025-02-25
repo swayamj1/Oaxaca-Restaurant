@@ -42,7 +42,7 @@ public class MenuService {
         return menuRepository.findByCategory(category);
     }
 
-    public List<MenuItems> getItemsByAllergens(MenuItems.allergensType allergens) {
+    public List<MenuItems> getItemsByAllergens(List<String> allergens) {
         return menuRepository.findByAllergens(allergens);
     }
 }

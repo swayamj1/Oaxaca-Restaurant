@@ -1,5 +1,7 @@
 package com.example.arms.model;
 
+import java.util.List;
+
 import jakarta.persistence.*;
 
 /**
@@ -59,24 +61,13 @@ public class MenuItems {
     private boolean availability;
 
     /**
-     * Specifies any potential Allergens associated with the menu item.
+     * List of allergens associated with the menu item.
+     * Stored as a separate table using @ElementCollection.
      */
-
-    @Enumerated(EnumType.STRING)
-    private allergensType allergens;
-
-    /**
-     * Enum representing different types of Allergens.
-     */
-
-    public enum allergensType {
-        DAIRY,        // Dishes that contain dairy 
-        FISH,    // Dishes that contain fish
-        WHEAT,   // Dishes that contain wheat
-        PEANUTS,    // Dishes that contain peanuts
-        SOYBEANS,   // Dishes that contain soybeans
-        MILK   // Dishes that contain milk
-    } 
+    @ElementCollection
+    @CollectionTable(name = "menu_allergens", joinColumns = @JoinColumn(name = "menu_item_id"))
+    @Column(name = "allergen")
+    private List<String> allergens;
 
     /**
      * Default constructor for Menu Items.
@@ -97,7 +88,7 @@ public class MenuItems {
      * @param allergens     The Allergens type associated with the menu item.
      */
     
-    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, allergensType allergens) {
+    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, List<String> allergens) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -178,11 +169,11 @@ public class MenuItems {
         this.availability = availability;
     }
 
-    public allergensType getAllergens() {
+    public List<String> getAllergens() {
         return allergens;
     }
 
-    public void setAllergens(allergensType allergens) {
+    public void setAllergens(List<String> allergens) {
         this.allergens = allergens;
     }
 
