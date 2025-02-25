@@ -127,12 +127,24 @@ const MenuManager = () => {
               <MenuItem value="drink">Drinks</MenuItem>
             </TextField>
             <TextField
-              label="Allergens"
+              label="Allergen"
+              select
               value={newMenuItem.allergens}
               onChange={(e) => setNewMenuItem({ ...newMenuItem, allergens: e.target.value })}
               fullWidth
               margin="normal"
-            />
+            >
+              <MenuItem value="none">None</MenuItem>
+              <MenuItem value="gluten">Gluten</MenuItem>
+              <MenuItem value="peanuts">Peanuts</MenuItem>
+              <MenuItem value="tree_nuts">Tree Nuts</MenuItem>
+              <MenuItem value="dairy">Dairy</MenuItem>
+              <MenuItem value="soy">Soy</MenuItem>
+              <MenuItem value="shellfish">Shellfish</MenuItem>
+              <MenuItem value="eggs">Eggs</MenuItem>
+              <MenuItem value="fish">Fish</MenuItem>
+              <MenuItem value="sesame">Sesame</MenuItem>
+            </TextField>
             <TextField
               label="Calories"
               type="number"
