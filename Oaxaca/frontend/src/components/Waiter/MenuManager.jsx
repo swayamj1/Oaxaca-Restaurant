@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid, MenuItem, IconButton, FormControlLabel, Checkbox } from "@mui/material";
+import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid, MenuItem, IconButton, FormGroup, FormControlLabel, Checkbox } from "@mui/material";
 import { Restaurant as MenuIcon } from '@mui/icons-material';
 import DeleteIcon from "@mui/icons-material/Delete";
 
@@ -13,13 +13,17 @@ const MenuManager = () => {
     name: "",
     price: "",
     category: "",
-    allergens: "",
+    allergens: [],
+    calories: "",
     description: "",
     vegetarian: false,
     gluten_free: false,
     availability: false
   });
+  const [allergenOptions, setAllergenOptions] = useState([]);
 
+
+  // To fetch menu from backend
   useEffect(() => {
     axios.get("/api/menu")
       .then((response) => {
@@ -27,47 +31,9 @@ const MenuManager = () => {
         setMenuItems(response.data); //assuming backend returns array of items
       })
       .catch((error) => console.error("Error fetching menu:", error));
-  
-         // Set up STOMP connection to the WebSocket
-         const client = new Client({
-          brokerURL: 'ws://localhost:5173/topic', // Use the proxy path
-          debug: function (str) {
-            console.log('STOMP: ' + str);
-          },
-          reconnectDelay: 5000,
-          heartbeatIncoming: 4000,
-          heartbeatOutgoing: 4000,
-          onConnect: () => {
-            console.log('Connected to WebSocket');
-            client.subscribe('/topic/menu', (message) => {
-              try {
-                const updatedMenuItems = JSON.parse(message.body);
-                setMenuItems(updatedMenuItems);
-              } catch (error) {
-                console.error('Error processing WebSocket message:', error);
-              }
-            });
-          },
-          onStompError: (frame) => {
-            console.error('STOMP error:', frame);
-            // Fetch menu items again if there's an error
-            axios.get("/api/menu")
-              .then((response) => {
-                setMenuItems(response.data);
-              })
-              .catch((error) => console.error("Error fetching menu:", error));
-          }
-        });
+  }, [setMenuItems]);
 
-    client.activate();
-
-    return () => {
-      if (client) {
-        client.deactivate();
-      }
-    };
-  }, []);
-
+  // Adding Menu Items
   const addMenuItem = () => {
     axios.post("http://localhost:8080/api/menu", newMenuItem, {
       headers: {
@@ -92,6 +58,7 @@ const MenuManager = () => {
       .catch((error) => console.error("Error adding item:", error));
   };
 
+  // Delete Menu Item
   const deleteItem = (deleteId) => {
     console.log("Delete ID:", deleteId);
 
@@ -106,7 +73,7 @@ const MenuManager = () => {
     .catch((error) => console.error("Error deleting item:", error));
   };
   
-
+  // View Current Menu
   const viewMenu = () => {
     window.open('/menu.html', '_blank');
   };
@@ -244,6 +211,9 @@ const MenuManager = () => {
                     <Typography variant="body2">Allergens: {item.allergens}</Typography>
                     <Typography variant="body2">Calories: {item.calories}</Typography>
                     <Typography variant="body2">Description: {item.description}</Typography>
+                    <Typography variant="body2">Vegetarian: {item.vegetarian ? "Yes" : "No"}</Typography>
+                    <Typography variant="body2">Gluten Free: {item.gluten_free ? "Yes" : "No"}</Typography>
+                    <Typography variant="body2">Available: {item.availability ? "Yes" : "No"}</Typography>
                   </ListItem>
                 ))
               )}

@@ -43,9 +43,6 @@ public class MenuService {
     }
 
     public List<MenuItems> getItemsByAllergens(MenuItems.allergensType allergens) {
-        // Convert allergenType to String
-        String allergenAsString = allergens.name();
-
         return menuRepository.findByAllergens(allergens);
     }
 }
