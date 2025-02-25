@@ -20,9 +20,7 @@ const MenuManager = () => {
     gluten_free: false,
     availability: false
   });
-  const [allergenOptions, setAllergenOptions] = useState([]);
-
-
+  
   // To fetch menu from backend
   useEffect(() => {
     axios.get("/api/menu")
@@ -104,6 +102,33 @@ const MenuManager = () => {
               fullWidth
               margin="normal"
             />
+            <FormControlLabel
+              control={
+                <Checkbox 
+                  checked={newMenuItem.vegetarian} 
+                  onChange={(e) => setNewMenuItem({...newMenuItem, vegetarian: e.target.checked})} 
+                />
+              }
+              label="Vegetarian"
+            />
+            <FormControlLabel
+              control={
+                <Checkbox 
+                  checked={newMenuItem.gluten_free} 
+                  onChange={(e) => setNewMenuItem({...newMenuItem, gluten_free: e.target.checked})} 
+                />
+              }
+              label="Gluten-Free"
+            />
+           <TextField
+              label="Description"
+              value={newMenuItem.description}
+              onChange={(e) => setNewMenuItem({ ...newMenuItem, description: e.target.value })}
+              fullWidth
+              margin="normal"
+              multiline
+              rows={3}
+            />
             <TextField
               label="Price"
               type="number"
@@ -126,25 +151,34 @@ const MenuManager = () => {
               <MenuItem value="desserts">Desserts</MenuItem>
               <MenuItem value="drink">Drinks</MenuItem>
             </TextField>
-            <TextField
-              label="Allergen"
-              select
-              value={newMenuItem.allergens}
-              onChange={(e) => setNewMenuItem({ ...newMenuItem, allergens: e.target.value })}
-              fullWidth
-              margin="normal"
+            <FormGroup>
+            <Typography 
+              variant="h8" 
+              sx={{ mb: 0, mt: 1, color: 'text.secondary' }}
             >
-              <MenuItem value="none">None</MenuItem>
-              <MenuItem value="gluten">Gluten</MenuItem>
-              <MenuItem value="peanuts">Peanuts</MenuItem>
-              <MenuItem value="tree_nuts">Tree Nuts</MenuItem>
-              <MenuItem value="dairy">Dairy</MenuItem>
-              <MenuItem value="soy">Soy</MenuItem>
-              <MenuItem value="shellfish">Shellfish</MenuItem>
-              <MenuItem value="eggs">Eggs</MenuItem>
-              <MenuItem value="fish">Fish</MenuItem>
-              <MenuItem value="sesame">Sesame</MenuItem>
-            </TextField>
+              Allergens
+            </Typography>
+              <Grid container spacing={2}>
+                {["Gluten", "Peanuts", "Tree Nuts", "Dairy", "Soy", "Shellfish", "Eggs", "Fish", "Sesame"].map((allergen, index) => (
+                  <Grid item xs={6} sm={4} md={3} key={index}>
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          checked={newMenuItem.allergens.includes(allergen)}
+                          onChange={(e) => {
+                            const updatedAllergens = e.target.checked
+                              ? [...newMenuItem.allergens, allergen]
+                              : newMenuItem.allergens.filter((a) => a !== allergen);
+                            setNewMenuItem({ ...newMenuItem, allergens: updatedAllergens });
+                          }}
+                        />
+                      }
+                      label={allergen.charAt(0).toUpperCase() + allergen.slice(1)}
+                    />
+                  </Grid>
+                ))}
+              </Grid>
+            </FormGroup>
             <TextField
               label="Calories"
               type="number"
@@ -152,33 +186,6 @@ const MenuManager = () => {
               onChange={(e) => setNewMenuItem({ ...newMenuItem, calories: parseInt(e.target.value, 10) || "" })}
               fullWidth
               margin="normal"
-            />
-            <TextField
-              label="Description"
-              value={newMenuItem.description}
-              onChange={(e) => setNewMenuItem({ ...newMenuItem, description: e.target.value })}
-              fullWidth
-              margin="normal"
-              multiline
-              rows={3}
-            />
-            <FormControlLabel
-              control={
-                <Checkbox 
-                  checked={newMenuItem.vegetarian} 
-                  onChange={(e) => setNewMenuItem({...newMenuItem, vegetarian: e.target.checked})} 
-                />
-              }
-              label="Vegetarian"
-            />
-            <FormControlLabel
-              control={
-                <Checkbox 
-                  checked={newMenuItem.gluten_free} 
-                  onChange={(e) => setNewMenuItem({...newMenuItem, gluten_free: e.target.checked})} 
-                />
-              }
-              label="Gluten-Free"
             />
             <FormControlLabel
               control={
@@ -218,13 +225,15 @@ const MenuManager = () => {
                         <DeleteIcon />
                       </IconButton>
                     </Box>                    
-                    <Typography variant="body2">Price: £{item.price}</Typography>
-                    <Typography variant="body2">Category: {item.category}</Typography>
-                    <Typography variant="body2">Allergens: {item.allergens}</Typography>
-                    <Typography variant="body2">Calories: {item.calories}</Typography>
-                    <Typography variant="body2">Description: {item.description}</Typography>
                     <Typography variant="body2">Vegetarian: {item.vegetarian ? "Yes" : "No"}</Typography>
                     <Typography variant="body2">Gluten Free: {item.gluten_free ? "Yes" : "No"}</Typography>
+                    <Typography variant="body2">Description: {item.description}</Typography>
+                    <Typography variant="body2">Price: £{item.price}</Typography>
+                    <Typography variant="body2">Category: {item.category}</Typography>
+                    <Typography variant="body2">
+                      Allergens: {item.allergens.length > 0 ? item.allergens.join(", ") : "None"}
+                    </Typography>
+                    <Typography variant="body2">Calories: {item.calories}</Typography>
                     <Typography variant="body2">Available: {item.availability ? "Yes" : "No"}</Typography>
                   </ListItem>
                 ))

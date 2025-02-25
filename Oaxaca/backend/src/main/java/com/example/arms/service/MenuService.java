@@ -43,6 +43,6 @@ public class MenuService {
     }
 
     public List<MenuItems> getItemsByAllergens(List<String> allergens) {
-        return menuRepository.findByAllergens(allergens);
+        return menuRepository.findByAllergensIn(allergens);
     }
 }
