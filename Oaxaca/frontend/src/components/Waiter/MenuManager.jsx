@@ -13,7 +13,7 @@ const MenuManager = () => {
     name: "",
     price: "",
     category: "",
-    allergens: [],
+    allergens: "",
     calories: "",
     description: "",
     vegetarian: false,
@@ -164,12 +164,26 @@ const MenuManager = () => {
                     <FormControlLabel
                       control={
                         <Checkbox
-                          checked={newMenuItem.allergens.includes(allergen)}
+                          checked={newMenuItem.allergens ? newMenuItem.allergens.includes(allergen) : false}
                           onChange={(e) => {
-                            const updatedAllergens = e.target.checked
-                              ? [...newMenuItem.allergens, allergen]
-                              : newMenuItem.allergens.filter((a) => a !== allergen);
-                            setNewMenuItem({ ...newMenuItem, allergens: updatedAllergens });
+                            // Get current allergens as array
+                            const currentAllergens = newMenuItem.allergens 
+                              ? newMenuItem.allergens.split(', ').filter(a => a.trim() !== '')
+                              : [];
+                            
+                            // Update the array based on checkbox
+                            let updatedAllergens;
+                            if (e.target.checked) {
+                              updatedAllergens = [...currentAllergens, allergen];
+                            } else {
+                              updatedAllergens = currentAllergens.filter(a => a !== allergen);
+                            }
+                            
+                            // Convert back to string and update state
+                            setNewMenuItem({ 
+                              ...newMenuItem, 
+                              allergens: updatedAllergens.join(', ') 
+                            });
                           }}
                         />
                       }
@@ -231,7 +245,9 @@ const MenuManager = () => {
                     <Typography variant="body2">Price: £{item.price}</Typography>
                     <Typography variant="body2">Category: {item.category}</Typography>
                     <Typography variant="body2">
-                      Allergens: {item.allergens.length > 0 ? item.allergens.join(", ") : "None"}
+                      Allergens: {Array.isArray(item.allergens) 
+                        ? (item.allergens.length > 0 ? item.allergens.join(", ") : "None") 
+                        : (item.allergens && item.allergens !== "None" ? item.allergens : "None")}
                     </Typography>
                     <Typography variant="body2">Calories: {item.calories}</Typography>
                     <Typography variant="body2">Available: {item.availability ? "Yes" : "No"}</Typography>
