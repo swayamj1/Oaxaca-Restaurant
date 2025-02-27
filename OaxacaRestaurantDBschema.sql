@@ -1,7 +1,17 @@
--- Create Customers Table
+-- Create Restaurant_Tables Table
+DROP TABLE IF EXISTS restaurant_tables CASCADE;
+
+CREATE TABLE Restaurant_Table (
+    id SERIAL PRIMARY KEY,
+    table_number INT UNIQUE,
+    seats INT,
+    status VARCHAR(50) CHECK (status IN ('FREE', 'OCCUPIED', 'NEEDS_HELP'))
+);
+
+-- Create Customer Table
 DROP TABLE IF EXISTS Customers CASCADE;
 
-CREATE TABLE Customers (
+CREATE TABLE Customer (
     customer_id SERIAL PRIMARY KEY,
     name VARCHAR(100),
     phone_number VARCHAR(20) UNIQUE,
@@ -10,6 +20,8 @@ CREATE TABLE Customers (
 );
 
 -- Create Menu_Items Table
+DROP TABLE IF EXISTS Menu_Items CASCADE;
+
 CREATE TABLE Menu_Items (
     item_id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -23,6 +35,7 @@ CREATE TABLE Menu_Items (
     availability BOOLEAN DEFAULT TRUE
 );
 
+DROP TABLE IF EXISTS Orders CASCADE;
 CREATE TABLE Orders (
     order_id SERIAL PRIMARY KEY,
     customer_id INT REFERENCES Customers(customer_id) ON DELETE SET NULL,
@@ -48,6 +61,7 @@ FOR EACH ROW
 EXECUTE FUNCTION update_timestamp();
 
 -- Create Order_Items Table
+DROP TABLE IF EXISTS Order_Items CASCADE;
 CREATE TABLE Order_Items (
     order_item_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
@@ -58,7 +72,8 @@ CREATE TABLE Order_Items (
 );
 
 -- Create Waiters Table
-CREATE TABLE Waiters (
+DROP TABLE IF EXISTS Waiter CASCADE;
+CREATE TABLE Waiter (
     waiter_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE,
@@ -66,6 +81,7 @@ CREATE TABLE Waiters (
 );
 
 -- Create Kitchen_Staff Table
+DROP TABLE IF EXISTS Kitchen_Staff CASCADE;
 CREATE TABLE Kitchen_Staff (
     staff_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -74,6 +90,7 @@ CREATE TABLE Kitchen_Staff (
 );
 
 -- Create Order_Tracking Table
+DROP TABLE IF EXISTS Order_Tracking CASCADE;
 CREATE TABLE Order_Tracking (
     tracking_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
@@ -84,6 +101,7 @@ CREATE TABLE Order_Tracking (
 );
 
 -- Create Notifications Table
+DROP TABLE IF EXISTS Notifications CASCADE;
 CREATE TABLE Notifications (
     notification_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
@@ -94,6 +112,7 @@ CREATE TABLE Notifications (
 );
 
 -- Create Waiter Requests Table
+DROP TABLE IF EXISTS Waiter_Requests CASCADE;
 CREATE TABLE Waiter_Requests (
     request_id SERIAL PRIMARY KEY,
     customer_id INT REFERENCES Customers(customer_id) ON DELETE SET NULL,
@@ -104,6 +123,7 @@ CREATE TABLE Waiter_Requests (
 );
 
 -- Create Payments Table
+DROP TABLE IF EXISTS Payments CASCADE;
 CREATE TABLE Payments (
     payment_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
@@ -115,6 +135,7 @@ CREATE TABLE Payments (
 );
 
 -- Create Reviews Table
+DROP TABLE IF EXISTS Reviews CASCADE;
 CREATE TABLE Reviews (
     review_id SERIAL PRIMARY KEY,
     customer_id INT REFERENCES Customers(customer_id) ON DELETE SET NULL,
@@ -125,6 +146,7 @@ CREATE TABLE Reviews (
 );
 
 -- Create Delivery_Staff Table
+DROP TABLE IF EXISTS Delivery_Staff CASCADE;
 CREATE TABLE Delivery_Staff (
     staff_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -133,6 +155,7 @@ CREATE TABLE Delivery_Staff (
 );
 
 -- Create Delivery_Tracking Table
+DROP TABLE IF EXISTS Delivery_Tracking CASCADE;
 CREATE TABLE Delivery_Tracking (
     tracking_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
