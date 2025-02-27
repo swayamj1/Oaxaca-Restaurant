@@ -20,9 +20,8 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())  // Disable CSRF for development
             .cors(Customizer.withDefaults())
-            .headers(headers -> headers.frameOptions().disable())  // For H2 console
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/**", "/ws/**", "/topic/**", "/h2-console/**").permitAll()
+                .requestMatchers("/api/**", "/ws/**", "/topic/**").permitAll()
                 .anyRequest().permitAll()
             );
         
