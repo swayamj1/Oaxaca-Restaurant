@@ -1,6 +1,8 @@
 package com.example.arms.model;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.ArrayList;
 
 import jakarta.persistence.*;
 
@@ -61,13 +63,9 @@ public class MenuItems {
     private boolean availability;
 
     /**
-     * List of allergens associated with the menu item.
-     * Stored as a separate table using @ElementCollection.
+     * Allergens associated with the menu item as a comma-separated string.
      */
-    @ElementCollection
-    @CollectionTable(name = "menu_allergens", joinColumns = @JoinColumn(name = "menu_item_id"))
-    @Column(name = "allergen")
-    private List<String> allergens;
+    private String allergens;
 
     /**
      * Default constructor for Menu Items.
@@ -85,10 +83,25 @@ public class MenuItems {
      * @param vegetarian  Whether the item is vegetarian.
      * @param glutenFree  Whether the item is gluten-free.
      * @param availability Whether the item is available.
-     * @param allergens     The Allergens type associated with the menu item.
+     * @param allergens   The allergens as a list of strings.
      */
     
     public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, List<String> allergens) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.category = category;
+        this.calories = calories;
+        this.vegetarian = vegetarian;
+        this.glutenFree = glutenFree;
+        this.availability = availability;
+        this.allergens = allergens != null ? String.join(", ", allergens) : "";
+    }
+
+    /**
+     * Constructor to initialize a menu item with allergens as a string.
+     */
+    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, String allergens) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -169,12 +182,29 @@ public class MenuItems {
         this.availability = availability;
     }
 
-    public List<String> getAllergens() {
+    public String getAllergens() {
         return allergens;
     }
 
-    public void setAllergens(List<String> allergens) {
+    public void setAllergens(String allergens) {
         this.allergens = allergens;
     }
 
+    /**
+     * Get allergens as a list of strings.
+     */
+    @Transient
+    public List<String> getAllergensList() {
+        if (allergens == null || allergens.isEmpty()) {
+            return new ArrayList<>();
+        }
+        return Arrays.asList(allergens.split("\\s*,\\s*"));
+    }
+
+    /**
+     * Set allergens from a list of strings.
+     */
+    public void setAllergensList(List<String> allergensList) {
+        this.allergens = allergensList != null ? String.join(", ", allergensList) : "";
+    }
 }
