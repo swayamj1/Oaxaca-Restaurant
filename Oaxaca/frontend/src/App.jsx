@@ -9,6 +9,9 @@ function App() {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Oaxaca Restaurant
           </Typography>
+          <Button color="inherit" component={Link} to="/KitchenStaff">
+            Kitchen Staff View
+          </Button>
           <Button color="inherit" component={Link} to="/waiter">
             Waiter View
           </Button>
