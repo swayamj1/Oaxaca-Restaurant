@@ -11,12 +11,12 @@ import java.util.List;
 @Service
 public class TableService {
     private final TableRepository tableRepository;
-    private final SimpMessagingTemplate messagingTemplate;
+    private final WebSocketService webSocketService;
 
     @Autowired
-    public TableService(TableRepository tableRepository, SimpMessagingTemplate messagingTemplate) {
+    public TableService(TableRepository tableRepository, WebSocketService webSocketService) {
         this.tableRepository = tableRepository;
-        this.messagingTemplate = messagingTemplate;
+        this.webSocketService = webSocketService;
     }
 
     public List<RestaurantTable> getAllTables() {
@@ -30,8 +30,21 @@ public class TableService {
 
     public RestaurantTable save(RestaurantTable table) {
         validateTableStatus(table);
+        
+        // Check if status is changing and set lastStatusChangeTime if needed
+        RestaurantTable existingTable = tableRepository.findByTableNumber(table.getTableNumber())
+            .orElse(null);
+            
+        if (existingTable != null && existingTable.getStatus() != table.getStatus()) {
+            // Status is changing, ensure lastStatusChangeTime is updated
+            table.setLastStatusChangeTime(java.time.LocalDateTime.now());
+        } else if (table.getLastStatusChangeTime() == null) {
+            // New table or first status change
+            table.setLastStatusChangeTime(java.time.LocalDateTime.now());
+        }
+        
         table = tableRepository.save(table);
-        notifyTableUpdate();
+        notifyTableUpdate(table);
         return table;
     }
 
@@ -69,7 +82,12 @@ public class TableService {
         }
     }
 
-    private void notifyTableUpdate() {
-        messagingTemplate.convertAndSend("/topic/tables", getAllTables());
+    private void notifyTableUpdate(RestaurantTable table) {
+        // Broadcast specific table update
+        webSocketService.broadcastTableUpdate(table);
+        
+        // Also broadcast the full tables list update
+        List<RestaurantTable> allTables = getAllTables();
+        webSocketService.broadcastTableUpdate(allTables);
     }
 } 
