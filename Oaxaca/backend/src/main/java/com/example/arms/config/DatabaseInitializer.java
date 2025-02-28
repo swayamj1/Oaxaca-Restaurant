@@ -30,9 +30,17 @@ public class DatabaseInitializer {
         // Set continue on error to true to avoid issues if tables already exist
         resourceDatabasePopulator.setContinueOnError(true);
         
+        // Ensure scripts are executed immediately
+        resourceDatabasePopulator.setIgnoreFailedDrops(true);
+        
         DataSourceInitializer dataSourceInitializer = new DataSourceInitializer();
         dataSourceInitializer.setDataSource(dataSource);
         dataSourceInitializer.setDatabasePopulator(resourceDatabasePopulator);
+        
+        // Enable database initialization
+        dataSourceInitializer.setEnabled(true);
+        
+        System.out.println("SQL Initialization scripts configured");
         
         return dataSourceInitializer;
     }

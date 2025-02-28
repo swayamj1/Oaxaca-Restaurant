@@ -6,44 +6,150 @@ ARMS is a comprehensive restaurant management system that enables efficient comm
 ## Architecture
 - **Frontend**: React + Vite application
 - **Backend**: Spring Boot REST API
-- **Database**: MongoDB
+- **Database**: PostgreSQL
 - **Real-time Updates**: WebSocket (STOMP)
 
-## Quick Start
-See detailed setup instructions in the [frontend README](frontend/README.md).
+## Prerequisites
+- **Java Development Kit (JDK)**: JDK 17 or higher
+  - Verify with: `java -version`
+- **Node.js and npm**: Node.js v16 or higher
+  - Verify with: `node -v` and `npm -v`
+- **PostgreSQL**: PostgreSQL 12 or higher running on port 5432
+  - Verify with: `psql --version`
 
-1. Start MongoDB
-2. Start backend server:
+## Database Setup
+
+### Option 1: Using Docker (Recommended for First-Time Setup)
+The easiest way to set up the database is using Docker:
+
+1. Make sure Docker is installed on your system
+   - Verify with: `docker --version`
+
+2. From the project root, run:
    ```bash
-   ./mvnw spring-boot:run
+   cd TeamProject31/Oaxaca
+   docker-compose up -d
    ```
-3. Start frontend development server:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
+   
+3. The database will be automatically created with the correct name and schema.
+   - The SQL scripts will populate the database with sample menu items (Mexican food)
+   - No additional setup is required
+
+### Option 2: Manual PostgreSQL Setup
+
+1. Create a PostgreSQL database named "Oaxaca Restaurant" (with space)
+   ```sql
+   CREATE DATABASE "Oaxaca Restaurant";
    ```
+
+2. Configure PostgreSQL credentials in `backend/src/main/resources/application.properties`:
+   ```properties
+   spring.datasource.url=jdbc:postgresql://127.0.0.1:5432/Oaxaca%20Restaurant
+   spring.datasource.username=postgres
+   spring.datasource.password=Nightfire007|
+   ```
+
+3. The application will automatically initialize:
+   - Restaurant tables (from DataInitializer.java)
+   - Menu items (from MenuDataInitializer.java)
+   - Database schema (from SQL scripts)
+
+   No additional setup is required for sample data.
+
+4. If you need a separate database instance to avoid conflicts with teammates:
+   ```sql
+   CREATE DATABASE "Oaxaca_Restaurant_YourName";
+   ```
+   Then update your `application.properties` with your database name:
+   ```properties
+   spring.datasource.url=jdbc:postgresql://127.0.0.1:5432/Oaxaca_Restaurant_YourName
+   ```
+
+## Step-by-Step Setup Guide
+
+### 1. Clone the Repository
+```bash
+git clone https://gitlab.cim.rhul.ac.uk/TeamProject31/TeamProject31.git
+cd TeamProject31
+```
+
+### 2. Start the Backend Server
+```bash
+cd Oaxaca/backend
+./mvnw spring-boot:run
+```
+- If on Windows, use `mvnw.cmd` instead of `./mvnw`
+- If permission issues occur, run: `chmod +x mvnw`
+
+The backend should start on http://localhost:8080 with output similar to:
+```
+:: Spring Boot ::                (v3.2.2)
+YYYY-MM-DDThh:mm:ss.sssZ  INFO ... : Started ArmsApplication in X.XXX seconds
+```
+
+### 3. Start the Frontend Server
+In a new terminal:
+```bash
+cd TeamProject31/Oaxaca/frontend
+npm install
+npm run dev
+```
+
+The frontend should start on http://localhost:5173 with output similar to:
+```
+VITE vX.X.X ready in XXX ms
+➜  Local:   http://localhost:5173/
+```
+
+## Accessing the Application
+- **Customer Interface**: http://localhost:5173/customer
+- **Waiter Interface**: http://localhost:5173/waiter
+- **Kitchen Staff Interface**: http://localhost:5173/KitchenStaff
+
+## Troubleshooting
+
+### Database Connection Issues
+- Ensure PostgreSQL is running: `ps aux | grep postgres`
+- Check database credentials match in `application.properties`
+- Database name must be exactly "Oaxaca Restaurant" with the space
+
+### Backend Startup Issues
+- Ensure no other service is using port 8080: `lsof -i :8080`
+- Check Java version compatibility: `java -version`
+- Set JAVA_HOME environment variable correctly
+
+### Frontend Issues
+- If dependency errors occur:
+  ```bash
+  cd TeamProject31/Oaxaca/frontend
+  rm -rf node_modules
+  npm install
+  ```
+- Ensure backend is running before testing frontend features
 
 ## Project Structure
 ```
 Oaxaca/
-├── src/                        # Backend source files
-│   └── main/
-│       ├── java/
-│       │   └── com/example/arms/
-│       │       ├── model/      # Domain models
-│       │       ├── service/    # Business logic
-│       │       ├── controller/ # REST endpoints
-│       │       ├── repository/ # Data access
-│       │       └── config/     # Application config
-│       └── resources/          # Application properties
-├── frontend/                   # Frontend application
+├── backend/                     # Spring Boot backend
+│   ├── src/                     # Source files
+│   │   └── main/
+│   │       ├── java/           
+│   │       │   └── com/example/arms/
+│   │       │       ├── model/   # Domain models
+│   │       │       ├── service/ # Business logic
+│   │       │       ├── controller/ # REST endpoints
+│   │       │       ├── repository/ # Data access
+│   │       │       └── config/  # Application config
+│   │       └── resources/       # Properties and SQL files
+│   └── pom.xml                  # Maven configuration
+├── frontend/                    # React frontend application
 │   ├── src/
-│   │   ├── components/        # React components
-│   │   ├── assets/           # Static assets
-│   │   └── styles/           # CSS styles
-│   └── public/               # Public assets
-└── pom.xml                    # Maven configuration
+│   │   ├── components/          # React components
+│   │   ├── assets/              # Static assets
+│   │   └── styles/              # CSS styles
+│   ├── package.json             # npm dependencies
+│   └── vite.config.js           # Vite configuration
+└── docs/                        # Project documentation
 ```
 
 ## Development
@@ -51,7 +157,6 @@ Oaxaca/
 - Frontend runs on port 5173
 - API requests are proxied through Vite dev server
 - WebSocket enabled for real-time updates
-
 
 ## License
 This project is proprietary and confidential. 
