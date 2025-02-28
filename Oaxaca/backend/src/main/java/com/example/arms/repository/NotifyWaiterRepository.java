@@ -4,8 +4,9 @@ import org.springframework.data.repository.CrudRepository;
 import example.arms.model.NotifyWaiter;
 
 /**
- * A repository manages Movie instances.
+ * A repository manages Notification instances.
  */
-public interface NotifyWaiterRepository extends CrudRepository<NotifyWaiter, Long> {
+@Repository
+public interface NotifyWaiterRepository extends JpaRepository<NotifyWaiter, Long> {
 
 }
