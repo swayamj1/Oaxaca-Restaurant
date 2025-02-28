@@ -12,7 +12,7 @@ import java.util.ArrayList;
 @Configuration
 public class MenuDataInitializer {
 
-    // Commenting out the @Bean annotation to disable this initializer
+    // Initializer disabled - uncomment @Bean to enable
     // @Bean
     CommandLineRunner initMenuDatabase(MenuRepository menuRepository) {
         return args -> {

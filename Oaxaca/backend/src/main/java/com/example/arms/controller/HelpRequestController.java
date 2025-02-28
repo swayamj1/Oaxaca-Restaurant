@@ -22,9 +22,7 @@ public class HelpRequestController {
         this.customerService = customerService;
     }
     
-    /**
-     * Submit a help request
-     */
+    // Endpoint for customers to request help from waitstaff
     @PostMapping
     public ResponseEntity<Map<String, Object>> submitHelpRequest(@RequestBody Map<String, Object> request) {
         try {

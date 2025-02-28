@@ -24,17 +24,13 @@ public class OrderController {
         this.orderService = orderService;
     }
     
-    /**
-     * Get all orders
-     */
+    // Retrieve all orders in the system
     @GetMapping
     public List<Order> getAllOrders() {
         return orderService.getAllOrders();
     }
     
-    /**
-     * Get order by ID
-     */
+    // Get a specific order by its ID
     @GetMapping("/{id}")
     public ResponseEntity<Order> getOrderById(@PathVariable Long id) {
         Optional<Order> order = orderService.getOrderById(id);
@@ -42,9 +38,7 @@ public class OrderController {
                 .orElse(ResponseEntity.notFound().build());
     }
     
-    /**
-     * Get orders for a specific table
-     */
+    // Get all orders for a specific table
     @GetMapping("/table/{tableNumber}")
     public List<Order> getOrdersByTable(@PathVariable Integer tableNumber) {
         try {
@@ -67,9 +61,7 @@ public class OrderController {
         }
     }
     
-    /**
-     * Get the most recent order for a table
-     */
+    // I'm fetching the most recent order for a table here
     @GetMapping("/table/{tableNumber}/recent")
     public ResponseEntity<Order> getRecentOrderForTable(@PathVariable Integer tableNumber) {
         Optional<Order> order = orderService.getRecentOrderForTable(tableNumber);
@@ -77,9 +69,7 @@ public class OrderController {
                 .orElse(ResponseEntity.notFound().build());
     }
     
-    /**
-     * Create a new order
-     */
+    // This endpoint creates a new order from the cart items
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody Map<String, Object> orderRequest) {
         try {
@@ -105,9 +95,7 @@ public class OrderController {
         }
     }
     
-    /**
-     * Update order status
-     */
+    // Used to update the status of an existing order
     @PutMapping("/{id}/status")
     public ResponseEntity<Order> updateOrderStatus(
             @PathVariable Long id,
@@ -128,9 +116,7 @@ public class OrderController {
         }
     }
     
-    /**
-     * Cancel an order
-     */
+    // Handles order cancellation requests
     @PutMapping("/{id}/cancel")
     public ResponseEntity<Order> cancelOrder(@PathVariable Long id) {
         Order cancelledOrder = orderService.cancelOrder(id);
@@ -141,10 +127,7 @@ public class OrderController {
         }
     }
     
-    /**
-     * Flush order history for a specific table
-     * This deletes all orders for the table
-     */
+    // Removes all order history for a specific table
     @PostMapping("/table/{tableNumber}/flush")
     public ResponseEntity<?> flushOrderHistoryForTable(@PathVariable Integer tableNumber) {
         try {

@@ -2,9 +2,7 @@ package com.example.arms.model;
 
 import jakarta.persistence.*;
 
-/**
- * Represents an item in a customer order.
- */
+// Items within a customer order
 @Entity
 @Table(name = "order_items")
 public class OrderItem {

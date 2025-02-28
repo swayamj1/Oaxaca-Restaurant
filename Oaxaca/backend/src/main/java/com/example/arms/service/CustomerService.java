@@ -11,8 +11,7 @@ public class CustomerService {
     @Autowired
     private TableService tableService;
     
-    // In a real application, this would be tied to authentication
-    // For now, we'll create a temporary customer for demonstration
+    // TODO: Implement proper authentication - using guest account for now
     public Customer getCurrentCustomer() {
         return new Customer("Guest Customer", "N/A");
     }

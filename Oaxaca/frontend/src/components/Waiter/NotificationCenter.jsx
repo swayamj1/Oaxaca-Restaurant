@@ -122,8 +122,7 @@ const NotificationCenter = () => {
 
   // Format time since help request
   const formatTimeSince = (table) => {
-    // In a real implementation, you would store the time when help was requested
-    // For now, we'll just return a placeholder
+    // TODO: Implement actual timestamp tracking - returning placeholder for now
     return '2 min ago';
   };
 

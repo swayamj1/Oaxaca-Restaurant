@@ -11,11 +11,13 @@ public class WaiterService {
     @Autowired
     private TableService tableService;
     
-    // In a real application, this would be tied to authentication
-    // For now, we'll create a temporary waiter for demonstration
+    @Autowired
+    private OrderService orderService;
+    
+    // TODO: Implement proper authentication - using temporary waiter for now
     public Waiter getCurrentWaiter() {
         Waiter waiter = new Waiter("Staff Waiter");
-        // Assign all tables to this waiter for demonstration
+        // Temporarily assigning all tables to default waiter
         for (int i = 1; i <= 10; i++) {
             waiter.addAssignedTable(String.valueOf(i));
         }
@@ -32,7 +34,17 @@ public class WaiterService {
     public RestaurantTable freeTable(int tableNumber) {
         Waiter waiter = getCurrentWaiter();
         RestaurantTable table = tableService.getTableByNumber(tableNumber);
+        
+        // Free the table
         waiter.freeTable(table);
-        return tableService.save(table);
+        
+        // Save the table with updated status
+        RestaurantTable updatedTable = tableService.save(table);
+        
+        // Log that the table has been freed
+        System.out.println("Table " + tableNumber + " has been freed. Last status change time: " + 
+                          updatedTable.getLastStatusChangeTime());
+        
+        return updatedTable;
     }
 } 
