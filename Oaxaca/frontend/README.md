@@ -23,6 +23,8 @@ CREATE DATABASE "Oaxaca Restaurant";
 \q
 ```
 
+# The application will automatically populate the database with sample menu items when it starts
+
 ### 2. Backend Setup
 ```bash
 # Navigate to backend directory

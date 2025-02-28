@@ -32,7 +32,7 @@ The easiest way to set up the database is using Docker:
    ```
    
 3. The database will be automatically created with the correct name and schema.
-   - The SQL scripts will populate the database with sample menu items (Mexican food)
+   - The application will automatically populate the database with sample menu items
    - No additional setup is required
 
 ### Option 2: Manual PostgreSQL Setup
@@ -50,11 +50,11 @@ The easiest way to set up the database is using Docker:
    ```
 
 3. The application will automatically initialize:
-   - Restaurant tables (from DataInitializer.java)
-   - Menu items (from MenuDataInitializer.java)
    - Database schema (from SQL scripts)
+   - Restaurant tables (from DataInitializer.java)
+   - Menu items (from MenuDataInitializer.java - Mexican cuisine)
 
-   No additional setup is required for sample data.
+   No additional setup is required for sample data. When the application starts, it will check if menu items exist and add them if needed.
 
 4. If you need a separate database instance to avoid conflicts with teammates:
    ```sql
