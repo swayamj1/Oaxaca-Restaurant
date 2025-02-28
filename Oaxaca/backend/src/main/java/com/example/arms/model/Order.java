@@ -5,9 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Represents a customer order in the restaurant management system.
- */
+// Order entity for storing customer orders
 @Entity
 @Table(name = "orders")
 public class Order {
