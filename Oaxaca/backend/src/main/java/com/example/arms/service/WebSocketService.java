@@ -18,30 +18,22 @@ public class WebSocketService {
         this.messagingTemplate = messagingTemplate;
     }
     
-    /**
-     * Broadcast table updates to all connected clients
-     */
+    // Send all tables to connected clients
     public void broadcastTableUpdate(List<RestaurantTable> tables) {
         messagingTemplate.convertAndSend("/topic/tables", tables);
     }
     
-    /**
-     * Broadcast order updates to all connected clients
-     */
+    // Send all orders to connected clients
     public void broadcastOrderUpdate(List<Order> orders) {
         messagingTemplate.convertAndSend("/topic/orders", orders);
     }
     
-    /**
-     * Broadcast a specific order update
-     */
+    // Send a single order update
     public void broadcastOrderUpdate(Order order) {
         messagingTemplate.convertAndSend("/topic/orders/" + order.getOrderId(), order);
     }
     
-    /**
-     * Broadcast a specific table update
-     */
+    // Send a single table update
     public void broadcastTableUpdate(RestaurantTable table) {
         messagingTemplate.convertAndSend("/topic/tables/" + table.getTableNumber(), table);
     }
