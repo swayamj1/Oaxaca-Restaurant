@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import MenuManager from "./MenuManager";
-import { Button, Box, Typography } from "@mui/material";
+import { Button, Box, Typography, Badge } from "@mui/material";
 import TableManager from "./TableManager";
+import OrderTracker from "./OrderTracker";
+import NotificationCenter from "./NotificationCenter";
+import axios from "axios";
 
 const WaiterUI = () => {
   // Define styles for buttons
@@ -14,6 +17,30 @@ const WaiterUI = () => {
 
   // State to track the active section
   const [activeSection, setActiveSection] = useState("Tables");
+  // State to track help requests count for badge
+  const [helpRequestsCount, setHelpRequestsCount] = useState(0);
+
+  // Fetch tables to check for help requests
+  useEffect(() => {
+    const fetchHelpRequests = async () => {
+      try {
+        const response = await axios.get('http://localhost:8080/api/tables');
+        const tablesNeedingHelp = response.data.filter(table => table.status === 'NEEDS_HELP');
+        setHelpRequestsCount(tablesNeedingHelp.length);
+      } catch (error) {
+        console.error('Error fetching help requests:', error);
+      }
+    };
+
+    fetchHelpRequests();
+    
+    // Set up polling to refresh help requests count every 10 seconds
+    const intervalId = setInterval(() => {
+      fetchHelpRequests();
+    }, 10000);
+    
+    return () => clearInterval(intervalId);
+  }, []);
 
   // Handle navigation between sections
   const handleNavigate = (section) => {
@@ -61,7 +88,9 @@ const WaiterUI = () => {
           style={buttonStyles}
           onClick={() => handleNavigate("Notifications")}
         >
-          Notifications
+          <Badge badgeContent={helpRequestsCount} color="error" sx={{ mr: 1 }}>
+            Notifications
+          </Badge>
         </Button>
       </Box>
 
@@ -70,19 +99,9 @@ const WaiterUI = () => {
       
       {activeSection === "Update Menu" && <MenuManager />}
 
-      {activeSection === "Track Orders" && (
-        <Box>
-          <Typography variant="h6">Track Orders Section</Typography>
-          {/* content for Track Orders go here */}
-        </Box>
-      )}
+      {activeSection === "Track Orders" && <OrderTracker />}
 
-      {activeSection === "Notifications" && (
-        <Box>
-          <Typography variant="h6">Notifications Section</Typography>
-          {/* content for Notifications go here */}
-        </Box>
-      )}
+      {activeSection === "Notifications" && <NotificationCenter />}
     </Box>
   );
 };
