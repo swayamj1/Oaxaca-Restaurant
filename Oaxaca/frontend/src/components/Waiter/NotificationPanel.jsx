@@ -17,7 +17,7 @@ function NotificationPanel () {
     useEffect(() => {
         const fetchReadyOrders = async () => {
             try {
-                const response = await axios.get("http://localhost:8080/orders/ready");
+                const response = await axios.get("http://localhost:8080/api/orders/ready");
                 setReadyOrders(response.data);
             }catch (error) {
                 console.error("Error fetching ready orders:", error);
@@ -32,8 +32,8 @@ function NotificationPanel () {
     //POST request (marking order as delivered)
     const handleDeliveredOrders = async (orderId) => {
         try {
-            await axios.post('http://localhost:8080/orders/${orderId}/delivered');
-            setReadyOrders(readyOrders.filter(order => order.id !== orderId));
+            await axios.post('http://localhost:8080/api/orders/${orderId}/delivered');
+            setReadyOrders(readyOrders.filter(order => orderId.id !== orderId));
         }catch (error) {
             console.error("Error marking order as picked up:", error);
         }

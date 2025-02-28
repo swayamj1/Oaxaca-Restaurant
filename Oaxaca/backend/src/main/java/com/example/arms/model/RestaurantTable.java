@@ -1,14 +1,20 @@
 package com.example.arms.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.*;
 
-@Document(collection = "restaurant_tables")
+@Entity
+@Table(name = "restaurant_tables")
 public class RestaurantTable {
     @Id
-    private String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(unique = true)
     private int tableNumber;
+    
     private int seats;
+    
+    @Enumerated(EnumType.STRING)
     private TableStatus status;
 
     public enum TableStatus {
@@ -43,11 +49,11 @@ public class RestaurantTable {
     }
 
     // Getters and Setters
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

@@ -1,12 +1,14 @@
 package com.example.arms.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.*;
 
-@Document(collection = "customers")
+@Entity
+@Table(name = "customers")
 public class Customer {
     @Id
-    private String customerID;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long customerID;
+    
     private String name;
     private String contact;
     private String preferences;
@@ -46,11 +48,11 @@ public class Customer {
     }
 
     // Getters and Setters
-    public String getCustomerID() {
+    public Long getCustomerID() {
         return customerID;
     }
 
-    public void setCustomerID(String customerID) {
+    public void setCustomerID(Long customerID) {
         this.customerID = customerID;
     }
 
