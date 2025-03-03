@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/orders")
+@RequestMapping("/api/menu")
 @CrossOrigin(origins = "*") 
 public class MenuController {
     private final MenuService menuService;
