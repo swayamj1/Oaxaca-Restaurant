@@ -11,8 +11,8 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")  // Apply CORS to all routes
-                .allowedOrigins("http://localhost:5173")  // Frontend URL
+                .allowedOrigins("*")  // Allow all origins during development
                 .allowedMethods("GET", "POST", "PUT", "DELETE")  // Allowed methods
-                .allowedHeaders("Content-Type", "Authorization");  // Allowed headers
+                .allowedHeaders("*");  // Allow all headers
     }
 }

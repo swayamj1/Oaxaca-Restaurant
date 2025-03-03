@@ -1,27 +1,34 @@
-# ARMS (Automated Restaurant Management System)
+# ARMS (Automated Restaurant Management System) - Frontend
 
 ## Prerequisites
 - Node.js (v16 or higher)
 - Java JDK 17 or higher
-- MongoDB (v4.4 or higher)
+- PostgreSQL (v12 or higher)
 - Maven (included via wrapper)
 
 ## Setup Instructions
 
 ### 1. Database Setup
 ```bash
-# Start MongoDB service
-# On macOS with Homebrew:
-brew services start mongodb-community
+# Start PostgreSQL service
+# On macOS:
+brew services start postgresql
 
 # On Windows:
-# Start MongoDB service from Services
+# Start PostgreSQL service from Services
+
+# Create database (using psql)
+psql -U postgres
+CREATE DATABASE "Oaxaca Restaurant";
+\q
 ```
+
+# The application will automatically populate the database with sample menu items when it starts
 
 ### 2. Backend Setup
 ```bash
-# Navigate to project root
-cd TeamProject31/Oaxaca
+# Navigate to backend directory
+cd TeamProject31/Oaxaca/backend
 
 # Run the Spring Boot application using Maven wrapper
 # On macOS/Linux:
@@ -35,7 +42,7 @@ The backend server will start on http://localhost:8080
 ### 3. Frontend Setup
 ```bash
 # Navigate to frontend directory
-cd frontend
+cd TeamProject31/Oaxaca/frontend
 
 # Install dependencies
 npm install
@@ -45,33 +52,53 @@ npm run dev
 ```
 The frontend development server will start on http://localhost:5173
 
+## Application Access
+- **Customer Interface**: http://localhost:5173/customer
+- **Waiter Interface**: http://localhost:5173/waiter
+- **Kitchen Staff Interface**: http://localhost:5173/KitchenStaff
+
 ## Development Notes
 - Backend API endpoints are proxied through the Vite development server
 - WebSocket connections are used for real-time updates
-- MongoDB must be running before starting the backend server
+- PostgreSQL must be running before starting the backend server
 - The backend server must be running before the frontend can make API calls
 
 ## Common Issues
 1. If you see "ECONNREFUSED" errors in the frontend:
-   - Ensure MongoDB is running
+   - Ensure PostgreSQL is running
    - Ensure the backend server is running on port 8080
    - Check CORS configuration in SecurityConfig.java
 
-2. If MongoDB fails to connect:
-   - Verify MongoDB service is running
-   - Check MongoDB connection string in application.properties
+2. If PostgreSQL fails to connect:
+   - Verify PostgreSQL service is running
+   - Check database credentials in application.properties
+   - Ensure the database name is exactly "Oaxaca Restaurant" (with space)
+
+3. If you encounter dependency issues in the frontend:
+   ```bash
+   rm -rf node_modules
+   npm install
+   ```
 
 ## Testing
 ```bash
 # Run backend tests
+cd TeamProject31/Oaxaca/backend
 ./mvnw test
 
 # Run frontend tests
-cd frontend
+cd TeamProject31/Oaxaca/frontend
 npm test
 ```
 
-# React + Vite
+## Technology Stack
+- **Frontend**: React 18 with Vite
+- **UI Library**: Material UI
+- **State Management**: React Context API
+- **HTTP Client**: Axios
+- **Real-time Communication**: STOMP WebSockets
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

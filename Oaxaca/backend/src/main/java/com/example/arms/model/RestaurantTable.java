@@ -16,6 +16,9 @@ public class RestaurantTable {
     
     @Enumerated(EnumType.STRING)
     private TableStatus status;
+    
+    @Column(name = "last_status_change_time")
+    private java.time.LocalDateTime lastStatusChangeTime;
 
     public enum TableStatus {
         FREE,        // Table is empty
@@ -79,5 +82,14 @@ public class RestaurantTable {
 
     public void setStatus(TableStatus status) {
         this.status = status;
+        this.lastStatusChangeTime = java.time.LocalDateTime.now();
+    }
+
+    public java.time.LocalDateTime getLastStatusChangeTime() {
+        return lastStatusChangeTime;
+    }
+
+    public void setLastStatusChangeTime(java.time.LocalDateTime lastStatusChangeTime) {
+        this.lastStatusChangeTime = lastStatusChangeTime;
     }
 } 

@@ -21,8 +21,8 @@ public class DatabaseInitializer {
         // Add the schema script first (only if tables don't exist)
         resourceDatabasePopulator.addScript(new ClassPathResource("db/OaxacaRestaurantDBschema.sql"));
         
-        // Then add the sample data
-        resourceDatabasePopulator.addScript(new ClassPathResource("db/OaxacaRestaurantDBsampledata.sql"));
+        // Then add the sample data - REMOVED: Now using Java-based initialization via MenuDataInitializer
+        // resourceDatabasePopulator.addScript(new ClassPathResource("db/OaxacaRestaurantDBsampledata.sql"));
         
         // Add migrations if needed
         // resourceDatabasePopulator.addScript(new ClassPathResource("db/Migrations.sql"));
@@ -30,9 +30,17 @@ public class DatabaseInitializer {
         // Set continue on error to true to avoid issues if tables already exist
         resourceDatabasePopulator.setContinueOnError(true);
         
+        // Ensure scripts are executed immediately
+        resourceDatabasePopulator.setIgnoreFailedDrops(true);
+        
         DataSourceInitializer dataSourceInitializer = new DataSourceInitializer();
         dataSourceInitializer.setDataSource(dataSource);
         dataSourceInitializer.setDatabasePopulator(resourceDatabasePopulator);
+        
+        // Enable database initialization
+        dataSourceInitializer.setEnabled(true);
+        
+        System.out.println("SQL Schema initialization configured - menu data will be loaded via Java");
         
         return dataSourceInitializer;
     }

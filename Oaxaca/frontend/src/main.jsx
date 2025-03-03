@@ -4,7 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import App from "./App.jsx";
 import KitchenStaffUI from "./components/KitchenStaff/KitchenStaffUI";
 import WaiterUI from "./components/Waiter/WaiterUI";
-import CustomerTableView from "./components/Customer/CustomerTableView";
+import CustomerRoutes from "./components/Customer/CustomerRoutes";
 import "./styles.css";
 
 const router = createBrowserRouter([
@@ -12,10 +12,13 @@ const router = createBrowserRouter([
     path: "/",
     element: <App />,
     children: [
-      { path: "/", element: <CustomerTableView /> },
+      { path: "/", element: <CustomerRoutes /> },
       { path: "/waiter", element: <WaiterUI /> },
       { path: "/KitchenStaff", element: <KitchenStaffUI/> },
-      { path: "/customer", element: <CustomerTableView /> }
+      { 
+        path: "/customer/*", 
+        element: <CustomerRoutes /> 
+      }
     ]
   }
 ]);

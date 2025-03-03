@@ -8,7 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/tables")
@@ -45,8 +47,44 @@ public class TableController {
 
     // Customer endpoints
     @PostMapping("/{tableNumber}/occupy")
-    public ResponseEntity<RestaurantTable> occupyTable(@PathVariable int tableNumber) {
-        return ResponseEntity.ok(customerService.occupyTable(tableNumber));
+    public ResponseEntity<?> occupyTable(@PathVariable int tableNumber) {
+        try {
+            // Get the table first to check its status
+            RestaurantTable table = tableService.getTableByNumber(tableNumber);
+            
+            // Check if the table is already occupied
+            if (table.getStatus() != RestaurantTable.TableStatus.FREE) {
+                Map<String, Object> response = new HashMap<>();
+                response.put("success", false);
+                response.put("message", "Table " + tableNumber + " is already occupied");
+                return ResponseEntity.badRequest().body(response);
+            }
+            
+            // If table is free, proceed with occupation
+            table = customerService.occupyTable(tableNumber);
+            
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("message", "Table " + tableNumber + " has been occupied successfully");
+            response.put("table", table);
+            
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", false);
+            response.put("message", "Error occupying table: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
+    }
+
+    @GetMapping("/available")
+    public ResponseEntity<List<RestaurantTable>> getAvailableTables() {
+        // This endpoint returns only tables that are free
+        List<RestaurantTable> allTables = tableService.getAllTables();
+        List<RestaurantTable> availableTables = allTables.stream()
+            .filter(table -> table.getStatus() == RestaurantTable.TableStatus.FREE)
+            .toList();
+        return ResponseEntity.ok(availableTables);
     }
 
     @PostMapping("/{tableNumber}/help")
@@ -63,5 +101,24 @@ public class TableController {
     @PostMapping("/{tableNumber}/free")
     public ResponseEntity<RestaurantTable> freeTable(@PathVariable int tableNumber) {
         return ResponseEntity.ok(waiterService.freeTable(tableNumber));
+    }
+
+    @GetMapping("/status")
+    public ResponseEntity<Map<String, List<RestaurantTable>>> getTablesByStatus() {
+        // This endpoint groups tables by their status
+        List<RestaurantTable> allTables = tableService.getAllTables();
+        
+        Map<String, List<RestaurantTable>> tablesByStatus = new HashMap<>();
+        tablesByStatus.put("FREE", allTables.stream()
+            .filter(table -> table.getStatus() == RestaurantTable.TableStatus.FREE)
+            .toList());
+        tablesByStatus.put("OCCUPIED", allTables.stream()
+            .filter(table -> table.getStatus() == RestaurantTable.TableStatus.OCCUPIED)
+            .toList());
+        tablesByStatus.put("NEEDS_HELP", allTables.stream()
+            .filter(table -> table.getStatus() == RestaurantTable.TableStatus.NEEDS_HELP)
+            .toList());
+            
+        return ResponseEntity.ok(tablesByStatus);
     }
 } 

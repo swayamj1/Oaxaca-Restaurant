@@ -12,98 +12,151 @@ import java.util.ArrayList;
 @Configuration
 public class MenuDataInitializer {
 
-    // Commenting out the @Bean annotation to disable this initializer
-    // @Bean
+    // Menu initializer - automatically loads Mexican menu items if none exist
+    @Bean
     CommandLineRunner initMenuDatabase(MenuRepository menuRepository) {
         return args -> {
             // Check if specific menu items already exist
-            if (menuRepository.findByName("Bruschetta").isEmpty()) {
+            if (menuRepository.findByName("Guacamole & Chips").isEmpty()) {
                 System.out.println("Adding default menu items from MenuDataInitializer");
                 
                 // Create sample menu items
                 List<MenuItems> menuItems = new ArrayList<>();
                 
                 // Starters
-                MenuItems bruschetta = new MenuItems(
-                    "Bruschetta", 
-                    "Toasted bread topped with tomatoes, garlic, and basil",
+                MenuItems guacamoleChips = new MenuItems(
+                    "Guacamole & Chips", 
+                    "Freshly made guacamole served with crispy tortilla chips.",
                     6.99, 
                     "Starters",
-                    220,
+                    300,
                     true,
-                    false,
                     true,
-                    "Gluten"
+                    true,
+                    "None"
                 );
-                menuItems.add(bruschetta);
+                menuItems.add(guacamoleChips);
                 
-                MenuItems calamari = new MenuItems(
-                    "Calamari",
-                    "Crispy fried squid served with marinara sauce",
-                    9.99,
+                MenuItems quesoFundido = new MenuItems(
+                    "Queso Fundido",
+                    "Melted cheese dip with chorizo and tortilla chips.",
+                    7.99,
                     "Starters",
-                    340,
+                    500,
                     false,
                     false,
                     true,
-                    "Gluten, Seafood"
+                    "Dairy"
                 );
-                menuItems.add(calamari);
+                menuItems.add(quesoFundido);
                 
                 // Main Courses
-                MenuItems margheritaPizza = new MenuItems(
-                    "Margherita Pizza",
-                    "Classic pizza with tomato sauce, mozzarella, and basil",
+                MenuItems tacosAlPastor = new MenuItems(
+                    "Tacos Al Pastor",
+                    "Marinated pork with pineapple, onions, and cilantro in soft tortillas.",
                     12.99,
-                    "Main Courses",
-                    850,
+                    "Mains",
+                    450,
+                    false,
+                    false,
+                    true,
+                    "None"
+                );
+                menuItems.add(tacosAlPastor);
+                
+                MenuItems enchiladasVerdes = new MenuItems(
+                    "Enchiladas Verdes",
+                    "Corn tortillas filled with chicken, topped with green salsa and cheese.",
+                    14.99,
+                    "Mains",
+                    600,
+                    false,
+                    false,
+                    true,
+                    "Dairy"
+                );
+                menuItems.add(enchiladasVerdes);
+                
+                MenuItems carneAsada = new MenuItems(
+                    "Carne Asada",
+                    "Grilled steak served with rice, beans, and tortillas.",
+                    16.99,
+                    "Mains",
+                    700,
+                    false,
+                    true,
+                    true,
+                    "None"
+                );
+                menuItems.add(carneAsada);
+                
+                MenuItems chilesRellenos = new MenuItems(
+                    "Chiles Rellenos",
+                    "Poblano peppers stuffed with cheese, battered and fried.",
+                    13.99,
+                    "Mains",
+                    550,
+                    true,
+                    false,
+                    true,
+                    "Dairy, Gluten"
+                );
+                menuItems.add(chilesRellenos);
+                
+                // Sides
+                MenuItems riceAndBeans = new MenuItems(
+                    "Rice & Beans",
+                    "Traditional Mexican rice served with refried beans.",
+                    0.00,
+                    "Sides",
+                    250,
+                    true,
+                    true,
+                    true,
+                    "None"
+                );
+                menuItems.add(riceAndBeans);
+                
+                // Desserts
+                MenuItems churros = new MenuItems(
+                    "Churros",
+                    "Mexican fried-dough pastry with cinnamon sugar and chocolate dipping sauce.",
+                    5.99,
+                    "Desserts",
+                    350,
                     true,
                     false,
                     true,
                     "Gluten, Dairy"
                 );
-                menuItems.add(margheritaPizza);
-                
-                MenuItems spaghettiCarbonara = new MenuItems(
-                    "Spaghetti Carbonara",
-                    "Spaghetti with creamy egg sauce, pancetta, and parmesan",
-                    14.99,
-                    "Main Courses",
-                    780,
-                    false,
-                    false,
-                    true,
-                    "Gluten, Dairy, Eggs"
-                );
-                menuItems.add(spaghettiCarbonara);
-                
-                // Desserts
-                MenuItems tiramisu = new MenuItems(
-                    "Tiramisu",
-                    "Coffee-flavored Italian dessert with mascarpone cheese",
-                    7.99,
-                    "Desserts",
-                    420,
-                    true,
-                    false,
-                    true,
-                    "Gluten, Dairy, Eggs"
-                );
-                menuItems.add(tiramisu);
+                menuItems.add(churros);
                 
                 // Drinks
-                MenuItems redWine = new MenuItems(
-                    "House Red Wine",
-                    "Glass of house red wine",
-                    5.99,
+                MenuItems mexicanHotChocolate = new MenuItems(
+                    "Mexican Hot Chocolate",
+                    "Rich hot chocolate with cinnamon and a hint of chili.",
+                    3.99,
                     "Drinks",
-                    120,
+                    200,
                     true,
                     true,
                     true,
-                    "Sulfites"
+                    "Dairy"
                 );
-                menuItems.add(redWine);
+                menuItems.add(mexicanHotChocolate);
+                
+                MenuItems horchata = new MenuItems(
+                    "Horchata",
+                    "Sweet rice milk flavored with cinnamon.",
+                    2.99,
+                    "Drinks",
+                    150,
+                    true,
+                    true,
+                    true,
+                    "None"
+                );
+                menuItems.add(horchata);
                 
                 // Save all menu items
                 menuRepository.saveAll(menuItems);
