@@ -10,6 +10,7 @@ import {
     Button,
   } from '@mui/material';
 import RestaurantIcon from "@mui/icons-material/Restaurant";
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 function KitchenNotificationPanel () {
     const [readyOrders, setReadyOrders] = useState([]);
@@ -33,7 +34,7 @@ function KitchenNotificationPanel () {
     const handleDeliveredOrders = async (orderId) => {
         try {
             await axios.post('http://localhost:8080/api/orders/${orderId}/delivered');
-            setReadyOrders(readyOrders.filter(order => orderId.id !== orderId));
+            setReadyOrders(readyOrders.filter(order => order.order_id !== orderId));
         }catch (error) {
             console.error("Error marking order as picked up:", error);
         }

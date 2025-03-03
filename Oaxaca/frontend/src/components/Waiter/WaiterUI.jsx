@@ -4,6 +4,7 @@ import { Button, Box, Typography, Badge } from "@mui/material";
 import TableManager from "./TableManager";
 import OrderTracker from "./OrderTracker";
 import NotificationCenter from "./NotificationCenter";
+import KitchenNotificationPanel from "./KitchenNotificationPanel";
 import axios from "axios";
 
 const WaiterUI = () => {
@@ -92,6 +93,15 @@ const WaiterUI = () => {
             Notifications
           </Badge>
         </Button>
+
+        <Button
+          variant="contained"
+          color="primary"
+          style={buttonStyles}
+          onClick={() => handleNavigate("Kitchen Notifications")}
+        >
+          Kitchen Notifications
+        </Button>
       </Box>
 
       {/* render based on active section */}
@@ -102,6 +112,8 @@ const WaiterUI = () => {
       {activeSection === "Track Orders" && <OrderTracker />}
 
       {activeSection === "Notifications" && <NotificationCenter />}
+
+      {activeSection === "Kitchen Notifications" && <KitchenNotificationPanel />}
     </Box>
   );
 };

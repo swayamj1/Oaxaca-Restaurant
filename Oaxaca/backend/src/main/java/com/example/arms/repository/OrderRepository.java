@@ -24,4 +24,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
      * @return The most recent order
      */
     Order findFirstByTableNumberOrderByCreatedAtDesc(Integer tableNumber);
+
+    /**
+     * Find orders by status.
+     * 
+     * @param orderStatus The status of the order ('Pending', 'Confirmed', 'In Progress', 'Ready', 'Delivered', 'Cancelled')
+     * @return List of orders.
+     */
+    List<Order> findByStatus(Order.OrderStatus orderStatus);
 } 

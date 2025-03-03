@@ -175,4 +175,12 @@ public class OrderService {
         
         return tableOrders;
     }
+
+    /**
+     * Get all orders with a specific status
+     */
+    public List<Order> getOrdersByStatus(Order.OrderStatus orderStatus) {
+        return orderRepository.findByStatus(orderStatus);
+    }
+
 } 

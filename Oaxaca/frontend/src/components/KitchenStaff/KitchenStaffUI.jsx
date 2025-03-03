@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Button, Box, Typography } from "@mui/material";
+import KitchenOrderNotifications from "./KitchenOrderNotifications";
 
 const KitchenStaffUI = () => {
   // Define styles for buttons
@@ -52,6 +53,15 @@ const KitchenStaffUI = () => {
         >
           Notifications
         </Button>
+
+        <Button
+          variant="contained"
+          color="primary"
+          style={buttonStyles}
+          onClick={() => handleNavigate("Notify Waiter")}
+        >
+          Notify Waiter
+        </Button>
       
       </Box>
 
@@ -72,6 +82,8 @@ const KitchenStaffUI = () => {
           <Typography variant="h6">Notifications</Typography>
         </Box>
       )}
+
+      {activeSection === "Notify Waiter" && <KitchenOrderNotifications />}
     </Box>
   );
 };
