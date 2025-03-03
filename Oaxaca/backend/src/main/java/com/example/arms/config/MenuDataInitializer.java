@@ -5,7 +5,6 @@ import com.example.arms.repository.MenuRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -33,7 +32,8 @@ public class MenuDataInitializer {
                     true,
                     true,
                     true,
-                    "None"
+                    "None",
+                    "https://grantourismotravels.com/wp-content/uploads/2017/11/Authentic-Guacamole-Recipe-Copyright-2023-Terence-Carter-Grantourismo-T-870x420.jpg"
                 );
                 menuItems.add(guacamoleChips);
                 
@@ -46,7 +46,8 @@ public class MenuDataInitializer {
                     false,
                     false,
                     true,
-                    "Dairy"
+                    "Dairy",
+                    "https://tasteandsee.com/wp-content/uploads/2023/09/Queso-Fundido-with-Chorizo-OT-skillet-chips-2.jpg"
                 );
                 menuItems.add(quesoFundido);
                 
@@ -60,7 +61,8 @@ public class MenuDataInitializer {
                     false,
                     false,
                     true,
-                    "None"
+                    "None",
+                    "https://i0.wp.com/johanjohansen.dk/wp-content/uploads/2018/03/johan-johansen-tacos-al-pastor.jpg?resize=1020%2C1020&ssl=1"
                 );
                 menuItems.add(tacosAlPastor);
                 
@@ -73,7 +75,8 @@ public class MenuDataInitializer {
                     false,
                     false,
                     true,
-                    "Dairy"
+                    "Dairy",
+                    "https://www.mylatinatable.com/wp-content/uploads/2016/02/enchiladas-foto-heroe-1024x650.jpg.webp"
                 );
                 menuItems.add(enchiladasVerdes);
                 
@@ -86,7 +89,8 @@ public class MenuDataInitializer {
                     false,
                     true,
                     true,
-                    "None"
+                    "None",
+                    "https://cafedelites.com/wp-content/uploads/2018/05/Carne-Asada-IMAGE-303.jpg"
                 );
                 menuItems.add(carneAsada);
                 
@@ -99,7 +103,8 @@ public class MenuDataInitializer {
                     true,
                     false,
                     true,
-                    "Dairy, Gluten"
+                    "Dairy, Gluten",
+                    "https://www.chilipeppermadness.com/wp-content/uploads/2024/09/Chiles-Rellenos-Recipe-SQ.jpg"
                 );
                 menuItems.add(chilesRellenos);
                 
@@ -113,7 +118,8 @@ public class MenuDataInitializer {
                     true,
                     true,
                     true,
-                    "None"
+                    "None",
+                    "https://www.allrecipes.com/thmb/81j6KlbHoHv-R7e1-s3vUB-JMak=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/7989559-4b139ba34ab34cbb926073511f30d88f.jpg"
                 );
                 menuItems.add(riceAndBeans);
                 
@@ -127,7 +133,8 @@ public class MenuDataInitializer {
                     true,
                     false,
                     true,
-                    "Gluten, Dairy"
+                    "Gluten, Dairy",
+                    "https://pastryliving.com/wp-content/uploads/2022/10/churros-featured-photo.jpg"
                 );
                 menuItems.add(churros);
                 
@@ -141,7 +148,8 @@ public class MenuDataInitializer {
                     true,
                     true,
                     true,
-                    "Dairy"
+                    "Dairy",
+                    "https://celebratingsweets.com/wp-content/uploads/2020/01/Mexican-Hot-Chocolate-3.jpg"
                 );
                 menuItems.add(mexicanHotChocolate);
                 
@@ -154,7 +162,8 @@ public class MenuDataInitializer {
                     true,
                     true,
                     true,
-                    "None"
+                    "None",
+                    "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2020/04/Horchata-7.jpg"
                 );
                 menuItems.add(horchata);
                 

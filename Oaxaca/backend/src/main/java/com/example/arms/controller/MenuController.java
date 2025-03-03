@@ -28,6 +28,9 @@ public class MenuController {
 
     @PostMapping
     public MenuItems addMenuItem(@RequestBody MenuItems item) {
+        if (item.getImageUrl() == null || item.getImageUrl().isEmpty()) {
+            item.setImageUrl("https://example.com/default-image.png");
+        }
         return menuService.addMenuItem(item);
     }
 
