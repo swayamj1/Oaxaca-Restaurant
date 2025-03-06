@@ -321,7 +321,7 @@ const CustomerMenu = () => {
                 <CardMedia
                   component="img"
                   height="140"
-                  image={item.image}
+                  image={item.imageUrl || placeholderImage}
                   alt={item.name}
                 />
                 <CardContent sx={{ flexGrow: 1 }}>
