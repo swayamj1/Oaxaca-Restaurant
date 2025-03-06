@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Box, Typography, Card, CardContent, Grid, Button, Chip, CircularProgress, Alert, Snackbar } from '@mui/material';
-import { CheckCircle as CheckCircleIcon, AccessTime as AccessTimeIcon, RestaurantMenu as MenuIcon } from '@mui/icons-material';
+import { AccessTime as AccessTimeIcon, RestaurantMenu as MenuIcon } from '@mui/icons-material';
 import axios from 'axios';
 
 const KitchenOrderTracker = () => {
