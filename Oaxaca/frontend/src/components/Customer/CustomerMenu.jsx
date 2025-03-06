@@ -73,7 +73,11 @@ const CustomerMenu = () => {
     const fetchMenuItems = async () => {
       try {
         const response = await axios.get('http://localhost:8080/api/menu');
-        setMenuItems(response.data);
+        const updatedMenu = response.data.map(item => ({
+          ...item,
+          image: item.image_url // Each item gets its own unique image URL
+        }));
+        setMenuItems(updatedMenu);
         setLoading(false);
       } catch (err) {
         console.error('Error fetching menu items:', err);
@@ -81,7 +85,7 @@ const CustomerMenu = () => {
         setLoading(false);
       }
     };
-
+  
     fetchMenuItems();
   }, []);
 
@@ -317,7 +321,7 @@ const CustomerMenu = () => {
                 <CardMedia
                   component="img"
                   height="140"
-                  image={placeholderImage}
+                  image={item.image}
                   alt={item.name}
                 />
                 <CardContent sx={{ flexGrow: 1 }}>

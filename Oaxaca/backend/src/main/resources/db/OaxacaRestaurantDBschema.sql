@@ -1,5 +1,17 @@
--- Create Customers Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Customers (
+-- Create Restaurant_Tables Table
+DROP TABLE IF EXISTS restaurant_tables CASCADE;
+
+CREATE TABLE Restaurant_Tables (
+    id SERIAL PRIMARY KEY,
+    table_number INT UNIQUE,
+    seats INT,
+    status VARCHAR(50) CHECK (status IN ('FREE', 'OCCUPIED', 'NEEDS_HELP'))
+);
+
+-- Create Customer Table
+DROP TABLE IF EXISTS Customers CASCADE;
+
+CREATE TABLE Customer (
     customer_id SERIAL PRIMARY KEY,
     name VARCHAR(100),
     phone_number VARCHAR(20) UNIQUE,
@@ -7,8 +19,10 @@ CREATE TABLE IF NOT EXISTS Customers (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create Menu_Items Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Menu_Items (
+-- Create Menu_Items Table
+DROP TABLE IF EXISTS Menu_Items CASCADE;
+
+CREATE TABLE Menu_Items (
     item_id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     description TEXT,
@@ -21,8 +35,8 @@ CREATE TABLE IF NOT EXISTS Menu_Items (
     availability BOOLEAN DEFAULT TRUE
 );
 
--- Create Orders Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Orders (
+DROP TABLE IF EXISTS Orders CASCADE;
+CREATE TABLE Orders (
     order_id SERIAL PRIMARY KEY,
     customer_id INT REFERENCES Customers(customer_id) ON DELETE SET NULL,
     order_status VARCHAR(50) CHECK (order_status IN ('Pending', 'Confirmed', 'In Progress', 'Ready', 'Delivered', 'Cancelled')) DEFAULT 'Pending',
@@ -31,35 +45,24 @@ CREATE TABLE IF NOT EXISTS Orders (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create a trigger function to update `updated_at` if it doesn't exist
-DO $$
+-- Create a trigger function to update `updated_at`
+CREATE OR REPLACE FUNCTION update_timestamp()
+RETURNS TRIGGER AS $$
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'update_timestamp') THEN
-        CREATE OR REPLACE FUNCTION update_timestamp()
-        RETURNS TRIGGER AS $$
-        BEGIN
-            NEW.updated_at = CURRENT_TIMESTAMP;
-            RETURN NEW;
-        END;
-        $$ LANGUAGE plpgsql;
-    END IF;
-END
-$$;
+    NEW.updated_at = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
 
--- Attach the trigger to the `Orders` table if it doesn't exist
-DO $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'trigger_update_orders') THEN
-        CREATE TRIGGER trigger_update_orders
-        BEFORE UPDATE ON Orders
-        FOR EACH ROW
-        EXECUTE FUNCTION update_timestamp();
-    END IF;
-END
-$$;
+-- Attach the trigger to the `Orders` table
+CREATE TRIGGER trigger_update_orders
+BEFORE UPDATE ON Orders
+FOR EACH ROW
+EXECUTE FUNCTION update_timestamp();
 
--- Create Order_Items Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Order_Items (
+-- Create Order_Items Table
+DROP TABLE IF EXISTS Order_Items CASCADE;
+CREATE TABLE Order_Items (
     order_item_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
     item_id INT REFERENCES Menu_Items(item_id) ON DELETE CASCADE,
@@ -68,24 +71,27 @@ CREATE TABLE IF NOT EXISTS Order_Items (
     status VARCHAR(50) CHECK (status IN ('Pending', 'Preparing', 'Ready', 'Served')) DEFAULT 'Pending'
 );
 
--- Create Waiters Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Waiters (
+-- Create Waiters Table
+DROP TABLE IF EXISTS Waiter CASCADE;
+CREATE TABLE Waiter (
     waiter_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE,
     phone_number VARCHAR(20) UNIQUE
 );
 
--- Create Kitchen_Staff Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Kitchen_Staff (
+-- Create Kitchen_Staff Table
+DROP TABLE IF EXISTS Kitchen_Staff CASCADE;
+CREATE TABLE Kitchen_Staff (
     staff_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE,
     phone_number VARCHAR(20) UNIQUE
 );
 
--- Create Order_Tracking Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Order_Tracking (
+-- Create Order_Tracking Table
+DROP TABLE IF EXISTS Order_Tracking CASCADE;
+CREATE TABLE Order_Tracking (
     tracking_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
     waiter_id INT REFERENCES Waiters(waiter_id) ON DELETE SET NULL,
@@ -94,8 +100,9 @@ CREATE TABLE IF NOT EXISTS Order_Tracking (
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create Notifications Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Notifications (
+-- Create Notifications Table
+DROP TABLE IF EXISTS Notifications CASCADE;
+CREATE TABLE Notifications (
     notification_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
     waiter_id INT REFERENCES Waiters(waiter_id) ON DELETE SET NULL,
@@ -104,8 +111,9 @@ CREATE TABLE IF NOT EXISTS Notifications (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create Waiter Requests Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Waiter_Requests (
+-- Create Waiter Requests Table
+DROP TABLE IF EXISTS Waiter_Requests CASCADE;
+CREATE TABLE Waiter_Requests (
     request_id SERIAL PRIMARY KEY,
     customer_id INT REFERENCES Customers(customer_id) ON DELETE SET NULL,
     waiter_id INT REFERENCES Waiters(waiter_id) ON DELETE SET NULL,
@@ -114,8 +122,9 @@ CREATE TABLE IF NOT EXISTS Waiter_Requests (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create Payments Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Payments (
+-- Create Payments Table
+DROP TABLE IF EXISTS Payments CASCADE;
+CREATE TABLE Payments (
     payment_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
     payment_method VARCHAR(50) CHECK (payment_method IN ('Cash', 'Card', 'Online', 'Wallet')),
@@ -125,8 +134,9 @@ CREATE TABLE IF NOT EXISTS Payments (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create Reviews Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Reviews (
+-- Create Reviews Table
+DROP TABLE IF EXISTS Reviews CASCADE;
+CREATE TABLE Reviews (
     review_id SERIAL PRIMARY KEY,
     customer_id INT REFERENCES Customers(customer_id) ON DELETE SET NULL,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
@@ -135,16 +145,18 @@ CREATE TABLE IF NOT EXISTS Reviews (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create Delivery_Staff Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Delivery_Staff (
+-- Create Delivery_Staff Table
+DROP TABLE IF EXISTS Delivery_Staff CASCADE;
+CREATE TABLE Delivery_Staff (
     staff_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     phone_number VARCHAR(20) UNIQUE NOT NULL
 );
 
--- Create Delivery_Tracking Table if it doesn't exist
-CREATE TABLE IF NOT EXISTS Delivery_Tracking (
+-- Create Delivery_Tracking Table
+DROP TABLE IF EXISTS Delivery_Tracking CASCADE;
+CREATE TABLE Delivery_Tracking (
     tracking_id SERIAL PRIMARY KEY,
     order_id INT REFERENCES Orders(order_id) ON DELETE CASCADE,
     delivery_staff_id INT REFERENCES Delivery_Staff(staff_id) ON DELETE SET NULL,
@@ -152,5 +164,16 @@ CREATE TABLE IF NOT EXISTS Delivery_Tracking (
     estimated_delivery_time TIMESTAMP,
     actual_delivery_time TIMESTAMP,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- Create Images Table for Menu Items
+DROP TABLE IF EXISTS Images CASCADE;
+
+CREATE TABLE Images (
+    image_id SERIAL PRIMARY KEY,
+    menu_item_id INT REFERENCES Menu_Items(item_id) ON DELETE CASCADE,
+    image_url VARCHAR(255) NOT NULL,
+    description VARCHAR(255)
+);
+
 );
 

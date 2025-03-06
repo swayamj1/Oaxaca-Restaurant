@@ -70,6 +70,7 @@ public class MenuItems {
     /**
      * URL of the image which will represent the dish.
      */
+    @Column(name = "imageUrl")
     private String imageUrl;
 
     /**
