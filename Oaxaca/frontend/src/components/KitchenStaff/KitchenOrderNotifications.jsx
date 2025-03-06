@@ -56,7 +56,7 @@ const KitchenOrderTracker = () => {
               <Card elevation={2}>
                 <CardContent>
                   <Typography variant="h6">Order #{order.orderId}</Typography>
-                  <Chip icon={<AccessTimeIcon />} label={order.status} sx={{ mb: 2 }} />
+                  <Chip icon={<AccessTimeIcon />} label={order.status.replace('_', ' ')} sx={{ mb: 2 }} />
                   <Typography variant="body1">Table: {order.tableNumber}</Typography>
                   <ul>
                     {order.items.map((item, index) => (
