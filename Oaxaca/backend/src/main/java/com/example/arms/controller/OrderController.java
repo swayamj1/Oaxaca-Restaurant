@@ -38,16 +38,6 @@ public class OrderController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/ready")
-    public ResponseEntity<List<Order>> getReadyOrders() {
-        try {
-            List<Order> readyOrders = orderService.getOrdersByStatus(Order.OrderStatus.READY);
-            return ResponseEntity.ok(readyOrders);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
-        }
-    }
-
     // Get all orders for a specific table
     @GetMapping("/table/{tableNumber}")
     public List<Order> getOrdersByTable(@PathVariable Integer tableNumber) {

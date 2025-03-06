@@ -1,56 +1,90 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-import { Button, Card, CardContent, Grid, Typography } from "@mui/material";
+import React, { useState, useEffect, useCallback } from 'react';
+import { Box, Typography, Card, CardContent, Grid, Button, Chip, CircularProgress, Alert, Snackbar } from '@mui/material';
+import { CheckCircle as CheckCircleIcon, AccessTime as AccessTimeIcon, RestaurantMenu as MenuIcon } from '@mui/icons-material';
+import axios from 'axios';
 
-function KitchenOrderNotifications() {
+const KitchenOrderTracker = () => {
   const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
 
-  useEffect(() => {
-    const fetchOrders = async () => {
-      try {
-        const response = await axios.get("http://localhost:8080/api/orders");
-        setOrders(response.data.filter(order => order.order_status === "PREPARING"));
-      } catch (error) {
-        console.error("Error fetching kitchen orders:", error);
-      }
-    };
-
-    fetchOrders();
-    const interval = setInterval(fetchOrders, 10000); // Refresh every 10 seconds
-    return () => clearInterval(interval);
+  const fetchOrders = useCallback(async () => {
+    try {
+      setLoading(true);
+      const response = await axios.get('http://localhost:8080/api/orders');
+      const kitchenOrders = response.data.filter(order => ['CONFIRMED', 'IN_PROGRESS'].includes(order.status));
+      setOrders(kitchenOrders);
+      setLoading(false);
+    } catch (err) {
+      setError('Failed to load orders. Please try again.');
+      setLoading(false);
+    }
   }, []);
 
-  const markOrderAsReady = async (orderId) => {
+  useEffect(() => {
+    fetchOrders();
+    const intervalId = setInterval(fetchOrders, 30000);
+    return () => clearInterval(intervalId);
+  }, [fetchOrders]);
+
+  const handleUpdateStatus = async (orderId, newStatus) => {
     try {
-      await axios.put(`http://localhost:8080/api/orders/${orderId}/status`, { status: "READY" });
-      setOrders(orders.filter(order => order.order_id !== orderId));
-    } catch (error) {
-      console.error("Error updating order status:", error);
+      await axios.put(`http://localhost:8080/api/orders/${orderId}/status`, { status: newStatus });
+      fetchOrders();
+      setSnackbar({ open: true, message: `Order #${orderId} marked as ${newStatus}`, severity: 'success' });
+    } catch (err) {
+      setSnackbar({ open: true, message: 'Failed to update order status.', severity: 'error' });
     }
   };
 
-  return (
-    <Grid container spacing={3}>
-      {orders.map(order => (
-        <Grid item xs={12} sm={6} md={4} key={order.order_id}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6">Order #{order.order_id}</Typography>
-              <Typography>Table: {order.table_number}</Typography>
-              <Typography>Items: {order.items.join(", ")}</Typography>
-              <Button 
-                variant="contained" 
-                color="primary" 
-                onClick={() => markOrderAsReady(order.order_id)}
-              >
-                Mark as Ready
-              </Button>
-            </CardContent>
-          </Card>
-        </Grid>
-      ))}
-    </Grid>
-  );
-}
+  if (loading) return <CircularProgress />;
+  if (error) return <Alert severity="error">{error}</Alert>;
 
-export default KitchenOrderNotifications;
+  return (
+    <Box sx={{ p: 3 }}>
+      <Typography variant="h5" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <MenuIcon /> Order Notifications
+      </Typography>
+
+      {orders.length === 0 ? (
+        <Alert severity="info">No orders for the kitchen.</Alert>
+      ) : (
+        <Grid container spacing={3}>
+          {orders.map(order => (
+            <Grid item xs={12} md={6} lg={4} key={order.orderId}>
+              <Card elevation={2}>
+                <CardContent>
+                  <Typography variant="h6">Order #{order.orderId}</Typography>
+                  <Chip icon={<AccessTimeIcon />} label={order.status} sx={{ mb: 2 }} />
+                  <Typography variant="body1">Table: {order.tableNumber}</Typography>
+                  <ul>
+                    {order.items.map((item, index) => (
+                      <li key={index}>{item.quantity}x {item.menuItem?.name}</li>
+                    ))}
+                  </ul>
+                  {order.status === 'CONFIRMED' && (
+                    <Button variant="contained" color="primary" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'IN_PROGRESS')}>
+                      Start Preparing
+                    </Button>
+                  )}
+                  {order.status === 'IN_PROGRESS' && (
+                    <Button variant="contained" color="success" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'READY')}>
+                      Mark as Ready
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      )}
+
+      <Snackbar open={snackbar.open} autoHideDuration={6000} onClose={() => setSnackbar({ ...snackbar, open: false })}>
+        <Alert severity={snackbar.severity}>{snackbar.message}</Alert>
+      </Snackbar>
+    </Box>
+  );
+};
+
+export default KitchenOrderTracker;

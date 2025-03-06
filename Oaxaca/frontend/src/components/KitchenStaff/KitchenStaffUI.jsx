@@ -58,9 +58,9 @@ const KitchenStaffUI = () => {
           variant="contained"
           color="primary"
           style={buttonStyles}
-          onClick={() => handleNavigate("Notify Waiter")}
+          onClick={() => handleNavigate("Order Notifications")}
         >
-          Notify Waiter
+          Order Notifications
         </Button>
       
       </Box>
@@ -83,7 +83,7 @@ const KitchenStaffUI = () => {
         </Box>
       )}
 
-      {activeSection === "Notify Waiter" && <KitchenOrderNotifications />}
+      {activeSection === "Order Notifications" && <KitchenOrderNotifications />}
     </Box>
   );
 };
