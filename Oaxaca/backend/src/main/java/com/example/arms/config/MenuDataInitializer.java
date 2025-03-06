@@ -112,7 +112,7 @@ public class MenuDataInitializer {
                 MenuItems riceAndBeans = new MenuItems(
                     "Rice & Beans",
                     "Traditional Mexican rice served with refried beans.",
-                    0.00,
+                    5.50,
                     "Sides",
                     250,
                     true,
