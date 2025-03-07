@@ -112,7 +112,7 @@ public class MenuDataInitializer {
                 MenuItems riceAndBeans = new MenuItems(
                     "Rice & Beans",
                     "Traditional Mexican rice served with refried beans.",
-                    5.50,
+                    4.50,
                     "Sides",
                     250,
                     true,
@@ -122,6 +122,8 @@ public class MenuDataInitializer {
                     "https://www.allrecipes.com/thmb/81j6KlbHoHv-R7e1-s3vUB-JMak=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/7989559-4b139ba34ab34cbb926073511f30d88f.jpg"
                 );
                 menuItems.add(riceAndBeans);
+
+                // Fixed the error in the database so that the price of Rice & Beans is 4.50 not 0.00.
                 
                 // Desserts
                 MenuItems churros = new MenuItems(

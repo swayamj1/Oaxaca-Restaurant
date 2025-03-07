@@ -8,7 +8,7 @@ BEGIN
         ('Queso Fundido', 'Melted cheese dip with chorizo and tortilla chips.', 7.99, 'Starters', 500, 'Dairy', FALSE, FALSE, TRUE),
         ('Tacos Al Pastor', 'Marinated pork with pineapple, onions, and cilantro in soft tortillas.', 12.99, 'Mains', 450, 'None', FALSE, FALSE, TRUE),
         ('Enchiladas Verdes', 'Corn tortillas filled with chicken, topped with green salsa and cheese.', 14.99, 'Mains', 600, 'Dairy', FALSE, FALSE, TRUE),
-        ('Rice & Beans', 'Traditional Mexican rice served with refried beans.', 5.50, 'Sides', 250, 'None', TRUE, TRUE, TRUE),
+        ('Rice & Beans', 'Traditional Mexican rice served with refried beans.', 4.50, 'Sides', 250, 'None', TRUE, TRUE, TRUE),
         ('Churros', 'Mexican fried-dough pastry with cinnamon sugar and chocolate dipping sauce.', 5.99, 'Desserts', 350, 'Gluten, Dairy', TRUE, FALSE, TRUE),
         ('Mexican Hot Chocolate', 'Rich hot chocolate with cinnamon and a hint of chili.', 3.99, 'Drinks', 200, 'Dairy', TRUE, TRUE, TRUE),
         ('Horchata', 'Sweet rice milk flavored with cinnamon.', 2.99, 'Drinks', 150, 'None', TRUE, TRUE, TRUE),
