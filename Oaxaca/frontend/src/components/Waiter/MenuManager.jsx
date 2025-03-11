@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { TextField, Button, List, ListItem, Typography, Box, Paper, Grid, MenuItem, IconButton, FormGroup, FormControlLabel, Checkbox } from "@mui/material";
-import { Restaurant as MenuIcon } from '@mui/icons-material';
+import { Restaurant as MenuIcon, Edit as EditIcon } from '@mui/icons-material';
 import DeleteIcon from "@mui/icons-material/Delete";
 
 import axios from "axios"; // to call backend
-import { Client } from '@stomp/stompjs';  
 
 const MenuManager = () => {
   // States
@@ -20,6 +19,8 @@ const MenuManager = () => {
     gluten_free: false,
     availability: false
   });
+  const [editMode, setEditMode] = useState(false);
+  const [editItemId, setEditItemId] = useState(null);
   
   // To fetch menu from backend
   useEffect(() => {
@@ -31,29 +32,29 @@ const MenuManager = () => {
       .catch((error) => console.error("Error fetching menu:", error));
   }, [setMenuItems]);
 
-  // Adding Menu Items
-  const addMenuItem = () => {
-    axios.post("http://localhost:8080/api/menu", newMenuItem, {
-      headers: {
-        "Content-Type": "application/json"
-      }})
-      .then((response) => {
-        console.log("Fetched menu items:", response.data); // Log fetched data
-        setMenuItems((prevMenuItems) => [...prevMenuItems, response.data]);
-        // Reset form after adding
-        setNewMenuItem({
-          name: "",
-          price: "",
-          category: "",
-          allergens: "",
-          calories: "",
-          description: "",
-          vegetarian: false,
-          gluten_free: false,
-          availability: false,
-        });
+  // Add or Update Menu Item
+  const saveMenuItem = () => {
+    if (editMode) {
+      // Update
+      axios.put(`http://localhost:8080/api/menu/${editItemId}`, newMenuItem, {
+        headers: { "Content-Type": "application/json" }
       })
-      .catch((error) => console.error("Error adding item:", error));
+        .then(response => {
+          setMenuItems(prev => prev.map(item => item.item_id === editItemId ? response.data : item));
+          resetForm();
+        })
+        .catch(error => console.error("Error updating item:", error));
+    } else {
+      // Add
+      axios.post("http://localhost:8080/api/menu", newMenuItem, {
+        headers: { "Content-Type": "application/json" }
+      })
+        .then(response => {
+          setMenuItems(prev => [...prev, response.data]);
+          resetForm();
+        })
+        .catch(error => console.error("Error adding item:", error));
+    }
   };
 
   // Delete Menu Item
@@ -69,6 +70,30 @@ const MenuManager = () => {
       setMenuItems((prevMenuItems) => prevMenuItems.filter((item) => item.item_id !== deleteId));
     })
     .catch((error) => console.error("Error deleting item:", error));
+  };
+
+  // Edit Menu Item
+  const editItem = (item) => {
+    setNewMenuItem({ ...item });  // Fill the form with item data
+    setEditMode(true);
+    setEditItemId(item.item_id);
+  };
+
+  // Reset form and exit edit mode
+  const resetForm = () => {
+    setNewMenuItem({
+      name: "",
+      price: "",
+      category: "",
+      allergens: "",
+      calories: "",
+      description: "",
+      vegetarian: false,
+      gluten_free: false,
+      availability: false,
+    });
+    setEditMode(false);
+    setEditItemId(null);
   };
   
   // View Current Menu
@@ -93,6 +118,7 @@ const MenuManager = () => {
       <Grid container spacing={3}>
         {/* Input Form */}
         <Grid item xs={12} md={6}>
+        <Typography variant="h6">{editMode ? "Edit Menu Item" : "Add New Menu Item"}</Typography>
           <Paper sx={{ p: 2 }}>
             <Typography variant="h6" gutterBottom>Add New Menu Item</Typography>
             <TextField
@@ -210,15 +236,17 @@ const MenuManager = () => {
               }
               label="Available"
             />
-            <Button 
-              variant="contained" 
-              color="primary" 
-              onClick={() => addMenuItem()}
-              sx={{ mt: 2 }}
-              fullWidth
-            >
-              Add Item
+            <Button variant="contained" color={editMode ? "secondary" : "primary"} onClick={saveMenuItem} sx={{ mt: 2 }} fullWidth>
+              {editMode ? "Update Item" : "Add Item"}
             </Button>
+              {editMode && <Button 
+              variant="outlined" 
+              color="error" 
+              onClick={resetForm} 
+              sx={{ mt: 1 }} 
+              fullWidth>
+              Cancel Edit
+            </Button>}
           </Paper>
         </Grid>
 
@@ -235,6 +263,9 @@ const MenuManager = () => {
                     {/* Wrapper for Name and Delete Button */}
                     <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
                       <Typography variant="h6" sx={{ flexGrow: 1 }}>{item.name}</Typography>
+                      <IconButton onClick={() => editItem(item)} color="primary">
+                        <EditIcon />
+                      </IconButton>
                       <IconButton onClick={() => deleteItem(item.item_id)} color="error">
                         <DeleteIcon />
                       </IconButton>

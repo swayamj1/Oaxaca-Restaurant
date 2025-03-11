@@ -3,6 +3,7 @@ package com.example.arms.service;
 import com.example.arms.model.MenuItems;
 import com.example.arms.repository.MenuRepository;
 import org.springframework.stereotype.Service;
+import java.util.Optional;
 
 import java.util.List;
 
@@ -16,6 +17,10 @@ public class MenuService {
 
     public List<MenuItems> getAllMenuItems() {
         return menuRepository.findAll();
+    }
+
+    public Optional<MenuItems> getMenuItemById(Long item_id) {
+    return menuRepository.findById(item_id);
     }
 
     public MenuItems addMenuItem(MenuItems item) {
