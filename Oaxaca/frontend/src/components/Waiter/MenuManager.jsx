@@ -118,9 +118,8 @@ const MenuManager = () => {
       <Grid container spacing={3}>
         {/* Input Form */}
         <Grid item xs={12} md={6}>
-        <Typography variant="h6">{editMode ? "Edit Menu Item" : "Add New Menu Item"}</Typography>
           <Paper sx={{ p: 2 }}>
-            <Typography variant="h6" gutterBottom>Add New Menu Item</Typography>
+          <Typography variant="h6">{editMode ? "Edit Menu Item" : "Add New Menu Item"}</Typography>
             <TextField
               label="Item Name"
               value={newMenuItem.name}
