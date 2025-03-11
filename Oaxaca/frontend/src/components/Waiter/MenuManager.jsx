@@ -170,11 +170,11 @@ const MenuManager = () => {
               fullWidth
               margin="normal"
             >
-              <MenuItem value="starters">Starters</MenuItem>
-              <MenuItem value="main">Mains</MenuItem>
-              <MenuItem value="sides">Sides</MenuItem>
-              <MenuItem value="desserts">Desserts</MenuItem>
-              <MenuItem value="drink">Drinks</MenuItem>
+              <MenuItem value="Starters">Starters</MenuItem>
+              <MenuItem value="Mains">Mains</MenuItem>
+              <MenuItem value="Sides">Sides</MenuItem>
+              <MenuItem value="Desserts">Desserts</MenuItem>
+              <MenuItem value="Drink">Drinks</MenuItem>
             </TextField>
             <FormGroup>
             <Typography 
