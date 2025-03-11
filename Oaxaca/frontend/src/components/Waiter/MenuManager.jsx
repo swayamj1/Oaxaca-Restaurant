@@ -74,7 +74,7 @@ const MenuManager = () => {
 
   // Edit Menu Item
   const editItem = (item) => {
-    setNewMenuItem({ ...item });  // Fill the form with item data
+    setNewMenuItem({ ...item, category: item.category });  // Fill the form with item data
     setEditMode(true);
     setEditItemId(item.item_id);
   };
