@@ -3,6 +3,7 @@ package com.example.arms.model;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.*;
 
@@ -60,6 +61,7 @@ public class MenuItems {
     /**
      * Indicates if the menu item is currently available.
      */
+    @JsonProperty("available")
     private boolean availability;
 
     /**
