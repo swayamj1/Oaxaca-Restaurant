@@ -70,6 +70,12 @@ public class MenuItems {
     private String allergens;
 
     /**
+     * URL of the image which will represent the dish.
+     */
+    @Column(name = "imageUrl")
+    private String imageUrl;
+
+    /**
      * Default constructor for Menu Items.
      */
     protected MenuItems() {}
@@ -88,7 +94,7 @@ public class MenuItems {
      * @param allergens   The allergens as a list of strings.
      */
     
-    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, List<String> allergens) {
+    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, List<String> allergens, String imageUrl) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -98,12 +104,13 @@ public class MenuItems {
         this.glutenFree = glutenFree;
         this.availability = availability;
         this.allergens = allergens != null ? String.join(", ", allergens) : "";
+        this.imageUrl = imageUrl;
     }
 
     /**
      * Constructor to initialize a menu item with allergens as a string.
      */
-    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, String allergens) {
+    public MenuItems(String name, String description, double price, String category, int calories, boolean vegetarian, boolean glutenFree, boolean availability, String allergens, String imageUrl) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -113,6 +120,8 @@ public class MenuItems {
         this.glutenFree = glutenFree;
         this.availability = availability;
         this.allergens = allergens;
+        this.imageUrl = imageUrl;
+
     }
 
     // Getter and Setter methods.
@@ -190,6 +199,14 @@ public class MenuItems {
 
     public void setAllergens(String allergens) {
         this.allergens = allergens;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     /**
