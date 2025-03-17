@@ -1,14 +1,81 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { loadStripe } from "@stripe/stripe-js";
+import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
+
+// Load Stripe with the public key
+console.log("Stripe Public Key:", import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
+console.log("Environment Variables:", import.meta.env); // debug log
+
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
+
+const CheckoutForm = () => {
+    const stripe = useStripe();
+    const elements = useElements();
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        if (!stripe || !elements) { 
+            console.error("Stripe.js has not loaded yet.");
+            return;
+        }    
+
+        const { error, paymentIntent } = await stripe.confirmPayment({
+            elements,
+            confirmParams: {
+                return_url: "http://localhost:5173/order-confirmation" // Redirect after payment
+            }
+        });
+
+        if (error) {
+            console.error("Payment error:", error.message);
+        } else {
+            console.log("Payment successful:", paymentIntent);
+        }
+    };
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <PaymentElement />
+            <button type="submit" disabled={!stripe}>Pay</button>
+        </form>
+    );
+};
 
 const Checkout = () => {
-    const navigate = useNavigate();
+    const [clientSecret, setClientSecret] = useState("");
+
+    useEffect(() => {
+        fetch("http://localhost:8080/api/payment/create-payment-intent", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: 5000 }) // Amount in cents (5000 = $50)
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                console.log("Client Secret received:", data.clientSecret); // Debugging
+                if (data.clientSecret) {
+                    setClientSecret(data.clientSecret);
+                } else {
+                    console.error("No clientSecret received!", data);
+                }
+            })
+            .catch((err) => console.error("Error fetching client secret:", err));
+    }, []);
+
+    // Ensure Elements is only initialized when clientSecret is valid
+    const options = clientSecret ? { clientSecret } : null;
 
     return (
         <div>
             <h1>Checkout</h1>
-            <p>Payment processing will be implemented here.</p>
-            <button onClick={() => navigate(-1)}>Go Back</button>
+            {clientSecret ? (
+                <Elements stripe={stripePromise} options={options}>
+                    <CheckoutForm />
+                </Elements>
+            ) : (
+                <p>Loading payment options...</p>
+            )}
         </div>
     );
 };
