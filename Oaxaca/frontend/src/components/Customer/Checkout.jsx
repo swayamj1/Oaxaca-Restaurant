@@ -23,7 +23,7 @@ const CheckoutForm = () => {
         const { error, paymentIntent } = await stripe.confirmPayment({
             elements,
             confirmParams: {
-                return_url: "http://localhost:5173/order-confirmation" // Redirect after payment
+                return_url: "http://localhost:5173/customer/order-confirmation" // Redirect after payment
             }
         });
 
