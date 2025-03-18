@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import "/Checkout.css"; 
 
-// Load Stripe with the public key
 console.log("Stripe Public Key:", import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 console.log("Environment Variables:", import.meta.env); // debug log
 
@@ -35,9 +35,9 @@ const CheckoutForm = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="payment-form">
             <PaymentElement />
-            <button type="submit" disabled={!stripe}>Pay</button>
+            <button type="submit" className="submit-button" disabled={!stripe}>Pay</button>
         </form>
     );
 };
@@ -53,7 +53,7 @@ const Checkout = () => {
         })
             .then((res) => res.json())
             .then((data) => {
-                console.log("Client Secret received:", data.clientSecret); // Debugging
+                console.log("Client Secret received:", data.clientSecret);
                 if (data.clientSecret) {
                     setClientSecret(data.clientSecret);
                 } else {
@@ -63,12 +63,11 @@ const Checkout = () => {
             .catch((err) => console.error("Error fetching client secret:", err));
     }, []);
 
-    // Ensure Elements is only initialized when clientSecret is valid
     const options = clientSecret ? { clientSecret } : null;
 
     return (
-        <div>
-            <h1>Checkout</h1>
+        <div className="checkout-container">
+            <h1 className="checkout-title">Checkout</h1>
             {clientSecret ? (
                 <Elements stripe={stripePromise} options={options}>
                     <CheckoutForm />
