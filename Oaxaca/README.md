@@ -106,6 +106,11 @@ VITE vX.X.X ready in XXX ms
 - **Waiter Interface**: http://localhost:5173/waiter
 - **Kitchen Staff Interface**: http://localhost:5173/KitchenStaff
 
+## Accessing the Checkout by Stripe
+- Ensure the application.properties has the correct secret key.
+- .env file needs to be created which will contain the shared publishable key.
+- Without this in place, the checkout page will not load up.
+
 ## Troubleshooting
 
 ### Database Connection Issues
