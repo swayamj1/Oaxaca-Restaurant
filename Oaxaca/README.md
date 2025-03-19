@@ -108,7 +108,7 @@ VITE vX.X.X ready in XXX ms
 
 ## Accessing the Checkout by Stripe
 - Ensure the application.properties has the correct secret key.
-- .env file needs to be created which will contain the shared publishable key.
+- .env file needs to be created which will contain the shared publishable key: "pk_test_51R3hqOQxkDRqyktrv2npyosnSfEdBidQJILJFoYs2Bt0JkW8BmYimDiDldPwx3D3ndf8nPrryXfNAxQGGVkn0kwK00NDr4hhAC".
 - Without this in place, the checkout page will not load up.
 
 ## Troubleshooting
