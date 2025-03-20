@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button, Box, Typography } from "@mui/material";
 import KitchenOrderNotifications from "./KitchenOrderNotifications";
+import KitchenStaffTracker from "./KitchenStaffTracker";
 
 const KitchenStaffUI = () => {
   // Define styles for buttons
@@ -28,14 +29,6 @@ const KitchenStaffUI = () => {
       {/* Navigation Buttons */}
       <Box sx={{ marginBottom: "20px", display: "flex", gap: "10px" }}>
 
-      <Button
-          variant="contained"
-          color="primary"
-          style={buttonStyles}
-          onClick={() => handleNavigate("Confirm Orders")}
-       >
-         Confirm Orders
-      </Button>
         <Button
           variant="contained"
           color="primary"

@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import KitchenStaffUI from "./components/KitchenStaff/KitchenStaffUI";
 import WaiterUI from "./components/Waiter/WaiterUI";
 import CustomerRoutes from "./components/Customer/CustomerRoutes";
+import ManagerUI from "./components/Manager/ManagerUI";
 import "./styles.css";
 
 const router = createBrowserRouter([
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
       { path: "/", element: <CustomerRoutes /> },
       { path: "/waiter", element: <WaiterUI /> },
       { path: "/KitchenStaff", element: <KitchenStaffUI/> },
+      { path: "/manager", element: <ManagerUI /> },
       { 
         path: "/customer/*", 
         element: <CustomerRoutes /> 
