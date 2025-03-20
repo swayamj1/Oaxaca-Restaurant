@@ -43,7 +43,7 @@ const KitchenOrderTracker = () => {
               <Card elevation={2} sx ={{border: '2px solid black'}}>
                 <CardContent sx = {{alignItems: 'center'}}>
                   <Typography variant="h6">Order #{order.orderId}</Typography>
-                  <Chip icon={<AccessTimeIcon />} label={order.status.replace('_', ' ')} sx={{display:'flex',  justifyContent:'flex-end',}} />
+                  <Chip icon={<AccessTimeIcon />} label={order.status.replace('_', ' ')} sx={{display:'flex',  justifyContent:'flex-end', justifySelf: "end"}} />
                 </CardContent>
               </Card>
             </Grid>
