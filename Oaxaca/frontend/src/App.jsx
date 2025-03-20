@@ -15,6 +15,9 @@ function App() {
           <Button color="inherit" component={Link} to="/waiter">
             Waiter View
           </Button>
+          <Button color="inherit" component={Link} to="/manager">
+            Manager View
+          </Button>
           <Button color="inherit" component={Link} to="/customer">
             Customer View
           </Button>
