@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Button, Box, Typography } from "@mui/material";
 import KitchenOrderNotifications from "./KitchenOrderNotifications";
-import KitchenStaffTracker from "/.KitchenStaffTracker";
+import KitchenStaffTracker from "./KitchenStaffTracker";
 
 const KitchenStaffUI = () => {
   // Define styles for buttons
