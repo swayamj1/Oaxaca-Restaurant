@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button, Box, Typography } from "@mui/material";
 import KitchenOrderNotifications from "./KitchenOrderNotifications";
+import KitchenTracker from "/.KitchenTracker";
 
 const KitchenStaffUI = () => {
   // Define styles for buttons
@@ -62,11 +63,7 @@ const KitchenStaffUI = () => {
               </Box>
             )}
 
-      {activeSection === "Track Orders" && (
-        <Box>
-          <Typography variant="h6">Track Orders</Typography>
-        </Box>
-      )}
+      {activeSection === "Track Orders" && <KitchenTracker />}
 
       {activeSection === "Order Notifications" && <KitchenOrderNotifications />}
     </Box>
