@@ -55,11 +55,7 @@ const KitchenStaffUI = () => {
               </Box>
             )}
 
-      {activeSection === "Track Orders" && (
-        <Box>
-          <Typography variant="h6">Track Orders</Typography>
-        </Box>
-      )}
+      {activeSection === "Track Orders" && <KitchenStaffTracker />}
 
       {activeSection === "Order Notifications" && <KitchenOrderNotifications />}
     </Box>
