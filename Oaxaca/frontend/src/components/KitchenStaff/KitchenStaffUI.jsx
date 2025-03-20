@@ -29,14 +29,6 @@ const KitchenStaffUI = () => {
       {/* Navigation Buttons */}
       <Box sx={{ marginBottom: "20px", display: "flex", gap: "10px" }}>
 
-      <Button
-          variant="contained"
-          color="primary"
-          style={buttonStyles}
-          onClick={() => handleNavigate("Confirm Orders")}
-       >
-         Confirm Orders
-      </Button>
         <Button
           variant="contained"
           color="primary"
@@ -56,12 +48,6 @@ const KitchenStaffUI = () => {
         </Button>
       
       </Box>
-
-      {activeSection === "Confirm Orders" && (
-              <Box>
-                <Typography variant="h6">Confirm Orders</Typography>
-              </Box>
-            )}
 
       {activeSection === "Track Orders" && <KitchenStaffTracker />}
 
