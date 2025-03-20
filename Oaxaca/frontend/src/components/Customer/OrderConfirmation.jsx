@@ -22,7 +22,7 @@ import {
   ArrowBack as ArrowBackIcon,
   AccessTime as AccessTimeIcon,
   HourglassEmpty as PendingIcon,
-  Refresh as RefreshIcon
+  Refresh as RefreshIcon,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
@@ -397,6 +397,22 @@ const OrderConfirmation = () => {
               }}
             >
               Back to Menu
+            </Button>
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <Button 
+              fullWidth
+              variant="contained" 
+              onClick={() => navigate("/customer/checkout")}
+              sx={{ 
+                py: 1.5,
+                bgcolor: colors.success,
+                '&:hover': {
+                  bgcolor: '#218838',
+                },
+              }}
+            >
+              Proceed to Checkout
             </Button>
           </Grid>
         </Grid>
