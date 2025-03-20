@@ -106,6 +106,12 @@ VITE vX.X.X ready in XXX ms
 - **Waiter Interface**: http://localhost:5173/waiter
 - **Kitchen Staff Interface**: http://localhost:5173/KitchenStaff
 
+## Accessing the Checkout by Stripe
+- Ensure the application.properties (backend) has the correct secret key (sk_test_...).
+- .env file needs to be created in root of frontend folder which will contain the shared publishable key.
+- Add this to the .env file: VITE_STRIPE_PUBLISHABLE_KEY=pk_test_51R3hqOQxkDRqyktrv2npyosnSfEdBidQJILJFoYs2Bt0JkW8BmYimDiDldPwx3D3ndf8nPrryXfNAxQGGVkn0kwK00NDr4hhAC.
+- Without this in place, the checkout page will not load up.
+
 ## Troubleshooting
 
 ### Database Connection Issues
