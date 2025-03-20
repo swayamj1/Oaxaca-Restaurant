@@ -65,7 +65,7 @@ const KitchenOrderTracker = () => {
                   </ul>
                   {order.status === 'CONFIRMED' && (
                     <Button variant="contained" color="primary" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'IN_PROGRESS')}>
-                      Start Preparing
+                      Confirm Availability
                     </Button>
                   )}
                   {order.status === 'IN_PROGRESS' && (
