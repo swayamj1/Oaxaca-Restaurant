@@ -1,6 +1,9 @@
 # Created by https://www.toptal.com/developers/gitignore/api/macos,eclipse,java,vim,node,react
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,eclipse,java,vim,node,react
 
+# Project specific
+Oaxaca/docs/
+
 ### Eclipse ###
 .metadata
 bin/
