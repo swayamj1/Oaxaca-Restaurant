@@ -49,15 +49,6 @@ const KitchenStaffUI = () => {
           variant="contained"
           color="primary"
           style={buttonStyles}
-          onClick={() => handleNavigate("Notifications")}
-        >
-          Notifications
-        </Button>
-
-        <Button
-          variant="contained"
-          color="primary"
-          style={buttonStyles}
           onClick={() => handleNavigate("Order Notifications")}
         >
           Order Notifications
@@ -74,12 +65,6 @@ const KitchenStaffUI = () => {
       {activeSection === "Track Orders" && (
         <Box>
           <Typography variant="h6">Track Orders</Typography>
-        </Box>
-      )}
-
-      {activeSection === "Notifications" && (
-        <Box>
-          <Typography variant="h6">Notifications</Typography>
         </Box>
       )}
 
