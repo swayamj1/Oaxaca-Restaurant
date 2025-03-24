@@ -9,14 +9,11 @@ function App() {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Oaxaca Restaurant
           </Typography>
-          <Button color="inherit" component={Link} to="/KitchenStaff">
-            Kitchen Staff View
-          </Button>
-          <Button color="inherit" component={Link} to="/waiter">
-            Waiter View
-          </Button>
           <Button color="inherit" component={Link} to="/customer">
             Customer View
+          </Button>
+          <Button color="inherit" component={Link} to="/staff-login">
+            Staff Login
           </Button>
         </Toolbar>
       </AppBar>
@@ -24,5 +21,11 @@ function App() {
     </>
   );
 }
+/*<Button color="inherit" component={Link} to="/KitchenStaff">
+  Kitchen Staff View
+</Button>
+<Button color="inherit" component={Link} to="/waiter">
+  Waiter View
+</Button>*/
 
 export default App;
