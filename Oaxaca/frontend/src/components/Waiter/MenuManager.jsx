@@ -5,8 +5,22 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 import axios from "axios"; // to call backend
 
+/**
+ * MenuManager Component
+ * 
+ * This component manages the restaurant menu, allowing users to add, edit, and delete menu items.
+ * It interacts with the backend to fetch and update menu data.
+ * 
+ * @component
+ * @returns {JSX.Element} The rendered Menu Manager UI.
+ */
 const MenuManager = () => {
-  // States
+  /** 
+   * @state {Array} menuItems - The list of menu items fetched from the backend.
+   * @state {Object} newMenuItem - The form data for a new or edited menu item.
+   * @state {boolean} editMode - Whether the form is in edit mode.
+   * @state {number | null} editItemId - The ID of the item being edited.
+   */
   const [menuItems, setMenuItems] = useState([]);
   const [newMenuItem, setNewMenuItem] = useState({
     name: "",
@@ -23,22 +37,27 @@ const MenuManager = () => {
   const [editMode, setEditMode] = useState(false);
   const [editItemId, setEditItemId] = useState(null);
   
-  // To fetch menu from backend
+  /** 
+   * Fetches menu items from the backend API when the component mounts.
+   */
   useEffect(() => {
     axios.get("/api/menu")
       .then((response) => {
         console.log(response);
-        setMenuItems(response.data); //assuming backend returns array of items
+        setMenuItems(response.data);
       })
       .catch((error) => console.error("Error fetching menu:", error));
   }, [setMenuItems]);
   
-  //Editing and adding menu item
+  /**
+   * Saves a new menu item or updates an existing one.
+   * Sends data to the backend via POST (for new items) or PUT (for updates).
+   */
   const saveMenuItem = () => {
     console.log("Before formatting:", newMenuItem); // Debugging
     const formattedItem = {
       ...newMenuItem,
-      allergens: newMenuItem.allergensList.join(", "), // allergens string is built from array
+      allergens: newMenuItem.allergensList.join(", "), // convert allergens array to string
       available: newMenuItem.available ?? false,        // Prevent undefined values
     };
     console.log("Sending formatted data:", formattedItem); // Debugging
@@ -65,7 +84,12 @@ const MenuManager = () => {
     }
   };
   
-  // Delete Menu Item
+
+  /**
+   * Deletes a menu item from the backend and updates the state.
+   * 
+   * @param {number} deleteId - The ID of the item to be deleted.
+   */
   const deleteItem = (deleteId) => {
     console.log("Delete ID:", deleteId);
 
@@ -80,14 +104,20 @@ const MenuManager = () => {
     .catch((error) => console.error("Error deleting item:", error));
   };
 
-  // Edit Menu Item
+  /**
+   * Populates the form fields with the selected menu item's data for editing.
+   * 
+   * @param {Object} item - The menu item to edit.
+   */
   const editItem = (item) => {
-    setNewMenuItem({ ...item, category: item.category });  // Fill the form with item data
+    setNewMenuItem({ ...item, category: item.category });  
     setEditMode(true);
     setEditItemId(item.item_id);
   };
 
-  // Reset form and exit edit mode
+  /**
+   * Resets the form fields and exits edit mode.
+   */
   const resetForm = () => {
     setNewMenuItem({
       name: "",
@@ -103,24 +133,11 @@ const MenuManager = () => {
     setEditMode(false);
     setEditItemId(null);
   };
-  
-  // View Current Menu
-  const viewMenu = () => {
-    window.open('/menu.html', '_blank');
-  };
 
   return (
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
         <Typography variant="h6">Menu Manager</Typography>
-        <Button 
-          variant="contained" 
-          color="secondary" 
-          startIcon={<MenuIcon />}
-          onClick={viewMenu}
-        >
-          View Current Menu
-        </Button>
       </Box>
 
       <Grid container spacing={3}>

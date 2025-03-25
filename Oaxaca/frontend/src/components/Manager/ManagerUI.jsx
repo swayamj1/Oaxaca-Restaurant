@@ -29,6 +29,7 @@ import TableOverview from './TableOverview';
 import OrderStatusDashboard from './OrderStatusDashboard';
 import ServiceRequestsPanel from './ServiceRequestsPanel';
 import InventoryMonitor from './InventoryMonitor';
+import MenuManager from './MenuManager';
 
 // Import mock data (only for fallback)
 import { mockTables, mockOrders, mockInventory } from './mockData';
@@ -355,6 +356,15 @@ const ManagerUI = () => {
               color: activeTab === 5 ? colors.primary : 'inherit'
             }}
           />
+          <Tab
+            icon={<InventoryIcon />}
+            label="Menu Manager"
+            iconPosition="start"
+            sx={{
+              fontWeight: 'bold',
+              color: activeTab === 6 ? colors.primary: 'inherit'
+            }}
+          />
         </Tabs>
       </Paper>
       
@@ -477,6 +487,9 @@ const ManagerUI = () => {
               </Typography>
             </Paper>
           )}
+
+          {/* Menu Manager Tab */}
+          {activeTab === 6 && <MenuManager />}
         </>
       )}
       
