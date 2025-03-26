@@ -108,9 +108,9 @@ VITE vX.X.X ready in XXX ms
 
 ## Accessing the Checkout by Stripe
 - Ensure the application.properties (backend) has the correct secret key (sk_test_...).
-- .env file needs to be created in root of frontend folder which will contain the shared publishable key.
-- Add this to the .env file: VITE_STRIPE_PUBLISHABLE_KEY=pk_test_51R3hqOQxkDRqyktrv2npyosnSfEdBidQJILJFoYs2Bt0JkW8BmYimDiDldPwx3D3ndf8nPrryXfNAxQGGVkn0kwK00NDr4hhAC.
+- Rename the 'env.example' file (in the root of the frontend folder) to .env and confirm that it contains the correct publishable test key: VITE_STRIPE_PUBLISHABLE_KEY=pk_test_51R3hqOQxkDRqyktrv2npyosnSfEdBidQJILJFoYs2Bt0JkW8BmYimDiDldPwx3D3ndf8nPrryXfNAxQGGVkn0kwK00NDr4hhAC.
 - Without this in place, the checkout page will not load up.
+- If you encounter issues, try testing in an Incognito window or clearing your browser cache, especially if you've had the page open for an extended period.
 
 ## Troubleshooting
 
