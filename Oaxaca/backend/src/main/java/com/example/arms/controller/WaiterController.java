@@ -28,5 +28,13 @@ public class WaiterController {
         return ResponseEntity.ok(updatedOrder);
     }
 
-    // Additional waiter-related endpoints (e.g., confirm order, mark delivered, cancel order) can be added here.
+    // New endpoint to get suggested items for an order
+    @GetMapping("/orders/{orderId}/suggestions")
+    public ResponseEntity<?> getSuggestedItems(@PathVariable Long orderId) {
+        try {
+            return ResponseEntity.ok(waiterService.getSuggestedItems(orderId));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
 }
