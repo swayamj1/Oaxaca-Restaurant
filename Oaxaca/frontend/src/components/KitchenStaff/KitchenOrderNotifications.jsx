@@ -3,6 +3,7 @@ import { Box, Typography, Card, CardContent, Grid, Button, Chip, CircularProgres
 import { AccessTime as AccessTimeIcon, RestaurantMenu as MenuIcon } from '@mui/icons-material';
 import axios from 'axios';
 
+
 const KitchenOrderTracker = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,12 +37,17 @@ const KitchenOrderTracker = () => {
     } catch (err) {
       setSnackbar({ open: true, message: 'Failed to update order status.', severity: 'error' });
     }
-  };
+  }
 
   if (loading) return <CircularProgress />;
   if (error) return <Alert severity="error">{error}</Alert>;
 
-  return (
+ //
+ 
+  
+  
+  
+   return (
     <Box sx={{ p: 3 }}>
       <Typography variant="h5" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <MenuIcon /> Order Notifications
