@@ -6,15 +6,13 @@ const SuggestionScreen = ({ orderId, onBack }) => {
   const [suggestions, setSuggestions] = useState([]);
 
   useEffect(() => {
-    // For example, fetch menu items from /api/menu
-    axios.get("/api/menu")
+    // Fetch suggested items from the new endpoint
+    axios.get(`/api/waiters/orders/${orderId}/suggestions`)
       .then(response => setMenuItems(response.data))
-      .catch(error => console.error("Error fetching menu:", error));
-  }, []);
+      .catch(error => console.error("Error fetching suggestions:", error));
+  }, [orderId]);
 
   const handleAddSuggestion = (item) => {
-    // If item is already in suggestions, optionally update quantity
-    // For simplicity, just push it in
     setSuggestions(prev => [...prev, item]);
   };
 
@@ -24,19 +22,15 @@ const SuggestionScreen = ({ orderId, onBack }) => {
       return;
     }
     try {
-      /**
-       * Usually you'd call your "add item to order" endpoint in a loop,
-       * or else create a dedicated "bulk-add" endpoint that accepts an array of item IDs.
-       */
+      // Add each suggested item to the order
       for (const suggestionItem of suggestions) {
         const payload = {
-          itemId: suggestionItem.item_id, // or suggestionItem.id
-          quantity: 1,                    // or a quantity you track
+          itemId: suggestionItem.item_id, // or suggestionItem.id if applicable
+          quantity: 1,
         };
-        await axios.post(`/api/orders/${orderId}/items`, payload);
+        await axios.post(`/api/waiters/orders/${orderId}/add-item`, payload);
       }
       alert("Suggestions confirmed and added to the order.");
-      // Clear the basket or do some other UI update
       setSuggestions([]);
     } catch (error) {
       console.error("Error adding suggestions:", error);
@@ -49,9 +43,9 @@ const SuggestionScreen = ({ orderId, onBack }) => {
       <h3>Suggestion Screen for Order #{orderId}</h3>
 
       <div>
-        <h4>Available Items:</h4>
+        <h4>Suggested Items:</h4>
         {menuItems.length === 0 ? (
-          <p>No menu items available.</p>
+          <p>No suggestions available.</p>
         ) : (
           <ul>
             {menuItems.map((item) => (
