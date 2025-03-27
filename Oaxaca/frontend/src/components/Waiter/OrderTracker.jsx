@@ -29,7 +29,7 @@ import {
 } from '@mui/icons-material';
 import axios from 'axios';
 
-const OrderTracker = () => {
+const OrderTracker = ({ onSuggestItems }) => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -44,10 +44,8 @@ const OrderTracker = () => {
     try {
       setLoading(true);
       const response = await axios.get('http://localhost:8080/api/orders');
-      // Sort orders by creation date (newest first) and filter out completed/cancelled orders if needed
-      const sortedOrders = response.data.sort((a, b) => 
-        new Date(b.createdAt) - new Date(a.createdAt)
-      );
+      // Sort orders by creation date (newest first)
+      const sortedOrders = response.data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       setOrders(sortedOrders);
       setLoading(false);
     } catch (err) {
@@ -59,12 +57,10 @@ const OrderTracker = () => {
 
   useEffect(() => {
     fetchOrders();
-    
-    // Set up polling to refresh orders every 30 seconds
+    // Poll to refresh orders every 30 seconds
     const intervalId = setInterval(() => {
       fetchOrders();
     }, 30000);
-    
     return () => clearInterval(intervalId);
   }, [fetchOrders]);
 
@@ -145,7 +141,6 @@ const OrderTracker = () => {
   // Handle confirmation dialog close
   const handleConfirmDialogClose = (confirmed) => {
     setConfirmDialogOpen(false);
-    
     if (confirmed) {
       if (confirmAction === 'accept' && selectedOrder) {
         handleUpdateStatus(selectedOrder.orderId, 'CONFIRMED');
@@ -160,7 +155,6 @@ const OrderTracker = () => {
   // Get status chip based on order status
   const getStatusChip = (status) => {
     if (!status) return null;
-    
     const statusMap = {
       'PENDING': { icon: <AccessTimeIcon />, label: 'Pending', color: '#FF9800', bgcolor: '#FFF3E0' },
       'CONFIRMED': { icon: <CheckCircleIcon />, label: 'Confirmed', color: '#4CAF50', bgcolor: '#E8F5E9' },
@@ -169,9 +163,7 @@ const OrderTracker = () => {
       'DELIVERED': { icon: <CheckCircleIcon />, label: 'Delivered', color: '#4CAF50', bgcolor: '#E8F5E9' },
       'CANCELLED': { icon: <CancelIcon />, label: 'Cancelled', color: '#F44336', bgcolor: '#FFEBEE' }
     };
-    
     const statusInfo = statusMap[status] || { icon: <AccessTimeIcon />, label: status, color: '#757575', bgcolor: '#F5F5F5' };
-    
     return (
       <Chip
         icon={statusInfo.icon}
@@ -180,9 +172,7 @@ const OrderTracker = () => {
           color: statusInfo.color,
           bgcolor: statusInfo.bgcolor,
           fontWeight: 'medium',
-          '& .MuiChip-icon': {
-            color: statusInfo.color
-          }
+          '& .MuiChip-icon': { color: statusInfo.color }
         }}
       />
     );
@@ -200,30 +190,18 @@ const OrderTracker = () => {
     });
   };
 
-  // Add this function near the top of the component, after the other utility functions
+  // Calculate order total
   const calculateOrderTotal = (order) => {
-    // If order has a valid totalPrice, use it
     if (order.totalPrice && order.totalPrice > 0) {
-      console.log(`Using order.totalPrice: ${order.totalPrice}`);
       return order.totalPrice.toFixed(2);
     }
-    
-    // Otherwise calculate from items
     if (order.items && order.items.length > 0) {
-      console.log('Calculating from items:', order.items);
-      
-      // First try using the totalPrice property of each item
       const total = order.items.reduce((sum, item) => {
-        // Try to use item.totalPrice first, then fall back to price * quantity
         const itemTotal = item.totalPrice || (item.price * item.quantity) || 0;
-        console.log(`Item: ${item.menuItem?.name}, Price: ${item.price}, Quantity: ${item.quantity}, Total: ${itemTotal}`);
         return sum + itemTotal;
       }, 0);
-      
-      console.log(`Calculated total: ${total}`);
       return total.toFixed(2);
     }
-    
     return '0.00';
   };
 
@@ -239,11 +217,7 @@ const OrderTracker = () => {
     return (
       <Box sx={{ p: 3 }}>
         <Alert severity="error">{error}</Alert>
-        <Button 
-          variant="contained" 
-          onClick={fetchOrders}
-          sx={{ mt: 2 }}
-        >
+        <Button variant="contained" onClick={fetchOrders} sx={{ mt: 2 }}>
           Retry
         </Button>
       </Box>
@@ -257,11 +231,10 @@ const OrderTracker = () => {
         Order Management
       </Typography>
 
-      {/* Add a section for table-specific actions */}
+      {/* Table Actions */}
       <Box sx={{ mb: 3 }}>
         <Typography variant="h6" gutterBottom>Table Actions</Typography>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
-          {/* Get unique table numbers from orders */}
           {[...new Set(orders.map(order => order.tableNumber))].map(tableNumber => (
             <Button
               key={tableNumber}
@@ -340,7 +313,7 @@ const OrderTracker = () => {
                     </Typography>
                   </Box>
                   
-                  {/* Action buttons based on order status */}
+                  {/* Action Buttons */}
                   {order.status === 'PENDING' && (
                     <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
                       <Button 
@@ -397,6 +370,17 @@ const OrderTracker = () => {
                       Mark Delivered
                     </Button>
                   )}
+
+                  {/* NEW: Suggest Items Button */}
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    fullWidth
+                    sx={{ mt: 2 }}
+                    onClick={() => onSuggestItems(order.orderId)}
+                  >
+                    Suggest Items
+                  </Button>
                 </CardContent>
               </Card>
             </Grid>
@@ -457,4 +441,4 @@ const OrderTracker = () => {
   );
 };
 
-export default OrderTracker; 
+export default OrderTracker;
