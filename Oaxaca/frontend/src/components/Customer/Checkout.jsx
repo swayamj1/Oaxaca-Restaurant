@@ -6,12 +6,30 @@ import "/Checkout.css";
 console.log("Stripe Public Key:", import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 console.log("Environment Variables:", import.meta.env); // debug log
 
+/** 
+ * Load the Stripe object using the public key from environment variables. 
+ * This promise will be passed to the Elements provider. 
+ */
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
+/**
+ * CheckoutForm manages the payment form submission to Stripe.
+ * Uses Stripe.js and Elements to confirm a payment.
+ *
+ * @component
+ * @returns {JSX.Element} The payment form for Stripe checkout.
+ */
 const CheckoutForm = () => {
     const stripe = useStripe();
     const elements = useElements();
 
+    /**
+     * Handles the payment form submission.
+     * Prevents default form behavior and attempts to confirm payment via Stripe API.
+     *
+     * @param {Event} event - The form submission event.
+     * @async
+     */
     const handleSubmit = async (event) => {
         event.preventDefault();
 
@@ -42,9 +60,21 @@ const CheckoutForm = () => {
     );
 };
 
+/**
+ * Checkout component handles initializing Stripe and managing the payment process.
+ * Fetches a client secret from the backend and provides the payment form.
+ *
+ * @component
+ * @returns {JSX.Element} The checkout page with Stripe Elements.
+ */
 const Checkout = () => {
+    /** @state {string} clientSecret - The client secret required for Stripe transactions */
     const [clientSecret, setClientSecret] = useState("");
 
+    /**
+     * Fetches the client secret from backend when the component mounts.
+     * The client secret is required to process payments through Stripe.
+     */
     useEffect(() => {
         fetch("http://localhost:8080/api/payment/create-payment-intent", {
             method: "POST",

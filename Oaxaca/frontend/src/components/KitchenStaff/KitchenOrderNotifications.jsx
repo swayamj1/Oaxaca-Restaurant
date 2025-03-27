@@ -3,16 +3,37 @@ import { Box, Typography, Card, CardContent, Grid, Button, Chip, CircularProgres
 import { AccessTime as AccessTimeIcon, RestaurantMenu as MenuIcon } from '@mui/icons-material';
 import axios from 'axios';
 
+/**
+ * KitchenOrderTracker handles the display and management of kitchen orders.
+ * It fetches orders, displays them, and allows kitchen staff to update order statuses.
+ *
+ * @component
+ * @returns {JSX.Element} The Kitchen Order Tracker component.
+ */
 const KitchenOrderTracker = () => {
+  /** 
+   * @state @state {Array} orders - Stores kitchen orders that are either CONFIRMED or IN_PROGRESS
+   * @state {boolean} loading - Indicates whether the orders are being loaded.
+   * @state {string|null} error - Stores any error message if fetching orders fails.
+   * @state {Object} snackbar - Manages the snackbar notifications.
+   */
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
 
+  /**
+   * Fetches orders from the API and filters out kitchen-relevant orders.
+   * Updates the state accordingly.
+   *
+   * @function fetchOrders
+   * @async
+   */
   const fetchOrders = useCallback(async () => {
     try {
       setLoading(true);
       const response = await axios.get('http://localhost:8080/api/orders');
+      // Filters CONFIRMED or IN_PROGRESS
       const kitchenOrders = response.data.filter(order => ['CONFIRMED', 'IN_PROGRESS'].includes(order.status));
       setOrders(kitchenOrders);
       setLoading(false);
@@ -22,12 +43,22 @@ const KitchenOrderTracker = () => {
     }
   }, []);
 
+  /**
+   * Fetches orders on component mount and sets up interval to refresh every 30 seconds.
+   */
   useEffect(() => {
     fetchOrders();
     const intervalId = setInterval(fetchOrders, 30000);
     return () => clearInterval(intervalId);
   }, [fetchOrders]);
 
+  /**
+   * Updates the status of an order and refetches the orders to reflect changes.
+   *
+   * @param {number} orderId - The ID of the order to update.
+   * @param {string} newStatus - The new status to be set ('IN_PROGRESS' or 'READY').
+   * @async
+   */
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
       await axios.put(`http://localhost:8080/api/orders/${orderId}/status`, { status: newStatus });
