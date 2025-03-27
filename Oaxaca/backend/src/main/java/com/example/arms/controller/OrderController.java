@@ -1,5 +1,4 @@
 package com.example.arms.controller;
-
 import com.example.arms.model.Order;
 import com.example.arms.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,25 +11,50 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * REST Controller for managing restaurant orders.
+ * 
+ * Provides comprehensive endpoints for order-related operations including:
+ * - Retrieving orders
+ * - Creating new orders
+ * - Updating order status
+ * - Cancelling orders
+ * - Managing order history for tables
+ */
 @RestController
 @RequestMapping("/api/orders")
 @CrossOrigin(origins = "*")
 public class OrderController {
     
+    /** Service for handling order-related operations. */
     private final OrderService orderService;
     
+    /**
+     * Constructor for dependency injection of OrderService.
+     *
+     * @param orderService Service providing order management functionality
+     */
     @Autowired
     public OrderController(OrderService orderService) {
         this.orderService = orderService;
     }
     
-    // Retrieve all orders in the system
+    /**
+     * Retrieves all orders in the system.
+     *
+     * @return List of all Order objects
+     */
     @GetMapping
     public List<Order> getAllOrders() {
         return orderService.getAllOrders();
     }
     
-    // Get a specific order by its ID
+    /**
+     * Retrieves a specific order by its unique identifier.
+     *
+     * @param id Unique identifier of the order
+     * @return ResponseEntity containing the Order if found, or not found status
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Order> getOrderById(@PathVariable Long id) {
         Optional<Order> order = orderService.getOrderById(id);
@@ -38,7 +62,14 @@ public class OrderController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Get all orders for a specific table
+    /**
+     * Retrieves all orders associated with a specific table number.
+     * 
+     * Includes logging for debugging purposes.
+     *
+     * @param tableNumber Number of the table to retrieve orders for
+     * @return List of Order objects for the specified table
+     */
     @GetMapping("/table/{tableNumber}")
     public List<Order> getOrdersByTable(@PathVariable Integer tableNumber) {
         try {
@@ -61,7 +92,12 @@ public class OrderController {
         }
     }
     
-    // I'm fetching the most recent order for a table here
+    /**
+     * Retrieves the most recent order for a specific table.
+     *
+     * @param tableNumber Number of the table to find the recent order for
+     * @return ResponseEntity containing the most recent Order or not found status
+     */
     @GetMapping("/table/{tableNumber}/recent")
     public ResponseEntity<Order> getRecentOrderForTable(@PathVariable Integer tableNumber) {
         Optional<Order> order = orderService.getRecentOrderForTable(tableNumber);
@@ -69,7 +105,14 @@ public class OrderController {
                 .orElse(ResponseEntity.notFound().build());
     }
     
-    // This endpoint creates a new order from the cart items
+    /**
+     * Creates a new order from cart items.
+     * 
+     * Processes an order request including table number, items, and optional special instructions.
+     *
+     * @param orderRequest Map containing order details (tableNumber, items, specialInstructions)
+     * @return ResponseEntity with the newly created Order or an error status
+     */
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody Map<String, Object> orderRequest) {
         try {
@@ -95,7 +138,13 @@ public class OrderController {
         }
     }
     
-    // Used to update the status of an existing order
+    /**
+     * Updates the status of an existing order.
+     *
+     * @param id Unique identifier of the order to update
+     * @param statusUpdate Map containing the new status
+     * @return ResponseEntity with the updated Order or an error status
+     */
     @PutMapping("/{id}/status")
     public ResponseEntity<Order> updateOrderStatus(
             @PathVariable Long id,
@@ -116,7 +165,12 @@ public class OrderController {
         }
     }
     
-    // Handles order cancellation requests
+    /**
+     * Cancels a specific order.
+     *
+     * @param id Unique identifier of the order to cancel
+     * @return ResponseEntity with the cancelled Order or not found status
+     */
     @PutMapping("/{id}/cancel")
     public ResponseEntity<Order> cancelOrder(@PathVariable Long id) {
         Order cancelledOrder = orderService.cancelOrder(id);
@@ -127,7 +181,14 @@ public class OrderController {
         }
     }
     
-    // Removes all order history for a specific table
+    /**
+     * Removes all order history for a specific table.
+     * 
+     * Deletes all existing orders associated with the given table number.
+     *
+     * @param tableNumber Number of the table to flush order history for
+     * @return ResponseEntity with a success message or error details
+     */
     @PostMapping("/table/{tableNumber}/flush")
     public ResponseEntity<?> flushOrderHistoryForTable(@PathVariable Integer tableNumber) {
         try {
@@ -151,4 +212,4 @@ public class OrderController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
         }
     }
-} 
+}
