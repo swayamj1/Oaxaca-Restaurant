@@ -21,11 +21,6 @@ function App() {
     </>
   );
 }
-/*<Button color="inherit" component={Link} to="/KitchenStaff">
-  Kitchen Staff View
-</Button>
-<Button color="inherit" component={Link} to="/waiter">
-  Waiter View
-</Button>*/
+/*Removed Kitchen staff and waiter buttons so only staff login and customer is available. */
 
 export default App;

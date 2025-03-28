@@ -9,13 +9,10 @@ import org.springframework.stereotype.Service;
 @Service
 public class StaffPinChecker {
 
-    // Changed file path to reference resources folder correctly
     private static final String STAFF_PIN_FILE_PATH = "staffPins.txt"; // File in resources folder
 
     public String pinCheck(String pin) {
         System.out.println("Reading PINs from file: " + STAFF_PIN_FILE_PATH);
-
-        // Changed to use ClassLoader to load the file as a resource
         try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream(STAFF_PIN_FILE_PATH);
              BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
 
@@ -28,20 +25,20 @@ public class StaffPinChecker {
             while ((line = reader.readLine()) != null) {
                 String[] split = line.split(",");
                 if (split.length != 2) {
-                    continue; // Skip invalid lines
+                    continue; // Skip invalid lines in folder.
                 }
                 String staffPin = split[0].trim();
                 String staffRole = split[1].trim();
 
                 if (staffPin.equals(pin)) {
-                    return staffRole; // Found a matching PIN, return the role
+                    return staffRole; // Found a matching PIN, returns the role (Kitchen, Waiter, Manager).
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        return null; // PIN not found in the file
+        return null; // PIN not found in the file.
     }
 }
 
