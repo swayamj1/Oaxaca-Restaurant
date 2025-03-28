@@ -30,6 +30,7 @@ import OrderStatusDashboard from './OrderStatusDashboard';
 import ServiceRequestsPanel from './ServiceRequestsPanel';
 import InventoryMonitor from './InventoryMonitor';
 import MenuManager from './MenuManager';
+import WaiterAnalytics from './WaiterAnalytics';
 
 // Import mock data (only for fallback)
 import { mockTables, mockOrders, mockInventory } from './mockData';
@@ -472,19 +473,10 @@ const ManagerUI = () => {
               sx={{ 
                 p: 3,
                 height: '70vh',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                flexDirection: 'column'
+                overflow: 'auto'
               }}
             >
-              <AnalyticsIcon sx={{ fontSize: 100, color: colors.secondary, opacity: 0.5, mb: 2 }} />
-              <Typography variant="h5" sx={{ color: colors.dark, mb: 1 }}>
-                Analytics Coming Soon
-              </Typography>
-              <Typography variant="body1" color="text.secondary" align="center">
-                Performance metrics and business insights will be available in a future update.
-              </Typography>
+              <WaiterAnalytics />
             </Paper>
           )}
 
