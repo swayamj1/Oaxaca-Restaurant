@@ -13,8 +13,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
+/**
+ * Service class for managing {@link Order} entities.
+ * Provides methods to create, retrieve, update, and delete orders.
+ */
 @Service
 public class OrderService {
     
@@ -22,6 +25,12 @@ public class OrderService {
     private final MenuRepository menuRepository;
     private final WebSocketService webSocketService;
     
+    /**
+     * Constructor for {@link OrderService}.
+     * @param orderRepository repository for managing orders
+     * @param menuRepository repository for managing menu items
+     * @param webSocketService service for broadcasting order updates
+     */
     @Autowired
     public OrderService(OrderRepository orderRepository, MenuRepository menuRepository, WebSocketService webSocketService) {
         this.orderRepository = orderRepository;
@@ -30,28 +39,35 @@ public class OrderService {
     }
     
     /**
-     * Get all orders
+     * Retrieves all orders.
+     * @return a list of all orders
      */
     public List<Order> getAllOrders() {
         return orderRepository.findAll();
     }
     
     /**
-     * Get order by ID
+     * Retrieves an order by its ID.
+     * @param id the ID of the order
+     * @return an {@link Optional} containing the order if found, otherwise empty
      */
     public Optional<Order> getOrderById(Long id) {
         return orderRepository.findById(id);
     }
     
     /**
-     * Get orders for a specific table
+     * Retrieves orders for a specific table.
+     * @param tableNumber the table number
+     * @return a list of orders associated with the given table, sorted by creation time in descending order
      */
     public List<Order> getOrdersByTable(Integer tableNumber) {
         return orderRepository.findByTableNumberOrderByCreatedAtDesc(tableNumber);
     }
     
     /**
-     * Get the most recent order for a table
+     * Retrieves the most recent order for a specific table.
+     * @param tableNumber the table number
+     * @return an {@link Optional} containing the most recent order if found
      */
     public Optional<Order> getRecentOrderForTable(Integer tableNumber) {
         Order order = orderRepository.findFirstByTableNumberOrderByCreatedAtDesc(tableNumber);
@@ -59,20 +75,21 @@ public class OrderService {
     }
     
     /**
-     * Create a new order
+     * Creates a new order.
+     * @param order the order to be created
+     * @return the saved order
      */
     @Transactional
     public Order createOrder(Order order) {
-        // Set timestamps
+
         order.setCreatedAt(LocalDateTime.now());
         order.setUpdatedAt(LocalDateTime.now());
-        
-        // Calculate total price
+
+
         order.calculateTotalPrice();
-        
+
         Order savedOrder = orderRepository.save(order);
-        
-        // Broadcast order update
+
         webSocketService.broadcastOrderUpdate(savedOrder);
         webSocketService.broadcastOrderUpdate(getAllOrders());
         
@@ -80,16 +97,19 @@ public class OrderService {
     }
     
     /**
-     * Create a new order from cart items
+     * Creates a new order from a list of cart items.
+     * @param tableNumber the table number
+     * @param cartItems a list of cart items containing menu item details and quantity
+     * @param specialInstructions special instructions for the order
+     * @return the saved order
      */
     @Transactional
     public Order createOrderFromCart(Integer tableNumber, List<Map<String, Object>> cartItems, String specialInstructions) {
         Order order = new Order(tableNumber);
         order.setSpecialInstructions(specialInstructions);
-        
-        // Process each cart item
+
         for (Map<String, Object> item : cartItems) {
-            // Try to get the ID from either 'id' or 'itemId' field
+
             Object idObj = item.get("id");
             if (idObj == null) {
                 idObj = item.get("itemId");
@@ -103,31 +123,26 @@ public class OrderService {
             Long menuItemId = Long.valueOf(idObj.toString());
             Integer quantity = (Integer) item.get("quantity");
             
-            System.out.println("Processing order item: ID=" + menuItemId + ", quantity=" + quantity);
-            
-            // Find the menu item
             Optional<MenuItems> menuItemOpt = menuRepository.findById(menuItemId);
             if (menuItemOpt.isPresent()) {
                 MenuItems menuItem = menuItemOpt.get();
                 OrderItem orderItem = new OrderItem(menuItem, quantity);
-                
-                // Add special instructions if present
                 if (item.containsKey("specialInstructions")) {
                     orderItem.setSpecialInstructions((String) item.get("specialInstructions"));
                 }
-                
                 order.addItem(orderItem);
             } else {
                 System.err.println("Warning: Menu item not found with ID: " + menuItemId);
             }
         }
-        
-        // Save the order
         return createOrder(order);
     }
     
     /**
-     * Update order status
+     * Updates the status of an order.
+     * @param orderId the ID of the order
+     * @param status the new status of the order
+     * @return the updated order, or null if not found
      */
     @Transactional
     public Order updateOrderStatus(Long orderId, Order.OrderStatus status) {
@@ -137,18 +152,17 @@ public class OrderService {
             order.setStatus(status);
             order.setUpdatedAt(LocalDateTime.now());
             Order updatedOrder = orderRepository.save(order);
-            
-            // Broadcast order update
             webSocketService.broadcastOrderUpdate(updatedOrder);
             webSocketService.broadcastOrderUpdate(getAllOrders());
-            
             return updatedOrder;
         }
         return null;
     }
     
     /**
-     * Cancel an order
+     * Cancels an order by updating its status to CANCELLED.
+     * @param orderId the ID of the order to cancel
+     * @return the cancelled order
      */
     @Transactional
     public Order cancelOrder(Long orderId) {
@@ -156,31 +170,26 @@ public class OrderService {
     }
     
     /**
-     * Flush order history for a specific table
-     * This deletes all orders for the table from the database
+     * Deletes all order history for a specific table.
+     * @param tableNumber the table number
+     * @return a list of deleted orders
      */
     @Transactional
     public List<Order> flushOrderHistoryForTable(Integer tableNumber) {
         List<Order> tableOrders = getOrdersByTable(tableNumber);
-        
-        System.out.println("Flushing " + tableOrders.size() + " orders for table " + tableNumber);
-        
-        // Delete all orders for this table
         for (Order order : tableOrders) {
             orderRepository.delete(order);
         }
-        
-        // Broadcast order updates
         webSocketService.broadcastOrderUpdate(getAllOrders());
-        
         return tableOrders;
     }
 
     /**
-     * Get all orders with a specific status
+     * Retrieves all orders with a specific status.
+     * @param orderStatus the status of the orders to retrieve
+     * @return a list of orders with the given status
      */
     public List<Order> getOrdersByStatus(Order.OrderStatus orderStatus) {
         return orderRepository.findByStatus(orderStatus);
     }
-
-} 
+}
