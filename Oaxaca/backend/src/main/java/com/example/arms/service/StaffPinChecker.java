@@ -11,7 +11,7 @@ public class StaffPinChecker {
 
     private static final String STAFF_PIN_FILE_PATH = "staffPins.txt"; // File in resources folder
 
-    public String pinCheck(String pin) {
+    public String[] pinCheck(String pin) {
         System.out.println("Reading PINs from file: " + STAFF_PIN_FILE_PATH);
         try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream(STAFF_PIN_FILE_PATH);
              BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
@@ -29,9 +29,12 @@ public class StaffPinChecker {
                 }
                 String staffPin = split[0].trim();
                 String staffRole = split[1].trim();
+                String staffName = split[2].trim();
+                
+                String[] staffDetails = {staffRole, staffName}; //Role and name as an array.
 
                 if (staffPin.equals(pin)) {
-                    return staffRole; // Found a matching PIN, returns the role (Kitchen, Waiter, Manager).
+                    return staffDetails; // Found a matching PIN, returns the role (Kitchen, Waiter, Manager) and name.
                 }
             }
         } catch (IOException e) {

@@ -22,7 +22,8 @@ public class PinController {
   @PostMapping("/check")
   public String checkPin(@RequestBody String pin) {
     System.out.println("Received PIN " + pin);
-      String role = staffPinChecker.pinCheck(pin.trim());
+      String[] details = staffPinChecker.pinCheck(pin.trim());
+      String role = details[0];
       if (role != null) {
           return role; // Return the staff role if PIN is valid
       } else {

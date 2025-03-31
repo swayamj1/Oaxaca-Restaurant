@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class WaiterService {
@@ -60,11 +62,11 @@ public class WaiterService {
     }
     
     /**
-     * Add an item to an existing order
+     * Add an item to an existing order.
      * 
-     * @param orderId The ID of the order to add the item to
-     * @param orderItemRequest The request containing the item ID and quantity
-     * @return The updated order
+     * @param orderId The ID of the order to add the item to.
+     * @param orderItemRequest The request containing the item ID and quantity.
+     * @return The updated order.
      */
     @Transactional
     public Order addItemToOrder(Long orderId, OrderItemRequest orderItemRequest) {
@@ -93,4 +95,32 @@ public class WaiterService {
         // Save and return the updated order
         return orderService.createOrder(order);
     }
-} 
+    
+    /**
+     * Retrieves a list of suggested menu items for a given order.
+     * This method filters out items that are already in the order.
+     *
+     * @param orderId the ID of the order for which suggestions are needed.
+     * @return a list of suggested MenuItems.
+     */
+    public List<MenuItems> getSuggestedItems(Long orderId) {
+        // Retrieve the order; throw an exception if not found
+        Order order = orderService.getOrderById(orderId)
+                .orElseThrow(() -> new RuntimeException("Order not found with ID: " + orderId));
+        
+        // Extract IDs of menu items already in the order
+        List<Long> orderedItemIds = order.getItems().stream()
+                .map(orderItem -> orderItem.getMenuItem().getItem_id())
+                .collect(Collectors.toList());
+        
+        // Fetch all available menu items
+        List<MenuItems> allMenuItems = menuRepository.findAll();
+        
+        // Filter out items already in the order
+        List<MenuItems> suggestions = allMenuItems.stream()
+                .filter(menuItem -> !orderedItemIds.contains(menuItem.getItem_id()))
+                .collect(Collectors.toList());
+        
+        return suggestions;
+    }
+}
