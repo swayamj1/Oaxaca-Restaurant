@@ -6,7 +6,9 @@ import KitchenStaffUI from "./components/KitchenStaff/KitchenStaffUI";
 import WaiterUI from "./components/Waiter/WaiterUI";
 import CustomerRoutes from "./components/Customer/CustomerRoutes";
 import ManagerUI from "./components/Manager/ManagerUI";
+import StaffLogin from "./components/StaffLogin/staffPinPad.jsx";
 import "./styles.css";
+import "./PinPad.css";
 
 const router = createBrowserRouter([
   {
@@ -20,7 +22,8 @@ const router = createBrowserRouter([
       { 
         path: "/customer/*", 
         element: <CustomerRoutes /> 
-      }
+      },
+      { path: "/staff-login", element: <StaffLogin />}
     ]
   }
 ]);

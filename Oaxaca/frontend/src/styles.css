@@ -1,5 +1,5 @@
 body { font-family: Arial, sans-serif; background-color: #f8f2e7; margin: 0; padding: 20px; }
-header { background-color: #d32f2f; color: white; text-align: center; padding: 15px; font-size: 24px; position: relative; }
+header { background-color: x; color: white; text-align: center; padding: 15px; font-size: 24px; position: relative; }
 .navbar { background-color: #b71c1c; text-align: center; padding: 10px 0; position: sticky; top: 0; width: 100%; z-index: 1000; }
 .navbar a { color: white; text-decoration: none; padding: 10px 15px; display: inline-block; }
 .navbar a:hover { background-color: #9a0007; }
