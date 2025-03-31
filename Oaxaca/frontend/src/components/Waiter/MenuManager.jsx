@@ -43,7 +43,6 @@ const MenuManager = () => {
   useEffect(() => {
     axios.get("/api/menu")
       .then((response) => {
-        console.log(response);
         setMenuItems(response.data);
       })
       .catch((error) => console.error("Error fetching menu:", error));
@@ -54,19 +53,16 @@ const MenuManager = () => {
    * Sends data to the backend via POST (for new items) or PUT (for updates).
    */
   const saveMenuItem = () => {
-    console.log("Before formatting:", newMenuItem); // Debugging
     const formattedItem = {
       ...newMenuItem,
       allergens: newMenuItem.allergensList.join(", "), // convert allergens array to string
       available: newMenuItem.available ?? false,        // Prevent undefined values
     };
-    console.log("Sending formatted data:", formattedItem); // Debugging
     if (editMode) {
       axios.put(`http://localhost:8080/api/menu/${editItemId}`, formattedItem, {
         headers: { "Content-Type": "application/json" }
       })
         .then(response => {
-          console.log("Updated successfully:", response.data);
           setMenuItems(prev => prev.map(item => item.item_id === editItemId ? response.data : item));
           resetForm();
         })
@@ -76,7 +72,6 @@ const MenuManager = () => {
         headers: { "Content-Type": "application/json" }
       })
         .then(response => {
-          console.log("Added successfully:", response.data);
           setMenuItems(prev => [...prev, response.data]);
           resetForm();
         })
@@ -91,8 +86,6 @@ const MenuManager = () => {
    * @param {number} deleteId - The ID of the item to be deleted.
    */
   const deleteItem = (deleteId) => {
-    console.log("Delete ID:", deleteId);
-
     if (!deleteId) {
       console.error("Invalid ID:", deleteId);
       return;
@@ -227,8 +220,6 @@ const MenuManager = () => {
                               const updatedAllergens = e.target.checked
                                 ? [...prev.allergensList, allergen] // Add
                                 : prev.allergensList.filter((a) => a !== allergen); // Remove
-
-                              console.log("Updated allergensList before saving:", updatedAllergens);
 
                               return {
                                 ...prev,

@@ -3,9 +3,6 @@ import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import "/Checkout.css"; 
 
-console.log("Stripe Public Key:", import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
-console.log("Environment Variables:", import.meta.env); // debug log
-
 /** 
  * Load the Stripe object using the public key from environment variables. 
  * This promise will be passed to the Elements provider. 
