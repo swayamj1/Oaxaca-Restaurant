@@ -26,7 +26,6 @@ import axios from 'axios';
 
 // Import components
 import OrderStatusDashboard from './OrderStatusDashboard';
-import ServiceRequestsPanel from './ServiceRequestsPanel';
 import InventoryMonitor from './InventoryMonitor';
 import KitchenOrderNotifications from './KitchenOrderNotifications';
 
