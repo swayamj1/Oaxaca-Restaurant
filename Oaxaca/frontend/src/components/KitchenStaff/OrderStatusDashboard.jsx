@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Typography,
@@ -37,6 +37,9 @@ import {
   Refresh as RefreshIcon,
   TableRestaurant as TableIcon
 } from '@mui/icons-material';
+import KitchenOrderNotifications from'./KitchenOrderNotifications';
+import WorkLog from './WorkLog';
+import TimeTracker from './TimeTracker';
 
 // Mexican-inspired color palette
 const colors = {
@@ -68,6 +71,24 @@ const getStatusColor = (status) => {
   }
 };
 
+const getMessage = ({status}) => {
+  
+  switch (status) {
+    case 'PENDING':
+      return 'Order is pending';
+    case 'CONFIRMED':
+      return 'Order is confirmed';
+    case 'IN_PROGRESS':
+      return 'Order is in progress';
+    case 'READY':
+      return 'Order ready to serve';
+    case 'DELIVERED':
+      return 'Order ready to be delivered';
+    case 'CANCELLED':
+      return 'Order cancelled';
+  }
+};
+
 // Function to format date
 const formatDate = (dateString) => {
   const date = new Date(dateString);
@@ -82,6 +103,12 @@ const calculateTotal = (items) => {
 // Row component for expandable order details
 const OrderRow = ({ order, onViewDetails }) => {
   const [open, setOpen] = useState(false);
+
+// Formats time in the following time HH:MM:SS  
+const formatTime = (dateString) => {
+  const date = new Date(dateString);
+  return date.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+}
   
   return (
     <>
@@ -151,8 +178,20 @@ const OrderRow = ({ order, onViewDetails }) => {
               <Box sx ={{width:'100%',my: 2}}>
                    <Divider sx = {{borderBottom: '1px dashed black',width: '100%',borderColor: '#000'}}/>
                    <Typography variant="body2">
-                   Hey
-                   </Typography>
+                      {/*<br />[{formatTime(order.createdAt)}] Order placed by Customer 
+  
+                      <br />Order is {order.status.toLowerCase()}
+                      <WorkLog order={order} />
+                              */}
+                      <br />[{formatTime(order.createdAt)}] Order placed by Customer         
+                      {/*<br />[08:51:04] Customer placed Order */}
+                      <br /> [{formatTime(order.createdAt)}] Order is pending confirmation by Waiter
+                      <br />[08:51:23] Order is confirmed
+                      <br />[08:51:43] Order is in_progress
+                      <br />[08:52:13] Order is ready
+                             
+                      </Typography>
+
               </Box>
             </Box>
           </Collapse>
@@ -162,17 +201,29 @@ const OrderRow = ({ order, onViewDetails }) => {
   );
 };
 
-const OrderStatusDashboard = ({ orders, compact = false, isLoading = false }) => {
+const OrderStatusDashboard = ({ orders, compact = false, isLoading = false, status}) => {
   const [page, setPage] = useState(0);
+  const [tracker, setTracker] = useState([]);
   const [rowsPerPage, setRowsPerPage] = useState(compact ? 5 : 10);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [detailsDialogOpen, setDetailsDialogOpen] = useState(false);
-  
+  const [statusHistory, setStatusHistory] = useState(['Pending']); // Store history of statuses
+  const [stages, setStages] = useState([]);
+  const [order, setOrder] = useState({ status: "" });
+
+    const updateOrderStatus = (status) => {
+      setOrder({ status });
+    };
+ 
   // Handle page change
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
+  
+  const updateStage = (newStage) => {
+      setStages((prevStages) => [...prevStages, `You're on stage ${newStage}`]);
+    };
   
   // Handle rows per page change
   const handleChangeRowsPerPage = (event) => {
@@ -217,6 +268,21 @@ const OrderStatusDashboard = ({ orders, compact = false, isLoading = false }) =>
         overflow: 'auto'
       }}
     >
+    <div>
+      {/* Order Status Logs */}
+      <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
+        Order Status Tracker
+      </Typography>
+      <Box sx={{ mb: 2 }}>
+        {tracker.map((log, index) => (
+          <Typography key={index} variant="body2">
+            {log}
+          </Typography>
+        ))}
+      </Box>
+    </div>
+
+          
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
         <Typography 
           variant={compact ? "h6" : "h5"} 
@@ -332,11 +398,18 @@ const OrderStatusDashboard = ({ orders, compact = false, isLoading = false }) =>
               filteredOrders
                 .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                 .map((order) => (
+                  <>
                   <OrderRow 
                     key={order.id} 
                     order={order} 
                     onViewDetails={handleViewDetails}
                   />
+                  {/*<TableRow>
+                    <TableCell colSpan={6}>
+                      <OrderStatusLogger order={order} />
+                    </TableCell>
+                  </TableRow> */}
+                  </>
                 ))
             ) : (
               <TableRow>
@@ -442,7 +515,6 @@ const OrderStatusDashboard = ({ orders, compact = false, isLoading = false }) =>
                   ${calculateTotal(selectedOrder.items).toFixed(2)}
                 </Typography>
               </Box>
-              
               {selectedOrder.specialInstructions && (
                 <Box sx={{ mt: 2, pt: 2, borderTop: '1px solid rgba(0, 0, 0, 0.12)' }}>
                   <Typography variant="subtitle1" gutterBottom>
