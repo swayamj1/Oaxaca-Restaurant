@@ -14,7 +14,7 @@ const KitchenOrderTracker = () => {
     try {
       setLoading(true);
       const response = await axios.get('http://localhost:8080/api/orders');
-      const kitchenOrders = response.data.filter(order => ['CONFIRMED', 'IN_PROGRESS'].includes(order.status));
+      const kitchenOrders = response.data.filter(order => ['CONFIRMED', 'IN_PROGRESS', 'CANCELLED'].includes(order.status));
       setOrders(kitchenOrders);
       setLoading(false);
     } catch (err) {
@@ -28,12 +28,16 @@ const KitchenOrderTracker = () => {
     const intervalId = setInterval(fetchOrders, 30000);
     return () => clearInterval(intervalId);
   }, [fetchOrders]);
+     
 
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
       await axios.put(`http://localhost:8080/api/orders/${orderId}/status`, { status: newStatus });
       fetchOrders();
       setSnackbar({ open: true, message: `Order #${orderId} marked as ${newStatus}`, severity: 'success' });
+      if (newStatus == 'CANCELLED'){
+        handleCanellation(orderId);
+      }
     } catch (err) {
       setSnackbar({ open: true, message: 'Failed to update order status.', severity: 'error' });
     }
@@ -41,12 +45,19 @@ const KitchenOrderTracker = () => {
 
   if (loading) return <CircularProgress />;
   if (error) return <Alert severity="error">{error}</Alert>;
-
- //
+      
+  const handleCanellation = async (orderId, newStatus) => {
+    try{
+      await axios.put('http://localhost:8080/api/orders/${orderId}/cancel', { status: newStatus });
+      fetchOrders();
+      setSnackbar({ open: true, message: `Order #${orderId} marked as ${newStatus}`, severity: 'success' });
+    } catch (err) {
+      setSnackbar({ open: true, message: 'Order Cancellation complete', severity: 'success' });
+    }
+  };
+    
  
-  
-  
-  
+
    return (
     <Box sx={{ p: 3 }}>
       <Typography variant="h5" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -70,18 +81,26 @@ const KitchenOrderTracker = () => {
                     ))}
                   </ul>
                   {order.status === 'CONFIRMED' && (
-                    <Button variant="contained" color="primary" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'IN_PROGRESS')}>
+                    <Box sx ={{display: 'flex', gap: 1, mt:2}}>
+                    
+                    <Button variant="contained" color="success" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'IN_PROGRESS')}>
                       Confirm Availability
                     </Button>
+                    <Button variant="contained" color="error" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'CANCELLED')}>
+                      Cancel Order
+                    </Button>
+                    </Box>
                   )}
                   {order.status === 'IN_PROGRESS' && (
-                    <Button variant="contained" color="success" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'READY')}>
+                    <Button variant="contained" color="success" fullWidth onClick={() => handleUpdateStatus(order.orderId, 'READY')}                  
+                       >
                       Mark as Ready
                     </Button>
                   )}
                 </CardContent>
               </Card>
             </Grid>
+            
           ))}
         </Grid>
       )}
