@@ -66,17 +66,17 @@ const redirectToDashboard = (role) => {
 }
 
 return (
-  <Box 
+  <Box //Same Background as the Home Page
     sx={{ 
       minHeight: '100vh',
       background: 'linear-gradient(135deg, #1D3557 0%, #457B9D 100%)', 
-      display: 'flex', // Use flex to center everything
-      justifyContent: 'center', // Center horizontally
-      alignItems: 'center', // Center vertically
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
       px: 2
     }}
   >
-  <Paper
+  <Paper //Puts the pinpad in a 'Box' as such.
       elevation={8}
       sx={{
           p: 4,
