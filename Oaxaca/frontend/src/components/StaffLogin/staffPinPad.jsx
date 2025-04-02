@@ -3,12 +3,22 @@ import React, { useState } from "react";
 //import "./PinPad.css";
 import axios from "axios";
 import {useNavigate} from "react-router-dom";
+import { Button, Box, Typography, Paper } from "@mui/material";
+
 
 
 const PinPad = () => {
     const [pin, setPin] = useState("");
     const [role, setRole] = useState(null);
     const navigate = useNavigate();
+    
+    const buttonStyles = {
+      margin: "10px",
+      padding: "10px 20px",
+      borderRadius: "8px",
+      textTransform: "none",
+    };
+
 
 const handleButtonClick = (value) => {
     if(value === "enter") {
@@ -49,33 +59,90 @@ const redirectToDashboard = (role) => {
   } else if (role == "Waiter") {
     navigate("/waiter");
   } else if (role == "Manager") { //Used to implement manager - can uncomment after merge.
-    naviagte("/manager");
+    navigate("/manager");
   } else {
     alert("Invalid Role");
   }
 }
 
 return (
-    <div className="container-fluid pinpad-container">
+  <Box 
+    sx={{ 
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #1D3557 0%, #457B9D 100%)', 
+      display: 'flex', // Use flex to center everything
+      justifyContent: 'center', // Center horizontally
+      alignItems: 'center', // Center vertically
+      px: 2
+    }}
+  >
+  <Paper
+      elevation={8}
+      sx={{
+          p: 4,
+          borderRadius: 4,
+          background: '#F1FAEE',
+          border: '3px solid #F7B801',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+          maxWidth: '450px',
+          width: '100%',
+      }}
+  >
 
-        <h1>Staff Login</h1>
-        <div className="pin-display">{pin.replace(/./g, "*")}</div>
-        <div className="pinpad-buttons">
+    <Typography variant="h3" gutterBottom sx={{ textAlign: 'center', marginBottom: '20px' }}>
+      Staff Login
+    </Typography>
+        <div className="pin-display" style={{ marginTop: '20px', textAlign: 'center', fontSize: '24px', fontFamily: 'monospace', fontWeight: 'bold' }}>
+            {pin.replace(/./g, "*")}
+        </div>
+        <Box display="grid" gridTemplateColumns="repeat(3, 1fr)" gap="10px">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, "*", 0, "#"].map((number) => (
                 <button 
                     key = {number}
+                    variant="contained"
+                    color="primary"
+                    style={{
+                        ...buttonStyles,
+                        backgroundColor: "#1976d2",
+                        color: "white",
+                      }}
                     onClick={() => handleButtonClick(number.toString())}
                 >
                     {number}
                 </button>
             ))}
-        </div>
+        </Box>
         
-        <div className="pinpadCE-buttons">
-            <buttonCE onClick={() => handleButtonClick("clear")}>Clear</buttonCE>
-            <buttonCE onClick={() => handleButtonClick("enter")}>Enter</buttonCE>
-        </div>
-    </div>
+        <Box display="flex" justifyContent="space-between" marginTop="20px">
+                <Button
+                  variant="outlined"
+                  color="secondary"
+                  style={{
+                      ...buttonStyles,
+                      backgroundColor: "#1976d2",
+                      color: "white",
+                      width: '100%',
+                        }}
+                  onClick={() => handleButtonClick("clear")}
+                >
+                  Clear
+                </Button>
+                <Button
+                  variant="contained"
+                  color="primary"
+                  style={{
+                      ...buttonStyles,
+                      backgroundColor: "#1976d2",
+                      color: "white",
+                      width: '100%',
+                        }}
+                  onClick={() => handleButtonClick("enter")}
+                >
+                  Enter
+                </Button>
+              </Box>
+    </Paper>
+    </Box>
 );
 };
 
