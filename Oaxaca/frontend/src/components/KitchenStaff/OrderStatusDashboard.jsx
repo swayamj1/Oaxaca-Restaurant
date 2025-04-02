@@ -38,8 +38,7 @@ import {
   TableRestaurant as TableIcon
 } from '@mui/icons-material';
 import KitchenOrderNotifications from'./KitchenOrderNotifications';
-import WorkLog from './WorkLog';
-import TimeTracker from './TimeTracker';
+
 
 // Mexican-inspired color palette
 const colors = {
@@ -71,24 +70,6 @@ const getStatusColor = (status) => {
   }
 };
 
-const getMessage = ({status}) => {
-  
-  switch (status) {
-    case 'PENDING':
-      return 'Order is pending';
-    case 'CONFIRMED':
-      return 'Order is confirmed';
-    case 'IN_PROGRESS':
-      return 'Order is in progress';
-    case 'READY':
-      return 'Order ready to serve';
-    case 'DELIVERED':
-      return 'Order ready to be delivered';
-    case 'CANCELLED':
-      return 'Order cancelled';
-  }
-};
-
 // Function to format date
 const formatDate = (dateString) => {
   const date = new Date(dateString);
@@ -108,7 +89,7 @@ const OrderRow = ({ order, onViewDetails }) => {
 const formatTime = (dateString) => {
   const date = new Date(dateString);
   return date.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'});
-}
+};
   
   return (
     <>
@@ -184,12 +165,9 @@ const formatTime = (dateString) => {
                       <WorkLog order={order} />
                               */}
                       <br />[{formatTime(order.createdAt)}] Order placed by Customer         
-                      {/*<br />[08:51:04] Customer placed Order */}
+  
                       <br /> [{formatTime(order.createdAt)}] Order is pending confirmation by Waiter
-                      <br />[08:51:23] Order is confirmed
-                      <br />[08:51:43] Order is in_progress
-                      <br />[08:52:13] Order is ready
-                             
+                     
                       </Typography>
 
               </Box>
