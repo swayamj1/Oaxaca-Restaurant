@@ -75,7 +75,6 @@ const KitchenOrderTracker = () => {
     }, []);
 
     const handleClick = (orderId, newStatus) => {
-      localStorage.clear();
       const currentTime = new Date().toLocaleTimeString();
      
       const newClick = `${currentTime} Order is ${newStatus.toLowerCase()}`;      
