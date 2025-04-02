@@ -49,7 +49,7 @@ const redirectToDashboard = (role) => {
   } else if (role == "Waiter") {
     navigate("/waiter");
   } else if (role == "Manager") { //Used to implement manager - can uncomment after merge.
-    naviagte("/manager");
+    navigate("/manager");
   } else {
     alert("Invalid Role");
   }
