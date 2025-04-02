@@ -77,14 +77,13 @@ const KitchenOrderTracker = () => {
     const handleClick = (orderId, newStatus) => {
       localStorage.clear();
       const currentTime = new Date().toLocaleTimeString();
-      
-      const blankClick = `...........`
+     
       const newClick = `${currentTime} Order is ${newStatus.toLowerCase()}`;      
 
-      const clickData = [...buttonClicks, blankClick, newClick];
+      const clickData = [...buttonClicks, newClick];
       setButtonClicks(clickData);
       
-      localStorage.setItem('buttonClicks', JSON.stringify(clickData.slice(0,1)));
+      localStorage.setItem('buttonClicks', JSON.stringify(clickData.slice(0,0)));
     };
     
   const handleUpdateStatus = async (orderId, newStatus) => {
