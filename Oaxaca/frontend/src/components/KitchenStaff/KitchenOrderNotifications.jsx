@@ -13,7 +13,7 @@ const KitchenOrderTracker = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
-  const [buttonClicks, setButtonClicks] = useState([]);
+  const [buttonClicks, setButtonClicks] = useState({});
 
   const fetchOrders = useCallback(async () => {
     try {
@@ -47,10 +47,18 @@ const KitchenOrderTracker = () => {
      
       const newClick = `${currentTime} Order is ${newStatus.toLowerCase()}`;      
 
-      const clickData = [...buttonClicks, newClick];
-      setButtonClicks(clickData);
+      const storedClicks = JSON.parse(localStorage.getItem('buttonClicks')) || {};
+
+      // Update timestamp of specific order (associated with orderId) 
+      const updatedClicks = {
+        ...storedClicks,
+        [orderId]: [...(storedClicks[orderId] || []), newClick],
+      };
+
+      setButtonClicks(updatedClicks);
       
-      localStorage.setItem('buttonClicks', JSON.stringify(clickData.slice(0,0)));
+      // Store only this order's updated timestamps
+      localStorage.setItem('buttonClicks', JSON.stringify(updatedClicks));
     };
     
   const handleUpdateStatus = async (orderId, newStatus) => {
@@ -118,8 +126,8 @@ const KitchenOrderTracker = () => {
                   <br />{formatTime(order.createdAt)} Customer has made the order
                   <br /><br />{formatTime(order.createdAt)} Confirmation is pending
                   </Typography>
-                  <Typography variant ="h8" color="black">
-                  {buttonClicks.map((clickMessage, index) => (          
+                  <Typography variant="h8" color="black">
+                    {buttonClicks[order.orderId] && buttonClicks[order.orderId].map((clickMessage, index) => (          
                       <p key={index}>{clickMessage}</p>        
                     ))}
                   </Typography>
