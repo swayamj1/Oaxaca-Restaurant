@@ -33,26 +33,25 @@ const KitchenOrderTracker = () => {
     const intervalId = setInterval(fetchOrders, 30000);
     return () => clearInterval(intervalId);
   }, [fetchOrders]);
-     
-    // Load clicks from localStorage when the component mounts
+
     useEffect(() => {
-      const storedClicks = JSON.parse(localStorage.getItem('buttonClicks'));
-      if (storedClicks) {
-        setButtonClicks(storedClicks);
+      const buttonClickHistory = JSON.parse(localStorage.getItem('buttonClicks'));
+      if (buttonClickHistory) {
+        setButtonClicks(buttonClickHistory);
       }
     }, []);
 
-    // Method to handle button clicks
-    const handleClick = (newStatus) => {
+    const handleClick = (orderId, newStatus) => {
       localStorage.clear();
       const currentTime = new Date().toLocaleTimeString();
-      const newClick = `${currentTime} Order is ${newStatus.toLowerCase()}`;
       
-      // Update state and store in localStorage
-      const updatedClicks = [...buttonClicks, newClick.slice(0,2)];
-      setButtonClicks(updatedClicks);
+      const blankClick = `...........`
+      const newClick = `${currentTime} Order is ${newStatus.toLowerCase()}`;      
+
+      const clickData = [...buttonClicks, blankClick, newClick];
+      setButtonClicks(clickData);
       
-      localStorage.setItem('buttonClicks', JSON.stringify(updatedClicks.slice(0,2)));
+      localStorage.setItem('buttonClicks', JSON.stringify(clickData.slice(0,1)));
     };
     
   const handleUpdateStatus = async (orderId, newStatus) => {
@@ -63,7 +62,7 @@ const KitchenOrderTracker = () => {
       if (newStatus == 'CANCELLED'){
         handleCanellation(orderId);
       }
-      handleClick(newStatus);
+      handleClick(orderId, newStatus);
     } catch (err) {
       setSnackbar({ open: true, message: 'Failed to update order status.', severity: 'error' });
     }
@@ -118,7 +117,7 @@ const KitchenOrderTracker = () => {
                   <Box>
                   <Typography variant ="h8" color="black">
                   <br />{formatTime(order.createdAt)} Customer has made the order
-                  <br /><br />{formatTime(order.createdAt)} Customer is awaiting confirmation
+                  <br /><br />{formatTime(order.createdAt)} Confirmation is pending
                   </Typography>
                   <Typography variant ="h8" color="black">
                   {buttonClicks.map((clickMessage, index) => (          

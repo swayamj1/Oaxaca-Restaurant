@@ -156,22 +156,7 @@ const formatTime = (dateString) => {
                   </React.Fragment>
                 ))}
               </List>
-              <Box sx ={{width:'100%',my: 2}}>
-                   <Divider sx = {{borderBottom: '1px dashed black',width: '100%',borderColor: '#000'}}/>
-                   <Typography variant="body2">
-                      {/*<br />[{formatTime(order.createdAt)}] Order placed by Customer 
-  
-                      <br />Order is {order.status.toLowerCase()}
-                      <WorkLog order={order} />
-                              */}
-                      <br />[{formatTime(order.createdAt)}] Order placed by Customer         
-  
-                      <br /> [{formatTime(order.createdAt)}] Order is pending confirmation by Waiter
-                     
-                      </Typography>
-
               </Box>
-            </Box>
           </Collapse>
         </TableCell>
       </TableRow>
