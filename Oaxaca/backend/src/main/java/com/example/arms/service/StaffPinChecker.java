@@ -24,7 +24,7 @@ public class StaffPinChecker {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] split = line.split(",");
-                if (split.length != 3 {
+                if (split.length != 3) {
                     continue; // Skip invalid lines in folder.
                 }
                 String staffPin = split[0].trim();
