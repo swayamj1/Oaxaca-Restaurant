@@ -106,6 +106,15 @@ VITE vX.X.X ready in XXX ms
 - **Waiter Interface**: http://localhost:5173/waiter
 - **Kitchen Staff Interface**: http://localhost:5173/KitchenStaff
 
+## Staff PIN Codes
+To log in as a staff member, use one of the following PINs to access the different views:
+
+| **Role**    | **PIN**  |
+|------------|--------|
+| **Kitchen**  | `1234` |
+| **Waiter** | `4321` |
+| **Manager** | `2468` |
+
 ## Accessing the Checkout by Stripe
 - Ensure the application.properties (backend) has the correct secret key (sk_test_...).
 - Rename the 'env.example' file (in the root of the frontend folder) to .env and confirm that it contains the correct publishable test key: VITE_STRIPE_PUBLISHABLE_KEY=pk_test_51R3hqOQxkDRqyktrv2npyosnSfEdBidQJILJFoYs2Bt0JkW8BmYimDiDldPwx3D3ndf8nPrryXfNAxQGGVkn0kwK00NDr4hhAC.
