@@ -416,7 +416,7 @@ const CustomerMenu = () => {
           <DialogContent sx={{ bgcolor: colors.light, pt: 2 }}>
             {cart.length === 0 ? (
               <Typography variant="body1" sx={{ textAlign: 'center', py: 3 }}>
-                Your order is empty. Add some delicious items!
+                Your basket is empty. Add some delicious items!
               </Typography>
             ) : (
               <>
