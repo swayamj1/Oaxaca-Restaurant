@@ -111,6 +111,11 @@ VITE vX.X.X ready in XXX ms
 - Rename the 'env.example' file (in the root of the frontend folder) to .env and confirm that it contains the correct publishable test key: VITE_STRIPE_PUBLISHABLE_KEY=pk_test_51R3hqOQxkDRqyktrv2npyosnSfEdBidQJILJFoYs2Bt0JkW8BmYimDiDldPwx3D3ndf8nPrryXfNAxQGGVkn0kwK00NDr4hhAC.
 - Without this in place, the checkout page will not load up.
 - If you encounter issues, try testing in an Incognito window or clearing your browser cache, especially if you've had the page open for an extended period.
+- Test Card info can be found here: https://docs.stripe.com/testing 
+- Example test card (Visa): 
+   Number: 4242424242424242
+   CVC: Any 3 digits
+   Date: Any future
 
 ## Troubleshooting
 
