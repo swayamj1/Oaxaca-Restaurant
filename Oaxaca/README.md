@@ -105,6 +105,7 @@ VITE vX.X.X ready in XXX ms
 - **Customer Interface**: http://localhost:5173/customer
 - **Waiter Interface**: http://localhost:5173/waiter
 - **Kitchen Staff Interface**: http://localhost:5173/KitchenStaff
+- **Manager Interface**: http://localhost:5173/manager
 
 ## Staff PIN Codes
 To log in as a staff member, use one of the following PINs to access the different views:
@@ -124,7 +125,7 @@ To log in as a staff member, use one of the following PINs to access the differe
 - Example test card (Visa): 
    Number: 4242424242424242
    CVC: Any 3 digits
-   Date: Any future
+   Date: Any future date
 
 ## Troubleshooting
 
