@@ -69,16 +69,24 @@ const KitchenOrderTracker = () => {
   
     useEffect(() => {
       const buttonClickHistory = JSON.parse(localStorage.getItem('buttonClicks'));
-      if (buttonClickHistory) {
+      if (buttonClickHistory == true) {
         setButtonClicks(buttonClickHistory);
       }
     }, []);
 
-    const handleClick = (orderId, newStatus) => {
+    
+    /**
+     * Provides timestamps and order status updates to Kitchen Staff.
+     * 
+     * @param {number} orderId - ID of the order that is being tracked
+     * @param {newStatus} newStatus - New status for the order
+     */
+    const updateTracker = (orderId, newStatus) => {
       const currentTime = new Date().toLocaleTimeString();
      
       const newClick = `${currentTime} Order is ${newStatus.toLowerCase()}`;      
 
+      // Uses local storage to store data for tracker
       const storedClicks = JSON.parse(localStorage.getItem('buttonClicks')) || {};
 
       // Update timestamp of specific order (associated with orderId) 
@@ -93,15 +101,29 @@ const KitchenOrderTracker = () => {
       localStorage.setItem('buttonClicks', JSON.stringify(updatedClicks));
     };
     
+    /**
+     * Updates order.status to the new status and makes a HTTP call to OrderController
+     * 
+     * @param {number} orderId - ID of the order that the status needs to be updated for 
+     * @param {newStatus} newStatus - The new status of the order
+     * @async
+     */
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
+      //Call to the OrderController to update the order status
       await axios.put(`http://localhost:8080/api/orders/${orderId}/status`, { status: newStatus });
       fetchOrders();
+      
+      //Send a notification showing the order status update 
       setSnackbar({ open: true, message: `Order #${orderId} marked as ${newStatus}`, severity: 'success' });
+      
+      // Call the handleCancellation function if the order.status variable is updated to CANCELLED
       if (newStatus == 'CANCELLED'){
         handleCanellation(orderId);
       }
-      handleClick(orderId, newStatus);
+      
+      // Update tracker 
+      updateTracker(orderId, newStatus);
     } catch (err) {
       setSnackbar({ open: true, message: 'Failed to update order status.', severity: 'error' });
     }
@@ -110,17 +132,31 @@ const KitchenOrderTracker = () => {
   if (loading) return <CircularProgress />;
   if (error) return <Alert severity="error">{error}</Alert>;
       
+  /**
+   * Updates status to cancelled and sends appropriate notification
+   * 
+   * @param orderId - ID of order that needs cancelling
+   * @param newStatus 
+   */
   const handleCanellation = async (orderId, newStatus) => {
     try{
+      
+      //Call to OrderController to update status to cancelled
       await axios.put('http://localhost:8080/api/orders/${orderId}/cancel', { status: newStatus });
       fetchOrders();
+      
+      //Send notification to Kitchen Staff if the order was successfully cancelled
       setSnackbar({ open: true, message: `Order #${orderId} marked as ${newStatus}`, severity: 'success' });
     } catch (err) {
       setSnackbar({ open: true, message: 'Order Cancellation complete', severity: 'success' });
     }
   };
   
-  
+  /**
+   * Formats time in the following format HH:MM:SS
+   * 
+   * @param dateString - timestamp 
+   */
   const formatTime = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'});
@@ -147,6 +183,7 @@ const KitchenOrderTracker = () => {
                   <Typography variant="body1">Table: {order.tableNumber}</Typography>                
                   <Typography variant="h6">
                   
+                  {/* Tracker - prints out the timestamp and the corresponding order status update*/}
                   </Typography>
                   <ul>
                     {order.items.map((item, index) => (
@@ -162,6 +199,7 @@ const KitchenOrderTracker = () => {
                     {buttonClicks[order.orderId] && buttonClicks[order.orderId].map((clickMessage, index) => (          
                       <p key={index}>{clickMessage}</p>        
                     ))}
+                    {/* Contains buttons and corresponding method calls */}
                   </Typography>
                   </Box>
                   {order.status === 'CONFIRMED' && (
@@ -188,7 +226,7 @@ const KitchenOrderTracker = () => {
           ))}
         </Grid>
       )}
-
+      {/* Handles the visibility of the snackbar messages*/}
       <Snackbar open={snackbar.open} autoHideDuration={6000} onClose={() => setSnackbar({ ...snackbar, open: false })}>
         <Alert severity={snackbar.severity}>{snackbar.message}</Alert>
       </Snackbar>
@@ -197,3 +235,6 @@ const KitchenOrderTracker = () => {
 };
 
 export default KitchenOrderTracker;
+
+{/* Reference: HIRA THAKURHIRA THAKUR - Difference between json.stringify and json.parse, Stack Overflow. Available at: https://stackoverflow.com/questions/17785592/difference-between-json-stringify-and-json-parse (Accessed: 02 April 2025). */}
+{/* Reference: W3schools (n.d). JSON.stringify().[online] www.w3schools.com. Available at: https://www.w3schools.com/js/js_json_stringify.asp.[DATA ACCESSED: 02/04/25*/}
